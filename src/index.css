@@ -1,4 +1,8 @@
 /*colors*/
+body {
+  zoom: 0.8; /* قلل أو زود حسب جهاز العميل */
+}
+
 :root {
   --color-light-blue: #eefbfd;
   --color-white: #ffffff;
