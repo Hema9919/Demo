@@ -1,0 +1,57 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+.chart-card {
+  width: 250px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.chart-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.chart-center p:first-child {
+  font-size: 14px;
+  color: #333;
+}
+
+.chart-center p:last-child {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}

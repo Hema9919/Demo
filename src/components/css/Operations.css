@@ -1,0 +1,66 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*4-Opeartions*/
+.operations {
+  flex-direction: column;
+}
+.operations .headoperation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.operations .headoperation .butopera {
+  display: flex;
+  gap: 15px;
+}
+.operabut {
+  width: 56px;
+  height: 44px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 0;
+}
+.operabut.green {
+  background-color: #5b9873;
+}
+.operabut.lightgreen {
+  background-color: #e8f9f8;
+}
+.operabut.pink {
+  background-color: #fcebed;
+}
+.operabut.teal {
+  background-color: #eaf7f3;
+}
+
+.bodyoperation {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+.filters {
+  display: flex;
+  width: 80%;
+  gap: 12px;
+}
+.filters .filter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 25%;
+}
+.SC {
+  display: flex;
+  gap: 12px;
+}

@@ -1,0 +1,48 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*3-Targetnymbers*/
+.targetnumber .target {
+  background-color: var(--color-light-blue);
+  border-radius: 20px;
+  border-right: 5px solid var(--color-medium-blue);
+  width: 100%;
+  padding: 10px;
+}
+.target .title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.target .title p {
+  font-size: 14px;
+  line-height: 1;
+  margin: 0;
+}
+.target .num {
+  color: var(--color-medium-blue);
+  margin-bottom: 10px;
+}
+.target .increase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #d6e8f4;
+  width: 120px;
+  border-radius: 10px;
+  padding: 3px;
+}
+.target .increase p {
+  font-size: 14px;
+  line-height: 1;
+  margin: 0;
+}

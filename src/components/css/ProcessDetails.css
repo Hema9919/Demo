@@ -1,0 +1,68 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*7-ProcessDetails*/
+.processdetails {
+  width: 90%;
+  max-width: 1100px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 25px;
+
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+
+  position: relative;
+  z-index: 1000;
+
+  animation: popupFade 0.25s ease-out;
+}
+.popupoverlay {
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 900;
+}
+
+.processdetails .head,
+.details {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.details1,
+.details2 {
+  display: flex;
+  width: 50%;
+  flex-direction: column;
+  gap: 10px;
+}
+.ditail {
+  padding: 10px;
+  border: 1px solid #c5c2c259;
+  border-radius: 10px;
+}
+.totalv {
+  display: flex;
+  justify-content: space-between;
+}
+.processdetails .buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.numbers {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}

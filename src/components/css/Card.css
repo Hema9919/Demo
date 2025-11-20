@@ -1,0 +1,85 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*6-card*/
+.card {
+  width: 360px;
+  height: 548px;
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  background-color: var(--color-white);
+}
+.card .headcard {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+.card .headcard p {
+  font-size: 14px;
+  line-height: 1;
+  margin: 0;
+}
+.stuts {
+  background-color: #e9f3f9;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--color-medium-blue);
+  border: 1px solid var(--color-medium-blue);
+}
+.number1card .numc,
+.number2card .num2c {
+  background-color: #e9f3f9;
+  border-radius: 10px;
+  padding: 10px;
+}
+.number1card .numc {
+  width: 35%;
+}
+.number2card .num2c {
+  width: 50%;
+}
+.number1card,
+.number2card {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bodycard .bocard {
+  display: flex;
+  gap: 12px;
+}
+.bocard .numc p:nth-of-type(2) {
+  color: var(--color-medium-blue);
+}
+.operationcard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.operationcard button {
+  width: 30%;
+  background-color: var(--color-light-blue);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+
+
+

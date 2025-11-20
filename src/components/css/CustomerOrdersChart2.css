@@ -1,0 +1,18 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+.none{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: start;
+  gap: 10px;
+  margin-top: 10px;
+}

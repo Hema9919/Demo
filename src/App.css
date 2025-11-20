@@ -1,38 +1,548 @@
-.App {
-  text-align: center;
+Colors
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*Compmnents*/
+/*1-SideBar*/
+.side {
+  width: 250px;
+  background-color: var(--color-white);
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 10px;
+  height: 100vh;
+  gap: 10px;
+}
+.side img {
+  width: 300px;
+}
+.side .list {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding-right: 15px;
+}
+.side .list .element {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 12px;
+}
+.side .list .element p {
+  font-size: 14px;
+}
+/*2-nav-notf*/
+.nav_not {
+  height: 50px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+}
+.nav_not .buttons {
+  display: flex;
+  gap: 16px;
+}
+.nav_not button {
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.158);
+  background-color: rgba(0, 0, 0, 0);
+}
+/*3-Targetnymbers*/
+.targetnumber .target {
+  background-color: var(--color-light-blue);
+  border-radius: 20px;
+  border-right: 5px solid var(--color-medium-blue);
+  width: 100%;
+  padding: 10px;
+}
+.target .title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.target .title p {
+  font-size: 14px;
+  line-height: 1;
+  margin: 0;
+}
+.target .num {
+  color: var(--color-medium-blue);
+  margin-bottom: 10px;
+}
+.target .increase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #d6e8f4;
+  width: 120px;
+  border-radius: 10px;
+  padding: 3px;
+}
+.target .increase p {
+  font-size: 14px;
+  line-height: 1;
+  margin: 0;
+}
+/*4-Opeartions*/
+.operations {
+  flex-direction: column;
+}
+.operations .headoperation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.operations .headoperation .butopera {
+  display: flex;
+  gap: 15px;
+}
+.operabut {
+  width: 56px;
+  height: 44px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 0;
+}
+.operabut.green {
+  background-color: #5b9873;
+}
+.operabut.lightgreen {
+  background-color: #e8f9f8;
+}
+.operabut.pink {
+  background-color: #fcebed;
+}
+.operabut.teal {
+  background-color: #eaf7f3;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.bodyoperation {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.filters {
+  display: flex;
+  width: 80%;
+  gap: 12px;
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.filters .filter {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  width: 25%;
+}
+.SC {
+  display: flex;
+  gap: 12px;
+}
+/*6-card*/
+.card {
+  width: 360px;
+  height: 548px;
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  background-color: var(--color-white);
+}
+.card .headcard {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+.card .headcard p {
+  font-size: 14px;
+  line-height: 1;
+  margin: 0;
+}
+.stuts {
+  background-color: #e9f3f9;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--color-medium-blue);
+  border: 1px solid var(--color-medium-blue);
+}
+.number1card .numc,
+.number2card .num2c {
+  background-color: #e9f3f9;
+  border-radius: 10px;
+  padding: 10px;
+}
+.number1card .numc {
+  width: 35%;
+}
+.number2card .num2c {
+  width: 50%;
+}
+.number1card,
+.number2card {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bodycard .bocard {
+  display: flex;
+  gap: 12px;
+}
+.bocard .numc p:nth-of-type(2) {
+  color: var(--color-medium-blue);
+}
+.operationcard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.operationcard button {
+  width: 30%;
+  background-color: var(--color-light-blue);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px;
+}
+/*7-ProcessDetails*/
+.processdetails {
+  width: 90%;
+  max-width: 1100px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 25px;
+
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+
+  position: relative;
+  z-index: 1000;
+
+  animation: popupFade 0.25s ease-out;
+}
+.popupoverlay {
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 900;
+}
+
+.processdetails .head,
+.details {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.details1,
+.details2 {
+  display: flex;
+  width: 50%;
+  flex-direction: column;
+  gap: 10px;
+}
+.ditail {
+  padding: 10px;
+  border: 1px solid #c5c2c259;
+  border-radius: 10px;
+}
+.totalv {
+  display: flex;
+  justify-content: space-between;
+}
+.processdetails .buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.numbers {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+/*8- Add Operation*/
+.addoperation .head {
+  display: flex;
+}
+.addoperation .choose {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid #c5c2c259;
+  border-radius: 10px;
+}
+.choose .check {
+  display: flex;
+  gap: 10px;
+}
+.custom-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-radio input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-radio .circle {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #2888c5; /* لون الدائرة */
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  transition: 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+/* النقطة الداخلية */
+.custom-radio .circle::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: #2888c5;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 0.2s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.custom-radio input:checked + .circle::after {
+  transform: scale(1);
+}
+.addoperation .buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+/*9-Buy*/
+.buy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.buy .one,
+.tow,
+.three,
+.four
+{
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+.buy .one .part1,
+.one .part2,
+.tow .part1,
+.tow .part2,
+.three .part1,
+.three .part2 {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+  width: 45%;
+}
+.buy .one .htitle,
+.tow .htitle,
+.three .htitle,
+.four .htitle {
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  color: var(--color-dark-blue);
+}
+.one .lables,
+.three .lables,
+.four .lables {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+.one .lables label,
+input {
+  display: flex;
+  width: 100%;
+}
+.tow .part1 {
+  gap: 10px;
+}
+.tow .part1 .user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  padding: 5px;
+  width: 100%;
+}
+.tow .part1 .users {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.tow .part2 .htitle2 {
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  color: var(--color-dark-blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tow .part2 .htitle2 div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  gap: 10px;
+}
+.tow .part2 .nameproduct {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid #c5c2c259;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.tow .part2 .nameproduct .duteal {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 10%;
+  gap: 10px;
+}
+.tow .part2 .nameproduct .diteals {
+  display: flex;
+  justify-content: space-between;
+}
+.three .part2 .deitales{
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+}
+.three .part2 .deitales .oned{
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  gap: 10px;
+}
+.three .part2 .deitales .oned div{
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  width: 50%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.four .part1{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+}
+.four .buttons{
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+/*10-CalculatingPurchaseamount*/
+.calculatP{
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+}
+.calculatP .lables{
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #c5c2c259;
+  gap: 10px;
+}
+.calculatP .oned {
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 10px;
+}
+.calculatP  .button button{
+  margin-top: 10px;
+  color: #000000 !important;
+}
+/*11 WeightCalculation*/
+.calculatW{
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 10px;
+}
+.calculatW .part1{
+    display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+}
+.calculatW .htitle {
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  color: var(--color-dark-blue);
+}
+.calculatW .lables{
+    display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  border-radius: 10px;
+  gap: 10px;
+}
+.calculatW .part1 .numbers{
+      display: flex;
+  justify-content: space-around;
+  gap: 10px;
+
+}
+.calculatW .buttons{
+    display: flex;
+  gap: 10px;
+  align-items: center;
 }

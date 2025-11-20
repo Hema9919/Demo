@@ -1,0 +1,29 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*2-nav-notf*/
+.nav_not {
+  height: 50px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+}
+.nav_not .buttons {
+  display: flex;
+  gap: 16px;
+}
+.nav_not button {
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.158);
+  background-color: rgba(0, 0, 0, 0);
+}

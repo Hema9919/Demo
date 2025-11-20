@@ -1,0 +1,149 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*9-Buy*/
+.buy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.buy .one,
+.tow,
+.three,
+.four
+{
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+.buy .one .part1,
+.one .part2,
+.tow .part1,
+.tow .part2,
+.three .part1,
+.three .part2 {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+  width: 45%;
+}
+.buy .one .htitle,
+.tow .htitle,
+.three .htitle,
+.four .htitle {
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  color: var(--color-dark-blue);
+}
+.one .lables,
+.three .lables,
+.four .lables {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+.one .lables label,
+input {
+  display: flex;
+  width: 100%;
+}
+.tow .part1 {
+  gap: 10px;
+}
+.tow .part1 .user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  padding: 5px;
+  width: 100%;
+}
+.tow .part1 .users {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.tow .part2 .htitle2 {
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  color: var(--color-dark-blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tow .part2 .htitle2 div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  gap: 10px;
+}
+.tow .part2 .nameproduct {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid #c5c2c259;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.tow .part2 .nameproduct .duteal {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 10%;
+  gap: 10px;
+}
+.tow .part2 .nameproduct .diteals {
+  display: flex;
+  justify-content: space-between;
+}
+.three .part2 .deitales{
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+}
+.three .part2 .deitales .oned{
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  gap: 10px;
+}
+.three .part2 .deitales .oned div{
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  width: 50%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.four .part1{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+}
+.four .buttons{
+  margin-top: 10px;
+  margin-bottom: 10px;
+}

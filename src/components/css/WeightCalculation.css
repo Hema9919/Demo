@@ -1,0 +1,50 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*11 WeightCalculation*/
+.calculatW{
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 10px;
+}
+.calculatW .part1{
+    display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+}
+.calculatW .htitle {
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  color: var(--color-dark-blue);
+}
+.calculatW .lables{
+    display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  border-radius: 10px;
+  gap: 10px;
+}
+.calculatW .part1 .numbers{
+      display: flex;
+  justify-content: space-around;
+  gap: 10px;
+
+}
+.calculatW .buttons{
+    display: flex;
+  gap: 10px;
+  align-items: center;
+}

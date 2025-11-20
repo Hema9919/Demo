@@ -1,0 +1,44 @@
+/*Colors*/
+:root {
+  --color-light-blue: #eefbfd;
+  --color-white: #ffffff;
+  --color-dark-blue: #04307e;
+  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-green: #29aa85;
+  --color-red: #cb6262;
+  --color-olive: #5b9873;
+  --color-black: #000000;
+}
+/*Compmnents*/
+/*1-SideBar*/
+.side {
+  width: 250px;
+  background-color: var(--color-white);
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 10px;
+}
+.side img {
+  width: 200px;
+}
+.side .list {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding-right: 15px;
+}
+.side .list .element {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 12px;
+}
+.side .list .element p {
+  font-size: 14px;
+}

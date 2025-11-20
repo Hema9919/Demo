@@ -1,0 +1,42 @@
+/* خلفية فاتحة + بلور بدون سواد */
+.modal-backdrop {
+  /* position: fixed; */
+  /* inset: 0; */
+  /* خلفية بيضاء خفيفة جدًا */
+  background: rgba(255, 255, 255, 0.35) !important;
+  /* البلور */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+
+}
+
+/* صندوق البوب أب */
+.modal-box {
+  background: #ffffff;
+  max-width:100%;
+  border-radius: 14px;
+  padding: 24px;
+  position: relative;
+  /* ظل ناعم */
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  animation: scaleIn 0.25s ease;
+  max-height: 90vh;
+overflow-y: auto;
+
+}
+
+/* أنميشن محترم */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
