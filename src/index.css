@@ -9,7 +9,7 @@
   --color-olive: #5b9873;
   --color-black: #000000;
   --color-gray: #e5e5e5;
-  --color-orange:#f5a623;
+  --color-orange: #f5a623;
 }
 
 body {
@@ -56,7 +56,8 @@ body {
   margin: 10px 0;
   border-radius: 5px;
 }
-input,select {
+input,
+select {
   border-radius: 10px;
   border: 0.1px solid #c5c2c259;
   padding-right: 10px;
@@ -90,14 +91,14 @@ input {
   background-color: var(--color-gray);
   color: var(--color-black);
 }
-.fayroz{
+.fayroz {
   background-color: #1ec8be;
 }
-.orangebutton{
+.orangebutton {
   background-color: var(--color-orange);
 }
-.popup{
-   width: 90%;
+.popup {
+  width: 90%;
   max-width: 1100px;
   background-color: #ffffff;
   border-radius: 14px;
@@ -111,46 +112,108 @@ input {
   color: #000;
   text-decoration: none;
 }
-.element{
+.element {
   text-decoration: none;
 }
-.borderdiv{
-    border: 1px solid #c5c2c259;
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 10px;
+.borderdiv {
+  border: 1px solid #c5c2c259;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
 }
-.titleform{
-    padding: 10px;
+.titleform {
+  padding: 10px;
   background-color: var(--color-light-blue);
   border-radius: 10px;
   color: var(--color-dark-blue);
   display: flex;
   justify-content: space-between;
   align-items: center;
-
 }
-.full{
+.full {
   width: 100%;
 }
-.inputc{
+.inputc {
   width: 70% !important;
 }
-.flexrow{
+.flexrow {
   display: flex;
   gap: 10px;
   width: 100%;
-  
 }
-.flexcol{
+.flexcol {
   display: flex;
   gap: 10px;
-  flex-direction:column !important;
-  
+  flex-direction: column !important;
 }
 .htitle {
   padding: 10px;
   background-color: var(--color-light-blue);
   border-radius: 10px;
   color: var(--color-dark-blue);
+}
+
+/*الريبونسيف*/
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* تعديلات التابلت */
+}
+
+/* من 0 إلى 767px — موبايل */
+@media (max-width: 767px) {
+  .side {
+    display: none !important;
+  }
+  .Gside {
+    margin-right: 0; /* علشان يبدأ بعد الـ sidebar */
+    padding: 0;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-white);
+    margin-bottom: 5px;
+    border-radius: 10px;
+    gap: 10px;
+    width: 100%;
+  }
+  .nav_not {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+  }
+  .operations .headoperation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bodyoperation {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  .filters {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+  }
+  .filters .filter {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100% !important;
+    margin-bottom: 10px;
+  }
+  .table-container {
+    width: 100%;
+    overflow-x: auto; /* Scroll أفقي */
+    overflow-y: hidden;
+  }
 }

@@ -23,10 +23,9 @@
 //           <NavLink to="/home">
 
 //           <button className="bluebutton buttonglobal">
-            
-           
+
 //             تسجيل الدخول
-            
+
 //             </button>
 //           </NavLink>
 //           <button className="inputlogin buttonglobal">
@@ -51,7 +50,6 @@
 
 // export default LoginPage;
 
-
 import "./css/Loginpage.css";
 import Logo from "../assets/images/mansour.png";
 import { GoogleIcon } from "../components/icons/icons";
@@ -68,7 +66,7 @@ const LoginPage = () => {
 
     try {
       const response = await fetch(
-        "https://backend.mansourpack.com/api/CompanyName/login",
+        "https://backendtwo.mansourpack.com/api/CompanyName/login",
         {
           method: "POST",
           headers: {
@@ -85,8 +83,8 @@ const LoginPage = () => {
 
       if (response.ok) {
         // حفظ التوكن لو الـ API بيرجعه
-        if (data.token) {
-          localStorage.setItem("token", data.token);
+        if (data.access_token) {
+          localStorage.setItem("token", data.access_token);
         }
 
         // تحويل لصفحة الهوم
@@ -101,8 +99,6 @@ const LoginPage = () => {
   };
   return (
     <div className="login">
-
-
       <div className="halfone">
         <div className="form">
           <h2>تسجيل الدخول</h2>
@@ -151,9 +147,6 @@ const LoginPage = () => {
           <p></p>
         </div>
       </div>
-
-
-
     </div>
   );
 };

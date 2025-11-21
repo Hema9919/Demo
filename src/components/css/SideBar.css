@@ -13,14 +13,26 @@
 /*1-SideBar*/
 .side {
   width: 250px;
+  height: 100vh;
   background-color: var(--color-white);
   position: fixed;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-direction: column;
   border-radius: 10px;
+  overflow-y: auto;     /* السكروول شغال */
+  padding: 10px 0;
+
+  /* لإخفاء الاسكرول */
+  scrollbar-width: none;       /* Firefox */
 }
+
+.side::-webkit-scrollbar {
+  display: none;               /* Chrome + Edge + Safari */
+}
+
+
 .side img {
   width: 200px;
 }
@@ -42,3 +54,4 @@
 .side .list .element p {
   font-size: 14px;
 }
+

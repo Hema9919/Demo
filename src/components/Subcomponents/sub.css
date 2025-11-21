@@ -45,21 +45,20 @@
 .Number p:nth-of-type(2) {
   color: #1d1d1d;
 }
-.Userlable{
-    align-items: center;
-padding: 10px;
-background-color: var(--color-light-blue);
-border-radius: 10px;
-margin: 10px;
+.Userlable {
+  align-items: center;
+  padding: 10px;
+  background-color: var(--color-light-blue);
+  border-radius: 10px;
+  margin: 10px;
 }
 .Userlable p:nth-of-type(2) {
   color: var(--color-medium-blue);
 }
 
-
 .success-toast {
   position: fixed;
-  top: 20px;           /* لو عايزها تحت حط bottom بدل top */
+  top: 20px; /* لو عايزها تحت حط bottom بدل top */
   right: 20px;
   background: #e8ffe8;
   border: 2px solid #32c632;
@@ -102,8 +101,6 @@ margin: 10px;
   }
 }
 
-
-
 /*فالجدول*/
 .table-container {
   width: 100%;
@@ -112,7 +109,6 @@ margin: 10px;
   padding: 15px;
   box-shadow: 0 0 10px #00000010;
   direction: rtl;
-
 }
 
 .custom-table {
@@ -127,7 +123,7 @@ margin: 10px;
   color: var(--color-black);
   border-bottom: 1px solid #eee;
   text-align: center;
-  font-weight:bold;
+  font-weight: bold;
 }
 
 .custom-table td {
@@ -187,41 +183,182 @@ margin: 10px;
   border-radius: 6px;
 }
 
+
+
+
+
+
+
 /*cardsview*/
 .cards-container {
   display: flex;
- justify-content: center;
- align-items: center;
- flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
 }
 
-.card {
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+/* الكارد */
+.user-card {
+  width: 230px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
   padding: 15px;
-  background-color: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.06);
+  direction: rtl;
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  
 }
 
-.card-row {
+/* العنوان */
+.card-header {
+  display: flex;
+  /* justify-content: space-between; */
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1a1a1a;
+}
+
+.icon-store {
+  font-size: 20px;
+  color: #4c8ed9;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 10px 0;
+}
+
+/* الصفوف */
+.item-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin: 8px 0;
+  color: #444;
+  
 }
 
-.card-label {
+.item-label {
+  font-weight: bold;
+  color: #666;
+}
+
+.item-value {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #0083ff;
+}
+
+.small-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* أزرار */
+.card-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-deletee,
+.btn-edit {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  width: 45%;
+  cursor: pointer;
+}
+
+/* زر تعديل */
+.btn-edit {
+  background: #e6f3ff;
+}
+.btn-edit:hover {
+  background: #4675a15b;
+}
+
+.btn-deletee:hover {
+  background: #b83d3d27;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*الحذف*/
+.delete-wrapper {
+  text-align: center;
+  padding: 25px;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+gap: 15px;
+}
+
+
+
+.delete-title {
+  font-size: 18px;
   font-weight: 600;
-  color: #4a5568;
+  color: #333;
+  margin-bottom: 25px;
 }
 
-.card-value {
-  color: #1a202c;
-}
-
-.card-actions {
+.delete-actions {
   display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
+  justify-content: center;
+gap: 15px;
+  flex-direction: column;
+  width: 50%;
+  align-items: center;
+
+}
+
+.btn-cancel {
+  background: #e2e8f0;
+  padding: 10px 25px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-delete {
+  background: #e53835;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background: #c62828;
+}
+
+.btn-cancel:hover {
+  background: #cbd5e1;
 }

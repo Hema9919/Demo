@@ -14,18 +14,32 @@ const MainModal = ({ isOpen, onClose, title, icon, children }) => {
         </div>
 
         {/* Content */}
-        <div>{children}</div>
+        <div>
+          {children}
+        </div>
         {/* Close Button (left) */}
+        <div style={{ textAlign: "center" }}>
+  <button
+    className="buttonglobal graybutton"
+    style={{ marginTop: "10px" }}
+    onClick={onClose}
+  >
+    اغلاق
+  </button>
+</div>
+
+        {/* <div >
+
         <button
           className="buttonglobal graybutton"
           style={{ marginTop: "10px" }}
           onClick={() => {
             onClose(); // يغلق المودال
-            window.location.reload(); // يعمل ريفريش للصفحة
           }}
         >
           اغلاق
         </button>
+        </div> */}
       </div>
     </div>
   );
