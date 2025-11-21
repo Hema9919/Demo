@@ -19,7 +19,10 @@ const MainModal = ({ isOpen, onClose, title, icon, children }) => {
         <button
           className="buttonglobal graybutton"
           style={{ marginTop: "10px" }}
-          onClick={onClose}
+          onClick={() => {
+            onClose(); // يغلق المودال
+            window.location.reload(); // يعمل ريفريش للصفحة
+          }}
         >
           اغلاق
         </button>

@@ -1,0 +1,97 @@
+.login {
+  display: flex;
+}
+.login h1,
+h2 {
+  color: white !important;
+}
+.login h6 {
+  color: rgb(131, 131, 131);
+  margin-top: 10px;
+}
+.halfone {
+  background-color: #000000;
+  height: 100vh;
+  width: 50%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.halfone .form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.halfone .form button {
+  margin-top: 10px;
+  width: 100%;
+}
+.halfone .form label {
+  margin-bottom: 10px;
+  width: 100%;
+  color: white;
+}
+.halfone .inputlogin {
+  background-color: #333;
+  color: white;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+.halfone .googlebutton {
+  background-color: #333;
+  color: white;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.halftow {
+  background: linear-gradient(45deg, #040a21, #10257a);
+  height: 100vh;
+  width: 50%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.halftow img {
+  width: 220px;
+}
+.halftow .threesquer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: center;
+}
+.halftow .threesquer p {
+  padding: 30px;
+  background-color: #0f216e;
+  width: 10% !important;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    /* تعديلات التابلت */
+}
+
+/* من 0 إلى 767px — موبايل */
+@media (max-width: 767px) {
+.login{
+    flex-direction: column-reverse;
+}
+.login .halfone{
+    width: 100%;
+    height: 60vh;
+}
+.login .halftow{
+    width: 100%;
+    height: 40vh;
+    padding-bottom: 30px;
+}
+
+}
+

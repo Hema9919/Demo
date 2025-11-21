@@ -1,5 +1,7 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 import HomePage from "./pages/HomePage";
 import CustomersSuppliers from "./pages/CustomersSuppliers";
 import Users from "./pages/Users";
@@ -20,21 +22,110 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LoginPage />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/clients" element={<CustomersSuppliers />} />
-        <Route path="/user" element={<Users />} />
-        <Route path="/store" element={<Store />} />
-        <Route path="/delivery-permit" element={<DeliveryPermit />} />
-        <Route path="/production" element={<Production />} />
-        <Route path="/operation" element={<OperationPage />} />
-        <Route path="/cash" element={<Safe />} />
-        <Route path="/debt" element={<Dept />} />
-        <Route path="/statement" element={<Statement />} />
-        <Route path="/notefication" element={<NoteficationPage />} />
-        <Route path="/networks" element={<CachPage />} />
+
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <HomePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/clients"
+          element={
+            <ProtectedRoute>
+              <CustomersSuppliers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/user"
+          element={
+            <ProtectedRoute>
+              <Users />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/store"
+          element={
+            <ProtectedRoute>
+              <Store />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/delivery-permit"
+          element={
+            <ProtectedRoute>
+              <DeliveryPermit />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/production"
+          element={
+            <ProtectedRoute>
+              <Production />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/operation"
+          element={
+            <ProtectedRoute>
+              <OperationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cash"
+          element={
+            <ProtectedRoute>
+              <Safe />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/debt"
+          element={
+            <ProtectedRoute>
+              <Dept />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/statement"
+          element={
+            <ProtectedRoute>
+              <Statement />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/notefication"
+          element={
+            <ProtectedRoute>
+              <NoteficationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/networks"
+          element={
+            <ProtectedRoute>
+              <CachPage />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/classificationreport"
-          element={<ClassificationReport />}
+          element={
+            <ProtectedRoute>
+              <ClassificationReport />
+            </ProtectedRoute>
+          }
         />
       </Routes>
     </BrowserRouter>

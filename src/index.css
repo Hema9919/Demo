@@ -1,8 +1,4 @@
 /*colors*/
-body {
-  zoom: 0.99; /* قلل أو زود حسب جهاز العميل */
-}
-
 :root {
   --color-light-blue: #eefbfd;
   --color-white: #ffffff;
@@ -158,5 +154,3 @@ input {
   border-radius: 10px;
   color: var(--color-dark-blue);
 }
-
-
