@@ -1,8 +1,5 @@
 import "./css/Targetnumbers.css";
-import {
-  PercentageincreaseIcon,
-  PercentagedecreaseIcon,
-} from "./icons/icons";
+import { PercentageincreaseIcon, PercentagedecreaseIcon } from "./icons/icons";
 
 const Targetnumbers = ({ targets }) => {
   return (
@@ -15,10 +12,17 @@ const Targetnumbers = ({ targets }) => {
               <Icon />
               <p>{item.title}</p>
             </div>
-            <p className="num">{item.number}</p>
-            <div className="increase">
-              {item.isIncrease ? <PercentageincreaseIcon /> : <PercentagedecreaseIcon />}
-              <p>{item.change} {item.isIncrease ? "زيادة" : "نقص"}</p>
+            <div className="flexrow">
+              <div className="increase">
+                صرف
+                <p>{item.numberout}</p>
+                <PercentageincreaseIcon />
+              </div>
+              <div className="increase">
+                استلام
+                <p>{item.numberin}</p>
+                <PercentagedecreaseIcon />
+              </div>
             </div>
           </div>
         );

@@ -16,6 +16,8 @@ import NoteficationPage from "./pages/NoteficationPage";
 import LoginPage from "./pages/LoginPage";
 import ClassificationReport from "./pages/Classification report/ClassificationReport";
 import CachPage from "./pages/CachPage";
+import Budget from "./pages/Budget";
+import OrderCustomer from "./pages/OrderCustomer";
 
 function App() {
   return (
@@ -124,6 +126,22 @@ function App() {
           element={
             <ProtectedRoute>
               <ClassificationReport />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/budget"
+          element={
+            <ProtectedRoute>
+              <Budget />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute>
+              <OrderCustomer />
             </ProtectedRoute>
           }
         />

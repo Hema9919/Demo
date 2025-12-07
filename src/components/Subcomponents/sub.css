@@ -183,12 +183,6 @@
   border-radius: 6px;
 }
 
-
-
-
-
-
-
 /*cardsview*/
 .cards-container {
   display: flex;
@@ -206,12 +200,11 @@
   border: 1px solid #e8e8e8;
   border-radius: 14px;
   padding: 15px;
-  box-shadow: 0px 2px 6px rgba(0,0,0,0.06);
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.06);
   direction: rtl;
   gap: 10px;
   display: flex;
   flex-direction: column;
-  
 }
 
 /* العنوان */
@@ -245,7 +238,6 @@ hr {
   justify-content: space-between;
   margin: 8px 0;
   color: #444;
-  
 }
 
 .item-label {
@@ -293,31 +285,16 @@ hr {
   background: #b83d3d27;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*الحذف*/
 .delete-wrapper {
   text-align: center;
   padding: 25px;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-direction: column;
-gap: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
 }
-
-
 
 .delete-title {
   font-size: 18px;
@@ -329,11 +306,10 @@ gap: 15px;
 .delete-actions {
   display: flex;
   justify-content: center;
-gap: 15px;
+  gap: 15px;
   flex-direction: column;
   width: 50%;
   align-items: center;
-
 }
 
 .btn-cancel {

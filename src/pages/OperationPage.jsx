@@ -20,8 +20,8 @@ import {
 /*MainModel*/
 import MainModal from "../components/MainModelP";
 import Targetnumbers from "../components/Targetnumbers";
-import Buy from "./../components/Buy";
-import Sell from './../components/Sell';
+import Buy from "../components/Buyoperation/Buy";
+import Sell from "../components/Buyoperation/Sell";
 
 const OperationPage = () => {
   const targetData = [
@@ -60,14 +60,13 @@ const OperationPage = () => {
         icon={<OperationsIcon />}
         actions={
           <>
-            <input type="text" placeholder="بحث" className="inputc" />
             <button
               className="buttonglobal bluebutton"
               onClick={() => setOpen(true)}
             >
               إضافة جديد
             </button>
-            <button className="operabut green">
+            {/* <button className="operabut green">
               <EyeIcon />
             </button>
             <button className="operabut lightgreen">
@@ -78,7 +77,7 @@ const OperationPage = () => {
             </button>
             <button className="operabut teal">
               <ExelIcon />
-            </button>
+            </button> */}
           </>
         }
         filters={
@@ -105,12 +104,12 @@ const OperationPage = () => {
               </div>
             </div>
             <div className="SC">
-              <button
+              {/* <button
                 style={{ backgroundColor: "#04307e" }}
                 className="operabut"
               >
                 <SearchIcon />
-              </button>
+              </button> */}
               <button
                 style={{ backgroundColor: "#62b7e5" }}
                 className="operabut"
@@ -126,7 +125,6 @@ const OperationPage = () => {
         onClose={() => setOpen(false)}
         title="إضافة عملية جديدة"
         icon={<Add />}
-        
       >
         <div className="divider"></div>
         <div className="choose borderdiv">
@@ -157,8 +155,7 @@ const OperationPage = () => {
           </div>
         </div>
         {userType === "buy" && <Buy />}
-                {userType === "sell" && <Sell />}
-
+        {userType === "sell" && <Sell />}
       </MainModal>
     </div>
   );

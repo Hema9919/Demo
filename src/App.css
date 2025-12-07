@@ -68,7 +68,7 @@ Colors
   border-radius: 20px;
   border-right: 5px solid var(--color-medium-blue);
   width: 100%;
-  padding: 10px;
+  padding: 30px;
 }
 .target .title {
   display: flex;
@@ -342,7 +342,7 @@ Colors
   justify-content: center;
 }
 /*9-Buy*/
-.buy {
+/* .buy {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -478,7 +478,7 @@ input {
 .four .buttons{
   margin-top: 10px;
   margin-bottom: 10px;
-}
+} */
 /*10-CalculatingPurchaseamount*/
 .calculatP{
   display: flex;

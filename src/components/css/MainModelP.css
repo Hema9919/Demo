@@ -3,7 +3,7 @@
   /* position: fixed; */
   /* inset: 0; */
   /* خلفية بيضاء خفيفة جدًا */
-  background: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(5, 5, 5, 0.35) !important;
   /* البلور */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -18,7 +18,7 @@
   background: #ffffff;
   max-width: 100%;
   border-radius: 14px;
-  padding: 24px;
+  padding: 40px;
   position: relative;
   /* ظل ناعم */
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
@@ -26,6 +26,9 @@
   max-height: 90vh;
   overflow-y: auto;
   width: 100%;
+  margin-left: 50px;
+  margin-right: 50px;
+  scrollbar-width: none;
 }
 
 /* أنميشن محترم */

@@ -60,15 +60,22 @@ input,
 select {
   border-radius: 10px;
   border: 0.1px solid #c5c2c259;
-  padding-right: 10px;
-}
-p:nth-of-type(2) {
-  color: var(--color-medium-blue);
+  padding-right: 10px !important;
+  padding: 10px 0 10px 0;
+  text-align: right !important;
+  direction: rtl !important;
 }
 label,
-input {
+input,
+select {
+  margin-bottom: 10px !important;
   display: flex;
   width: 100%;
+  justify-content: right;
+}
+
+p:nth-of-type(2) {
+  color: var(--color-medium-blue);
 }
 .buttonglobal {
   width: 145px;
@@ -96,6 +103,9 @@ input {
 }
 .orangebutton {
   background-color: var(--color-orange);
+}
+.red {
+  background-color: rgb(184, 27, 27);
 }
 .popup {
   width: 90%;
@@ -152,7 +162,9 @@ input {
   border-radius: 10px;
   color: var(--color-dark-blue);
 }
-
+.towform {
+  display: flex;
+}
 /*الريبونسيف*/
 @media (min-width: 768px) and (max-width: 1024px) {
   /* تعديلات التابلت */
@@ -162,6 +174,11 @@ input {
 @media (max-width: 767px) {
   .side {
     display: none !important;
+  }
+  .targetnumber {
+    display: flex;
+    flex-direction: column;
+    padding: 10px !important;
   }
   .Gside {
     margin-right: 0; /* علشان يبدأ بعد الـ sidebar */
@@ -216,4 +233,21 @@ input {
     overflow-x: auto; /* Scroll أفقي */
     overflow-y: hidden;
   }
+  .buy .one{
+    flex-direction: column;
+  }
+    .buy .one .part1,.part2{
+      width: 100% !important;
+  }
+    .buy .lables{
+    flex-direction: column;
+  }
+  .buy .buttonsfour{
+    display: flex;
+    flex-direction: column;
+  }
+ 
+}
+.tablesales .Gside {
+  margin-right: 0px !important; /* علشان يبدأ بعد الـ sidebar */
 }

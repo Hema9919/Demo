@@ -40,14 +40,12 @@
   gap: 10px;
   margin-bottom: 10px;
 }
-.formcustmor {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
+.formcustmorhalf{
+    width: 50%;
+  margin-left: 10px;
+
 }
-.formuser {
-  flex-direction: column !important;
-}
+
 .upload-container {
   width: 100%;
 }
@@ -96,3 +94,21 @@
   font-size: 18px;
   color: #555;
 }
+
+/*الحالة*/
+.status-required {
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+  background-color: #ff000033 !important;
+  color: red !important;
+  font-weight: bold !important;
+}
+
+.status-ok {
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+  background-color: #00aa0044 !important;
+  color: green !important;
+  font-weight: bold !important;
+}
+

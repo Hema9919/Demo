@@ -4,14 +4,11 @@ import SideBar from "./../components/SideBar";
 import NavNotification from "./../components/NavNotification";
 import Targetnumbers from "./../components/Targetnumbers";
 import Operations from "../components/Operations";
+import Success from "../components/Subcomponents/Success";
+
 import {
   ShopIcon,
   ClientsIcon,
-  EyeIcon,
-  ExelIcon,
-  PDFIcon,
-  FilterIcon,
-  SearchIcon,
   ClearIcon,
   Add,
 } from "../components/icons/icons";
@@ -42,8 +39,61 @@ const CustomersSuppliers = () => {
     },
   ];
   const [open, setOpen] = useState(false);
+  const token = localStorage.getItem("token");
 
   const [userType, setUserType] = useState("customer"); // 'customer' أو 'supplier'
+  const [success, setSuccess] = useState(false);
+
+  {
+    /* فورم العميل */
+  }
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    address: "",
+    note: "",
+    name_user: "",
+    password: "",
+    sort_type: "عميل", // دايماً عميل زي ما قلت
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async () => {
+    try {
+      const res = await fetch(
+        "https://backendtwo.mansourpack.com/api/client/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`, // ← هنا خط التوكن
+          },
+
+          body: JSON.stringify(form),
+        }
+      );
+
+      const data = await res.json();
+      console.log(data);
+        setSuccess(true);
+        setForm({
+          name: "",
+          phone: "",
+          address: "",
+          note: "",
+          name_user: "",
+          password: "",
+          sort_type: "عميل",
+        });
+        setTimeout(() => setSuccess(false), 3000);
+      } catch (error) {
+      console.error(error);
+      alert("حدث خطأ أثناء الإضافة");
+    }
+  };
 
   return (
     <div>
@@ -55,24 +105,12 @@ const CustomersSuppliers = () => {
         icon={<ClientsIcon />}
         actions={
           <>
-            <input type="text" placeholder="بحث" />
+            {/* <input type="text" placeholder="بحث" /> */}
             <button
               className="buttonglobal bluebutton"
               onClick={() => setOpen(true)}
             >
               إضافة جديد
-            </button>
-            <button className="operabut green">
-              <EyeIcon />
-            </button>
-            <button className="operabut lightgreen">
-              <FilterIcon />
-            </button>
-            <button className="operabut pink">
-              <PDFIcon />
-            </button>
-            <button className="operabut teal">
-              <ExelIcon />
             </button>
           </>
         }
@@ -100,12 +138,6 @@ const CustomersSuppliers = () => {
               </div>
             </div>
             <div className="SC">
-              <button
-                style={{ backgroundColor: "#04307e" }}
-                className="operabut"
-              >
-                <SearchIcon />
-              </button>
               <button
                 style={{ backgroundColor: "#62b7e5" }}
                 className="operabut"
@@ -153,31 +185,69 @@ const CustomersSuppliers = () => {
         {/* فورم العميل */}
         {userType === "customer" && (
           <div>
-            <form action="" className="formcustmor">
+            <form className="formcustmor" onSubmit={(e) => e.preventDefault()}>
               <div className="borderdiv">
                 <h6 className="titleform">معلومات العميل</h6>
-                <label htmlFor="">الاسم</label>
-                <input type="text" />
-                <label htmlFor="">رقم الهاتف</label>
-                <input type="text" />
-                <label htmlFor="">العنوان</label>
-                <input type="text" />
-                <label htmlFor="">ملاحظات</label>
-                <input type="text" />
+
+                <label>الاسم</label>
+                <input
+                  type="text"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                />
+
+                <label>رقم الهاتف</label>
+                <input
+                  type="text"
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                />
+
+                <label>العنوان</label>
+                <input
+                  type="text"
+                  name="address"
+                  value={form.address}
+                  onChange={handleChange}
+                />
+
+                <label>ملاحظات</label>
+                <input
+                  type="text"
+                  name="note"
+                  value={form.note}
+                  onChange={handleChange}
+                />
               </div>
+
               <div className="borderdiv">
                 <h6 className="titleform">معلومات الحساب</h6>
-                <label htmlFor="">اسم المستخدم</label>
-                <input type="text" />
-                <label htmlFor="">البريد الالكتروني</label>
-                <input type="text" />
-                <label htmlFor="">كلمة المرور</label>
-                <input type="text" />
+
+                <label>اسم المستخدم</label>
+                <input
+                  type="text"
+                  name="name_user"
+                  value={form.name_user}
+                  onChange={handleChange}
+                />
+
+                <label>كلمة المرور</label>
+                <input
+                  type="password"
+                  name="password"
+                  value={form.password}
+                  onChange={handleChange}
+                />
               </div>
             </form>
-            <button className="buttonglobal bluebutton">اضافة</button>
+            <button className="buttonglobal bluebutton" onClick={handleSubmit}>
+              اضافة
+            </button>{" "}
           </div>
         )}
+        {success && <Success />}
 
         {/* فورم المورد */}
         {userType === "supplier" && (

@@ -10,7 +10,7 @@
   --color-black: #000000;
 }
 /*3-Targetnymbers*/
-.targetnumber .target {
+/* .targetnumber .target {
   background-color: var(--color-light-blue);
   border-radius: 20px;
   border-right: 5px solid var(--color-medium-blue);
@@ -45,4 +45,4 @@
   font-size: 14px;
   line-height: 1;
   margin: 0;
-}
+} */

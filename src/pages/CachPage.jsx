@@ -5,7 +5,6 @@ import SideBar from "../components/SideBar";
 import NavNotification from "../components/NavNotification";
 import Operations from "../components/Operations";
 import {
-  DeliverypermitIcon,
   EyeIcon,
   ExelIcon,
   PDFIcon,

@@ -1,0 +1,74 @@
+import { ShopIcon } from "../icons/icons";
+
+const ItemCardsView = ({ data, actions }) => {
+  return (
+    <div className="cards-container Gside">
+      {data.map((item, idx) => (
+        <div className="user-card" key={idx}>
+          {/* اسم الصنف + الحالة */}
+          <div
+            className="card-header"
+            style={{ display: "flex", alignItems: "center", gap: "10px" }}
+          >
+            <i className="icon-store">
+              <ShopIcon />
+            </i>
+            <h3>{item.name}</h3>
+            <span
+              style={{
+                padding: "3px 8px",
+                borderRadius: "6px",
+                background: item.status === "مطلوب" ? "#ff000033" : "#00aa0044",
+                color: item.status === "مطلوب" ? "red" : "green",
+                fontWeight: "bold",
+                fontSize: "0.8rem",
+                marginRight:"50px"
+              }}
+            >
+              {item.status}
+            </span>
+          </div>
+
+          <hr />
+
+          {/* المخزون / الحد الأدنى / الوزن المتوفر */}
+          <div className="item-row">
+            <span className="item-label">المخزون</span>
+            <span className="item-value">{item.stock}</span>
+          </div>
+          <div className="item-row">
+            <span className="item-label">الوحدة</span>
+            <span className="item-value">{item.unit}</span>
+          </div>
+          <div className="item-row">
+            <span className="item-label">الحد الأدنى</span>
+            <span className="item-value">{item.min_stock}</span>
+          </div>
+
+          <div className="item-row">
+            <span className="item-label">الوزن المتوفر</span>
+            <span className="item-value">{item.available_weight}</span>
+          </div>
+
+          {/* تاريخ الإضافة */}
+          <div className="item-row">
+            <span className="item-label">تاريخ الإضافة</span>
+            <span className="item-value">{item.created_at?.slice(0, 10)}</span>
+          </div>
+
+          {/* الأزرار */}
+          <div className="card-footer">
+            {actions[1] && (
+              <button className="btn-edit">{actions[1](item)}</button>
+            )}
+            {actions[2] && (
+              <button className="btn-deletee">{actions[2](item)}</button>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default ItemCardsView;

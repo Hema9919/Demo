@@ -518,7 +518,6 @@ import Operations from "./../components/Operations";
 import Success from "../components/Subcomponents/Success";
 import TableView from "../components/Subcomponents/TableView";
 import CardsView from "../components/Subcomponents/CardsView";
-
 import {
   ClientsIcon,
   ClearIcon,
@@ -529,28 +528,22 @@ import {
   EdittIcon,
   EyeeIcon,
 } from "../components/icons/icons";
-
 import MainModal from "../components/MainModelP";
 import Delete from "./../components/Subcomponents/Delete";
 
 const User = () => {
   const [open, setOpen] = useState(false);
   const [showTable, setShowTable] = useState(true);
-
   // ADD USER FORM
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("employee");
-
   const [success, setSuccess] = useState(false);
   const [showPass, setShowPass] = useState(false);
-
   const [users, setUsers] = useState([]);
-
   const [page, setPage] = useState(1);
   const limit = 10;
-
   const fetchUsers = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -608,12 +601,10 @@ const User = () => {
       if (response.ok) {
         setSuccess(true);
         fetchUsers();
-
         setName("");
         setEmail("");
         setPassword("");
         setRole("employee");
-
         setTimeout(() => setSuccess(false), 3000);
       } else alert(data.message || "خطأ أثناء إضافة المستخدم");
     } catch {
@@ -675,6 +666,57 @@ const User = () => {
   const [openDelete, setOpenDelete] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
 
+  const handleDelete = async () => {
+    if (!selectedUser) return;
+
+    const token = localStorage.getItem("token");
+
+    try {
+      const res = await fetch(
+        `https://backendtwo.mansourpack.com/api/employee/destroy/${selectedUser.id}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (res.ok) {
+        console.log("DELETED SUCCESS");
+        setOpenDelete(false);
+        fetchUsers(); // تحديث القائمة بعد الحذف
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // FILTERS
+  const [filters, setFilters] = useState({
+    name: "",
+    role: "",
+    date: "",
+  });
+
+  const filteredUsers = users.filter((u) => {
+    const matchName = u.name.toLowerCase().includes(filters.name.toLowerCase());
+    const matchRole = filters.role ? u.role === filters.role : true;
+    const matchDate = filters.date
+      ? u.created_at.startsWith(filters.date)
+      : true;
+    return matchName && matchRole && matchDate;
+  });
+
+  const columns = [
+    { label: "#", key: "index" },
+    { label: "الاسم", key: "name" },
+    { label: "البريد", key: "email" },
+    { label: "الدور", key: "role" },
+    { label: "تاريخ الإنشاء", key: "created_at" },
+  ];
+  
   const actions = [
     (row) => (
       <span
@@ -710,56 +752,6 @@ const User = () => {
         <DeleteIcon style={{ cursor: "pointer" }} />
       </span>
     ),
-  ];
-const handleDelete = async () => {
-  if (!selectedUser) return;
-
-  const token = localStorage.getItem("token");
-
-  try {
-    const res = await fetch(
-      `https://backendtwo.mansourpack.com/api/employee/destroy/${selectedUser.id}`,
-      {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: "application/json",
-        },
-      }
-    );
-
-    if (res.ok) {
-      console.log("DELETED SUCCESS");
-      setOpenDelete(false);
-      fetchUsers(); // تحديث القائمة بعد الحذف
-    }
-  } catch (err) {
-    console.error(err);
-  }
-};
-
-  // FILTERS
-  const [filters, setFilters] = useState({
-    name: "",
-    role: "",
-    date: "",
-  });
-
-  const filteredUsers = users.filter((u) => {
-    const matchName = u.name.toLowerCase().includes(filters.name.toLowerCase());
-    const matchRole = filters.role ? u.role === filters.role : true;
-    const matchDate = filters.date
-      ? u.created_at.startsWith(filters.date)
-      : true;
-    return matchName && matchRole && matchDate;
-  });
-
-  const columns = [
-    { label: "#", key: "index" },
-    { label: "الاسم", key: "name" },
-    { label: "البريد", key: "email" },
-    { label: "الدور", key: "role" },
-    { label: "تاريخ الإنشاء", key: "created_at" },
   ];
 
   return (
@@ -852,7 +844,6 @@ const handleDelete = async () => {
           actions={actions}
         />
       )}
-
       {/* ADD USER MODAL */}
       <MainModal
         isOpen={open}
@@ -864,10 +855,8 @@ const handleDelete = async () => {
           <form className="formcustmor formuser">
             <label>الاسم</label>
             <input value={name} onChange={(e) => setName(e.target.value)} />
-
             <label>البريد الالكتروني</label>
             <input value={email} onChange={(e) => setEmail(e.target.value)} />
-
             <label>كلمة المرور</label>
             <div style={{ position: "relative" }}>
               <input
@@ -889,22 +878,18 @@ const handleDelete = async () => {
                 {showPass ? <HidePassIcon /> : <ShowPassIcon />}
               </span>
             </div>
-
             <label>الدور</label>
             <select value={role} onChange={(e) => setRole(e.target.value)}>
               <option value="admin">Admin</option>
               <option value="employee">Employee</option>
             </select>
           </form>
-
           <button className="buttonglobal bluebutton" onClick={handleAddUser}>
             إضافة
           </button>
-
           {success && <Success />}
         </div>
       </MainModal>
-
       {/* SHOW MODAL */}
       <MainModal
         isOpen={openShow}
@@ -928,7 +913,6 @@ const handleDelete = async () => {
           </div>
         )}
       </MainModal>
-
       {/* EDIT MODAL */}
       <MainModal
         isOpen={openEdit}
@@ -984,7 +968,6 @@ const handleDelete = async () => {
           </>
         )}
       </MainModal>
-
       {/* DELETE POPUP */}
       {openDelete && (
         <Delete

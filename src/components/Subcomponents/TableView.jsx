@@ -8,7 +8,7 @@ const TableView = ({
   total,
   limit,
   onPageChange,
-  tableId
+  tableId,
 }) => {
   return (
     <div className="Gside">
@@ -53,10 +53,19 @@ const TableView = ({
             {data.length > 0 ? (
               data.map((row, idx) => (
                 <tr key={idx}>
+                  {/* {columns.map((col, ci) => (
+                    <td key={ci}>
+                      {col.key === "index"
+                        ? (page - 1) * limit + idx + 1
+                        : row[col.key]}
+                    </td>
+                  ))} */}
                   {columns.map((col, ci) => (
                     <td key={ci}>
                       {col.key === "index"
                         ? (page - 1) * limit + idx + 1
+                        : col.render
+                        ? col.render(row[col.key], row)
                         : row[col.key]}
                     </td>
                   ))}

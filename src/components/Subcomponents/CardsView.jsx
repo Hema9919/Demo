@@ -45,3 +45,5 @@ const CardsView = ({ data, actions }) => {
 };
 
 export default CardsView;
+
+

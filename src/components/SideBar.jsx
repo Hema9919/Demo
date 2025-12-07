@@ -44,10 +44,17 @@ const SideBar = () => {
     },
     { label: "الفاتورة", icon: <InvoiceIcon />, path: "/invoice" },
     { label: "الشيكات", icon: <NetworksIcon />, path: "/networks" },
-    { label: "تقرير الصنف", icon: <ItemreportIcon />, path: "/classificationreport" },
+    {
+      label: "تقرير الصنف",
+      icon: <ItemreportIcon />,
+      path: "/classificationreport",
+    },
     { label: "الانتاج", icon: <ProductionIcon />, path: "/production" },
     { label: "ادارة الموظفين", icon: <StaffmanagementIcon />, path: "/staff" },
     { label: "الاعدادات", icon: <SettingsIcon />, path: "/settings" },
+
+    { label: "الموازنة", icon: <SettingsIcon />, path: "/budget" },
+    { label: "طلبات العملاء", icon: <SettingsIcon />, path: "/orders" },
   ];
 
   return (
