@@ -55,6 +55,7 @@ const SideBar = () => {
 
     { label: "الموازنة", icon: <SettingsIcon />, path: "/budget" },
     { label: "طلبات العملاء", icon: <SettingsIcon />, path: "/orders" },
+    { label: "HR (Human Resources)", icon:  <StaffmanagementIcon />, path: "/hr" },
   ];
 
   return (

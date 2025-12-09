@@ -1,0 +1,17 @@
+.settingsHR {
+  margin-right: 255px;
+  padding: 20px;
+  background-color: var(--color-white);
+  margin-bottom: 5px;
+  margin-left: 5px;
+  border-radius: 10px;
+  gap: 10px;
+}
+.partHr {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+}

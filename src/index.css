@@ -88,6 +88,9 @@ p:nth-of-type(2) {
 .bluebutton {
   background-color: var(--color-dark-blue);
 }
+.smawybutton {
+  background-color: #2888c5;
+}
 .greenbutton {
   background-color: var(--color-green);
 }

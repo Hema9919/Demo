@@ -18,6 +18,14 @@ import ClassificationReport from "./pages/Classification report/ClassificationRe
 import CachPage from "./pages/CachPage";
 import Budget from "./pages/Budget";
 import OrderCustomer from "./pages/OrderCustomer";
+import HR from "./HR System/pages/HR";
+import EmployeesHR from './HR System/pages/EmployeesHR';
+import DeductionsAdditionsHR from './HR System/pages/DeductionsAdditionsHR';
+import SalaryPaymentsHR from './HR System/pages/SalaryPaymentsHR';
+import WeeklyReportHR from './HR System/pages/WeeklyReportHR';
+import AttendanceHR from './HR System/pages/AttendanceHR ';
+import DepartureHR from './HR System/pages/DepartureHR';
+import SettingsHR from './HR System/pages/SettingsHR';
 
 function App() {
   return (
@@ -142,6 +150,71 @@ function App() {
           element={
             <ProtectedRoute>
               <OrderCustomer />
+            </ProtectedRoute>
+          }
+        />
+        {/* {hr} */}
+        <Route
+          path="/hr"
+          element={
+            <ProtectedRoute>
+              <HR />
+            </ProtectedRoute>
+          }
+        />
+            {/* <Route
+          path="/employeeshr"
+          element={
+            <ProtectedRoute>
+              <EmployeesHR />
+            </ProtectedRoute>
+          }
+        /> */}
+        <Route
+          path="/employeeshr"
+          element={
+            <ProtectedRoute>
+              <EmployeesHR />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/deductionsadditionshr"
+          element={
+            <ProtectedRoute>
+              <DeductionsAdditionsHR />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/salarypaymentshr"
+          element={
+            <ProtectedRoute>
+              <SalaryPaymentsHR />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/weeklyreporthr"
+          element={
+            <ProtectedRoute>
+              <WeeklyReportHR  />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/attendancedeparturhr"
+          element={
+            <ProtectedRoute>
+              <DepartureHR />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settingshr"
+          element={
+            <ProtectedRoute>
+              <SettingsHR />
             </ProtectedRoute>
           }
         />
