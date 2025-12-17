@@ -10,8 +10,15 @@ import {
 } from "../../components/icons/icons";
 import TableView from "./../../components/Subcomponents/TableView";
 import { useState } from "react";
+import MainModal from './../../components/MainModelP';
+import { Add } from './../../components/icons/icons';
+import Success from './../../components/Subcomponents/Success';
 
 const HR = () => {
+  /*فتح فورم الاضافه*/
+    const [open, setOpen] = useState(false);
+    const [success, setSuccess] = useState(false);
+
   /*الجدول*/
   const [page, setPage] = useState(1);
   const limit = 10;
@@ -60,7 +67,7 @@ const HR = () => {
             <button className="buttonglobal smawybutton">
               الزيادة السنوية
             </button>
-            <button className="buttonglobal bluebutton">إضافة جديد</button>
+            <button  onClick={() => setOpen(true)} className="buttonglobal bluebutton">إضافة جديد</button>
           </>
         }
         filters={
@@ -113,6 +120,22 @@ const HR = () => {
         onPageChange={(p) => setPage(p)}
         actions={actions}
       />
+  {/* فورم الاضافه */}
+    <MainModal
+          isOpen={open}
+          onClose={() => setOpen(false)}
+          title="إضافة موظف جديد"
+          icon={<Add />}
+        >
+          {/* فورم المستخدم */}
+          <div>
+         
+  
+        
+          
+          </div>
+        </MainModal>
+        {success && <Success />}
     </div>
   );
 };

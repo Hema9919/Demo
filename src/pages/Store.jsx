@@ -17,14 +17,15 @@ import {
   UploadIcon,
   DeleteIcon,
   EdittIcon,
-  EyeeIcon,
 } from "../components/icons/icons";
 /*MainModel*/
 import MainModal from "../components/MainModelP";
 import ItemCardsView from "../components/Subcomponents/ItemCardsView";
+import SuccessEdite from "./../components/Subcomponents/SuccessEdite";
 const Store = () => {
   /*form adding*/
   const token = localStorage.getItem("token");
+  const [successedit, setSuccessEdit] = useState(false);
 
   const [items, setItems] = useState([]);
   const [filteredItems, setFilteredItems] = useState([]);
@@ -36,7 +37,7 @@ const Store = () => {
   const [selectedItem, setSelectedItem] = useState(null);
   /**********************************************************************************Department*/
   useEffect(() => {
-    fetch("https://backendtwo.mansourpack.com/api/item/department/index", {
+    fetch("https://backendthree.mansourpack.com/api/item/department/index", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -51,7 +52,7 @@ const Store = () => {
 
   /***********************************************************************unit*/
   useEffect(() => {
-    fetch("https://backendtwo.mansourpack.com/api/item/unit/index", {
+    fetch("https://backendthree.mansourpack.com/api/item/unit/index", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -93,7 +94,7 @@ const Store = () => {
     if (unit !== "") formData.append("unit", unit);
     images.forEach((img) => formData.append("images[]", img));
 
-    fetch("https://backendtwo.mansourpack.com/api/item/store", {
+    fetch("https://backendthree.mansourpack.com/api/item/store", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}` },
       body: formData,
@@ -102,16 +103,60 @@ const Store = () => {
       .then((data) => {
         setSuccess(true);
         setTimeout(() => setSuccess(false), 2000);
+        fetchSummary();
+
         fetchItems(); // ← تحديث القائمة
       })
       .catch((err) => console.log(err));
   };
 
+  /*سحب التقارير*/
+  const [totalCount, setTotalCount] = useState(0);
+  const [goodCount, setGoodCount] = useState(0);
+
+  const fetchSummary = async () => {
+    try {
+      const res = await fetch(
+        "https://backendthree.mansourpack.com/api/item/index",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.status) {
+        setTotalCount(data.total_count);
+        setGoodCount(data.good_count);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  useEffect(() => {
+    fetchSummary();
+  }, []);
+  const targetData = [
+    {
+      icon: ShopIcon,
+      title: "عدد الاصناف",
+      stats: [{ label: "العدد", value: totalCount }],
+    },
+    {
+      icon: NumberCategoryIcon,
+      title: "عدد الاصناف المطلوبة",
+      stats: [{ label: "العدد", value: goodCount }],
+    },
+  ];
+  const [open, setOpen] = useState(false);
+
   /*تحميل الداتا من api */
+  const IMAGE_BASE_URL = "https://backendthree.mansourpack.com/";
+
   const fetchItems = async () => {
     try {
       const res = await fetch(
-        "https://backendtwo.mansourpack.com/api/item/index",
+        "https://backendthree.mansourpack.com/api/item/index",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -122,20 +167,25 @@ const Store = () => {
       const data = await res.json();
 
       if (data.status) {
-        const newItems = data.data.map((item) => {
-          const status = item.stock < item.min_stock ? "مطلوب" : "جيد";
-
-          const unitName =
-            units.find((u) => u.id == item.unit)?.name || item.unit;
+        const newItems = data.data.map((item, index) => {
+          const unitName = units.find((u) => u.id == item.unit)?.name || "-";
 
           const departmentName =
             departments.find((d) => d.id === item.department_id)?.name || "-";
 
           return {
             ...item,
-            status,
+            index: index + 1,
+            status: item.status, // ✅ من الـ API مباشرة
             unit_name: unitName,
             department_name: departmentName,
+            // ✅ الصورة
+            image:
+              item.images && item.images.length > 0
+                ? IMAGE_BASE_URL + item.images[0].image_path
+                : null,
+
+            created_at: item.created_at.split("T")[0],
           };
         });
 
@@ -150,26 +200,9 @@ const Store = () => {
   useEffect(() => {
     if (units.length && departments.length) {
       fetchItems();
+      fetchSummary();
     }
   }, [units, departments]);
-
-  const targetData = [
-    {
-      icon: ShopIcon,
-      title: "عدد الاصناف",
-      number: 45582,
-      change: 12.5,
-      isIncrease: true,
-    },
-    {
-      icon: NumberCategoryIcon,
-      title: "عدد الاصناف المطلوبة",
-      number: 12345,
-      change: 5.2,
-      isIncrease: false,
-    },
-  ];
-  const [open, setOpen] = useState(false);
 
   /*فلتر*/
   // FILTERS
@@ -201,6 +234,27 @@ const Store = () => {
   const [showTable, setShowTable] = useState(true);
   const columns = [
     { label: "#", key: "index" },
+    {
+      label: "الصورة",
+      key: "image",
+      render: (value) =>
+        value ? (
+          <img
+            src={value}
+            alt="item"
+            style={{
+              width: "100px",
+              height: "100px",
+              objectFit: "cover",
+              borderRadius: "8px",
+              border: "1px solid #ddd",
+            }}
+          />
+        ) : (
+          <span>—</span>
+        ),
+    },
+
     { label: "الصنف", key: "name" },
     { label: "المخزون", key: "stock" },
     { label: "الوحدة", key: "unit_name" },
@@ -233,7 +287,7 @@ const Store = () => {
 
     try {
       const res = await fetch(
-        `https://backendtwo.mansourpack.com/api/item/destroy/${selectedItem.id}`,
+        `https://backendthree.mansourpack.com/api/item/destroy/${selectedItem.id}`,
         {
           method: "DELETE",
           headers: {
@@ -251,39 +305,43 @@ const Store = () => {
     }
   };
 
-  // const actions = [
-  //   (row) => (
-  //     <span
-  //     onClick={async () => {
-  //       const details = await fetchUserDetails(row.id);
-  //       setSelectedUser(details);
-  //       setOpenEdit(true);
-  //     }}
-  //     >
-  //       <EdittIcon style={{ cursor: "pointer" }} />
-  //     </span>
-  //   ),
+  /*التعديل*/
+  const [openEdit, setOpenEdit] = useState(false);
+  const handleUpdateItem = async () => {
+    const token = localStorage.getItem("token");
+    const formData = new FormData();
+    formData.append("name", selectedItem.name);
+    formData.append("stock", selectedItem.stock);
+    formData.append("min_stock", selectedItem.min_stock);
+    formData.append("unit", selectedItem.unit);
+    formData.append("department_id", selectedItem.department_id);
 
-  //   (row) => (
-  //     <span
-  //       onClick={() => {
-  //         setSelectedItem(row);
-  //         setOpenDelete(true);
-  //       }}
-  //     >
-  //       <DeleteIcon style={{ cursor: "pointer", color: "red" }} />
-  //     </span>
-  //   ),
-  // ];
+    // لو فيه صور جديدة
+    // images.forEach(img => formData.append("images[]", img));
+
+    await fetch(
+      `https://backendthree.mansourpack.com/api/item/update/${selectedItem.id}`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` }, // لا تضع Content-Type عند FormData
+        body: formData,
+      }
+    );
+
+    fetchItems(); // تحديث الجدول بعد التعديل
+    fetchSummary();
+    setSuccessEdit(true);
+    setOpenEdit(false); // إغلاق الـ modal
+  };
+
   const actions = [
     (row) => (
-      <span>
-        <EyeeIcon style={{ cursor: "pointer" }} />
-      </span>
-    ),
-
-    (row) => (
-      <span>
+      <span
+        onClick={() => {
+          setSelectedItem(row); // حفظ بيانات الصنف المحدد
+          setOpenEdit(true); // فتح الـ modal
+        }}
+      >
         <EdittIcon style={{ cursor: "pointer" }} />
       </span>
     ),
@@ -299,7 +357,12 @@ const Store = () => {
       </span>
     ),
   ];
-
+  /*التحويل بين الكارد والجدول*/
+  const [viewMode, setViewMode] = useState("table"); // <-- table أو card
+  const handleToggleView = () => {
+    setViewMode(viewMode === "table" ? "card" : "table");
+    setShowTable(!showTable);
+  };
   return (
     <div>
       <SideBar />
@@ -315,6 +378,9 @@ const Store = () => {
               onClick={() => setOpen(true)}
             >
               إضافة جديد
+            </button>
+            <button className="buttonglobal banfseg" onClick={handleToggleView}>
+              {viewMode === "table" ? "عرض كروت" : "عرض جدول"}
             </button>
           </>
         }
@@ -505,6 +571,87 @@ const Store = () => {
           {success && <Success />}
         </div>
       </MainModal>
+
+      {/* Edit POPUP */}
+      <MainModal
+        isOpen={openEdit}
+        onClose={() => setOpenEdit(false)}
+        title="تعديل الصنف"
+      >
+        {selectedItem && (
+          <>
+            <form className="formcustmor">
+              <label>اسم الصنف</label>
+              <input
+                value={selectedItem.name}
+                onChange={(e) =>
+                  setSelectedItem({ ...selectedItem, name: e.target.value })
+                }
+              />
+
+              <label>المخزون</label>
+              <input
+                type="number"
+                value={selectedItem.stock}
+                onChange={(e) =>
+                  setSelectedItem({ ...selectedItem, stock: e.target.value })
+                }
+              />
+
+              <label>الحد الأدنى</label>
+              <input
+                type="number"
+                value={selectedItem.min_stock}
+                onChange={(e) =>
+                  setSelectedItem({
+                    ...selectedItem,
+                    min_stock: e.target.value,
+                  })
+                }
+              />
+
+              <label>الوحدة</label>
+              <select
+                value={selectedItem.unit}
+                onChange={(e) =>
+                  setSelectedItem({ ...selectedItem, unit: e.target.value })
+                }
+              >
+                {units.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.name}
+                  </option>
+                ))}
+              </select>
+
+              <label>القسم</label>
+              <select
+                value={selectedItem.department_id}
+                onChange={(e) =>
+                  setSelectedItem({
+                    ...selectedItem,
+                    department_id: e.target.value,
+                  })
+                }
+              >
+                {departments.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            </form>
+            <button
+              className="buttonglobal bluebutton"
+              onClick={handleUpdateItem}
+            >
+              حفظ التعديلات
+            </button>
+          </>
+        )}
+      </MainModal>
+      {successedit && <SuccessEdite />}
+
       {/* DELETE POPUP */}
       {openDelete && (
         <Delete

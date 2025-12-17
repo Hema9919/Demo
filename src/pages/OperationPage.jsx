@@ -1,6 +1,6 @@
 import "./css/Pages.css";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SideBar from "./../components/SideBar";
 import NavNotification from "./../components/NavNotification";
 import Operations from "./../components/Operations";
@@ -17,33 +17,86 @@ import MainModal from "../components/MainModelP";
 import Targetnumbers from "../components/Targetnumbers";
 import Buy from "../components/Buyoperation/Buy";
 import Sell from "../components/Buyoperation/Sell";
+import BuyTable from "../components/Buyoperation/BuyTable";
+import SellTable from "../components/Buyoperation/SellTable";
 
 const OperationPage = () => {
-  const targetData = [
-    {
-      icon: UserblueIcon,
-      title: "عدد العمليات",
-      number: 45582,
-      change: 12.5,
-      isIncrease: true,
-    },
-    {
-      icon: NumberCategoryIcon,
-      title: "عدد الشراء",
-      number: 12345,
-      change: 5.2,
-      isIncrease: false,
-    },
-    {
-      icon: TargetIcon,
-      title: "عدد البيع",
-      number: 12345,
-      change: 5.2,
-      isIncrease: false,
-    },
-  ];
+  // OperationPage.jsx
+  const [filterName, setFilterName] = useState("");
+  const [filterDate, setFilterDate] = useState("");
+
+  const [targetData, setTargetData] = useState([]);
+
+  useEffect(() => {
+    const fetchReport = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        const res = await fetch(
+          "https://backendthree.mansourpack.com/api/purshase/report",
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = await res.json();
+        if (!data.status) return;
+
+        const purchaseCount = data.purchases?.count || 0;
+        const purchaseTotal = data.purchases?.total_price || 0;
+
+        const salesCount = data.sales?.count || 0;
+        const salesTotal = data.sales?.total_price || 0;
+
+        const totalOperations = purchaseCount + salesCount;
+
+        const totalRemaining = data.debts?.total_remaining || 0;
+        const totalPaid = data.debts?.total_paid || 0;
+
+        setTargetData([
+          {
+            icon: UserblueIcon,
+            title: "عدد العمليات",
+            stats: [{ label: "الإجمالي", value: totalOperations }],
+          },
+          {
+            icon: TargetIcon,
+            title: "المشتريات",
+            stats: [
+              { label: "عدد", value: purchaseCount },
+              { label: "الإجمالي", value: purchaseTotal },
+            ],
+          },
+          {
+            icon: TargetIcon,
+            title: "المبيعات",
+            stats: [
+              { label: "عدد", value: salesCount },
+              { label: "الإجمالي", value: salesTotal },
+            ],
+          },
+          {
+            icon: NumberCategoryIcon,
+            title: "الديون",
+            stats: [
+              { label: "المتبقي", value: totalRemaining },
+              { label: "المدفوع", value: totalPaid },
+            ],
+          },
+        ]);
+      } catch (error) {
+        console.error("خطأ في جلب التقرير:", error);
+      }
+    };
+
+    fetchReport();
+  }, []);
   const [open, setOpen] = useState(false);
   const [userType, setUserType] = useState("buy"); // 'sell' أو 'buy'
+  const [userType2, setUserType2] = useState("buy"); // 'sell' أو 'buy'
 
   return (
     <div>
@@ -61,50 +114,32 @@ const OperationPage = () => {
             >
               إضافة جديد
             </button>
-            {/* <button className="operabut green">
-              <EyeIcon />
-            </button>
-            <button className="operabut lightgreen">
-              <FilterIcon />
-            </button>
-            <button className="operabut pink">
-              <PDFIcon />
-            </button>
-            <button className="operabut teal">
-              <ExelIcon />
-            </button> */}
           </>
         }
         filters={
           <div className="bodyoperation">
             <div className="filters">
               <div className="filter">
-                <label htmlFor="">رقم العملية</label>
-                <input type="text" placeholder="ابحث" />
+                <label htmlFor="">اسم العميل</label>
+                <input
+                  type="text"
+                  placeholder="ابحث"
+                  value={filterName}
+                  onChange={(e) => setFilterName(e.target.value)}
+                />
               </div>
+
               <div className="filter">
-                {" "}
-                <label htmlFor="">المورد</label>
-                <input type="text" placeholder="ابحث" />
-              </div>
-              <div className="filter">
-                {" "}
-                <label htmlFor="">الصنف</label>
-                <input type="text" placeholder="ابحث" />
-              </div>
-              <div className="filter">
-                {" "}
                 <label htmlFor="">التاريخ</label>
-                <input type="text" placeholder="ابحث" />
+                <input
+                  type="date"
+                  placeholder="ابحث"
+                  value={filterDate}
+                  onChange={(e) => setFilterDate(e.target.value)}
+                />
               </div>
             </div>
             <div className="SC">
-              {/* <button
-                style={{ backgroundColor: "#04307e" }}
-                className="operabut"
-              >
-                <SearchIcon />
-              </button> */}
               <button
                 style={{ backgroundColor: "#62b7e5" }}
                 className="operabut"
@@ -115,6 +150,27 @@ const OperationPage = () => {
           </div>
         }
       />
+      {/* جدول المشتريات اول المبيعات */}
+      <div className="Gside">
+        <button
+          onClick={() => setUserType2("sell")}
+          className="redbutton buttonglobal"
+        >
+          مبيعات
+        </button>
+        <button
+          onClick={() => setUserType2("buy")}
+          className="greenbutton buttonglobal"
+        >
+          مشتريات
+        </button>
+      </div>
+      {userType2 === "buy" && (
+        <BuyTable filterName={filterName} filterDate={filterDate} />
+      )}
+      {userType2 === "sell" && (
+        <SellTable filterName={filterName} filterDate={filterDate} />
+      )}
       <MainModal
         isOpen={open}
         onClose={() => setOpen(false)}

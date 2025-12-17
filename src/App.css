@@ -1,5 +1,4 @@
-Colors
-:root {
+Colors :root {
   --color-light-blue: #eefbfd;
   --color-white: #ffffff;
   --color-dark-blue: #04307e;
@@ -90,10 +89,17 @@ Colors
   align-items: center;
   gap: 10px;
   background-color: #d6e8f4;
-  width: 120px;
+  width: 150px;
   border-radius: 10px;
   padding: 3px;
 }
+.flexrow {
+  display: flex;
+  flex-wrap: wrap;      /* يخلي العناصر تنتقل لسطر جديد لو ما فيش مساحة */
+  gap: 10px;            /* مسافة بين العناصر */
+}
+
+
 .target .increase p {
   font-size: 14px;
   line-height: 1;
@@ -480,12 +486,12 @@ input {
   margin-bottom: 10px;
 } */
 /*10-CalculatingPurchaseamount*/
-.calculatP{
+.calculatP {
   display: flex;
   align-items: start;
   flex-direction: column;
 }
-.calculatP .lables{
+.calculatP .lables {
   display: flex;
   justify-content: space-around;
   padding: 10px;
@@ -503,19 +509,19 @@ input {
   flex-direction: column;
   margin-top: 10px;
 }
-.calculatP  .button button{
+.calculatP .button button {
   margin-top: 10px;
   color: #000000 !important;
 }
 /*11 WeightCalculation*/
-.calculatW{
+.calculatW {
   display: flex;
   align-items: start;
   flex-direction: column;
   gap: 10px;
 }
-.calculatW .part1{
-    display: flex;
+.calculatW .part1 {
+  display: flex;
   flex-direction: column;
   border: 1px solid #c5c2c259;
   padding: 10px;
@@ -528,21 +534,20 @@ input {
   border-radius: 10px;
   color: var(--color-dark-blue);
 }
-.calculatW .lables{
-    display: flex;
+.calculatW .lables {
+  display: flex;
   justify-content: space-around;
   padding: 10px;
   border-radius: 10px;
   gap: 10px;
 }
-.calculatW .part1 .numbers{
-      display: flex;
+.calculatW .part1 .numbers {
+  display: flex;
   justify-content: space-around;
   gap: 10px;
-
 }
-.calculatW .buttons{
-    display: flex;
+.calculatW .buttons {
+  display: flex;
   gap: 10px;
   align-items: center;
 }

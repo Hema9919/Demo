@@ -12,7 +12,7 @@ const MainModal = ({ isOpen, onClose, title, icon, children }) => {
           {icon && <span className="text-blue-600 text-3xl">{icon}</span>}
           <h5 className="text-2xl font-bold text-gray-800">{title}</h5>
         </div>
-
+<div class="divider"></div>
         {/* Content */}
         <div>
           {children}

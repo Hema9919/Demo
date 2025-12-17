@@ -45,7 +45,7 @@
 //   const [note, setNote] = useState("");
 
 //   const sendData = async () => {
-//   const url = "https://backendtwo.mansourpack.com/api/purshase/store";
+//   const url = "https://backendthree.mansourpack.com/api/purshase/store";
 
 //   if (!token) {
 //     console.error("TOKEN غير موجود!");
@@ -190,7 +190,7 @@
 //         const token = localStorage.getItem("token");
 
 //         const res = await fetch(
-//           "https://backendtwo.mansourpack.com/api/client/index",
+//           "https://backendthree.mansourpack.com/api/client/index",
 //           {
 //             headers: {
 //               "Content-Type": "application/json",
@@ -237,7 +237,7 @@
 //       try {
 //         const token = localStorage.getItem("token");
 //         const res = await fetch(
-//           `https://backendtwo.mansourpack.com/api/client/recommendation/${selectedClientId}`,
+//           `https://backendthree.mansourpack.com/api/client/recommendation/${selectedClientId}`,
 //           {
 //             headers: {
 //               "Content-Type": "application/json",
@@ -1191,7 +1191,7 @@ const Buy = () => {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-          "https://backendtwo.mansourpack.com/api/client/index",
+          "https://backendthree.mansourpack.com/api/client/index",
           {
             headers: {
               "Content-Type": "application/json",
@@ -1234,7 +1234,7 @@ const Buy = () => {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(
-        `https://backendtwo.mansourpack.com/api/client/recommendation/${selectedClientId}`,
+        `https://backendthree.mansourpack.com/api/client/recommendation/${selectedClientId}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -1471,7 +1471,7 @@ const Buy = () => {
   };
 
   const sendData = async () => {
-    const url = "https://backendtwo.mansourpack.com/api/purshase/store";
+    const url = "https://backendthree.mansourpack.com/api/purshase/store";
 
     if (!token) {
       console.error("TOKEN غير موجود!");
@@ -1524,7 +1524,7 @@ const Buy = () => {
       let total_price = total_price_b;
 
       if (discountVal + taxVal !== 0) {
-        total_price = total_price - (total_price_b * (discountVal + taxVal));
+        total_price = total_price - total_price_b * (discountVal + taxVal);
       }
 
       return {
@@ -1685,10 +1685,8 @@ const Buy = () => {
         </div>
       )}
       <form>
-
-
         <div className="one">
-        {/* //معبومات العمليه */}
+          {/* //معبومات العمليه */}
           <div className="part1">
             <h5 className="htitle">معلومات العملية</h5>
             <div className="lables">
@@ -1710,8 +1708,8 @@ const Buy = () => {
               </div>
             </div>
           </div>
-       {/*معلومات  الدفع */}
-        <div className="part2">
+          {/*معلومات  الدفع */}
+          <div className="part2">
             <h5 className="htitle">معلومات الدفع</h5>
             <div className="lables">
               <div className="lable full">
@@ -1739,261 +1737,254 @@ const Buy = () => {
           </div>
         </div>
 
-
-
         <br></br>
         {/* //تفاصيل العميل */}
         <div className="tow">
-            <h5 className="htitle">تفاصيل العميل</h5>
-            <div className="lable">
-              <select value={selectedClientId} onChange={handleSelectClient}>
-                <option value="" disabled>
-                  اختر العميل
+          <h5 className="htitle">تفاصيل العميل</h5>
+          <div className="lable">
+            <select value={selectedClientId} onChange={handleSelectClient}>
+              <option value="" disabled>
+                اختر العميل
+              </option>
+
+              {clients.map((client) => (
+                <option key={client.id} value={client.id}>
+                  {client.name}
                 </option>
-
-                {clients.map((client) => (
-                  <option key={client.id} value={client.id}>
-                    {client.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {selectedClient && (
-              <div className="details">
-                <div className="user">
-                  <ClientsIcon />
-                  <LableData head="الاسم" data={selectedClient.name} />
-                </div>
-                  <div className="user">
-                    <ClientsIcon />
-                    <LableData
-                      head="اجمالي المبيعات"
-                      data={selectedClient.sales_count}
-                    />
-                  </div>
-
-                  <div className="user">
-                    <ClientsIcon />
-                    <LableData
-                      head="اجمالي مبلغ المبيعات"
-                      data={selectedClient.sales_total}
-                    />
-                  </div>
-
-                  <div className="user">
-                    <ClientsIcon />
-                    <LableData
-                      head="اجمالي المشتريات"
-                      data={selectedClient.purchase_count}
-                    />
-                  </div>
-
-                  <div className="user">
-                    <ClientsIcon />
-                    <LableData
-                      head="اجمالي مبلغ المشتريات"
-                      data={selectedClient.purchase_total}
-                    />
-                  </div>
-                  <div className="user">
-                    <ClientsIcon />
-                    <LableData
-                      head="المتبقي"
-                      data={selectedClient.total_remaining_debt}
-                    />
-                  </div>
-
-                  <div className="user">
-                    <ClientsIcon />
-                    <LableData
-                      head="مدين / دائن"
-                      data={selectedClient.has_debt ? "عليه دين" : "مفيش دين"}
-                    />
-                  </div>
+              ))}
+            </select>
+          </div>
+          {selectedClient && (
+            <div className="details">
+              <div className="user">
+                <ClientsIcon />
+                <LableData head="الاسم" data={selectedClient.name} />
               </div>
-            )}
+              <div className="user">
+                <ClientsIcon />
+                <LableData
+                  head="اجمالي المبيعات"
+                  data={selectedClient.sales_count}
+                />
+              </div>
+
+              <div className="user">
+                <ClientsIcon />
+                <LableData
+                  head="اجمالي مبلغ المبيعات"
+                  data={selectedClient.sales_total}
+                />
+              </div>
+
+              <div className="user">
+                <ClientsIcon />
+                <LableData
+                  head="اجمالي المشتريات"
+                  data={selectedClient.purchase_count}
+                />
+              </div>
+
+              <div className="user">
+                <ClientsIcon />
+                <LableData
+                  head="اجمالي مبلغ المشتريات"
+                  data={selectedClient.purchase_total}
+                />
+              </div>
+              <div className="user">
+                <ClientsIcon />
+                <LableData
+                  head="المتبقي"
+                  data={selectedClient.total_remaining_debt}
+                />
+              </div>
+
+              <div className="user">
+                <ClientsIcon />
+                <LableData
+                  head="مدين / دائن"
+                  data={selectedClient.has_debt ? "عليه دين" : "مفيش دين"}
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         <br></br>
- 
+
         {/* معلومات الاصناف */}
         <div className="four">
+          <h5 className="htitle">معلومات الاصناف</h5>
+          <div>
+            <div className="lables">
+              <div className="lable full">
+                <label htmlFor="">الصنف</label>
+                <select
+                  value={selectedItemId || ""}
+                  onChange={(e) => {
+                    // لازم القيمة تكون نص رقم بس
+                    const id = parseInt(e.target.value, 10);
 
-            <h5 className="htitle">معلومات الاصناف</h5>
-            <div>
-              <div className="lables">
-                <div className="lable full">
-                  <label htmlFor="">الصنف</label>
+                    console.log("VALUE FROM SELECT =", e.target.value);
+                    console.log("TYPE =", typeof e.target.value);
+
+                    setSelectedItemId(id);
+
+                    // جلب اسم الصنف المعروض
+                    const name = e.target.options[e.target.selectedIndex].text;
+                    setSelectedItemName(name);
+                  }}
+                >
+                  <option value="" disabled>
+                    اختر الصنف
+                  </option>
+
+                  {recommendations.recommended.length > 0 && (
+                    <optgroup label="الموصى بها">
+                      {recommendations.recommended.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+
+                  {recommendations.others.length > 0 && (
+                    <optgroup label="أخرى">
+                      {recommendations.others.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                </select>
+              </div>
+              <div className="lable full">
+                <label htmlFor="">المقاس</label>
+                <input
+                  type="number"
+                  value={size}
+                  onChange={(e) => setSize(e.target.value)}
+                />{" "}
+              </div>
+              <div className="lable full">
+                <div className="lable">
+                  <label htmlFor="">نوع السعر</label>
                   <select
-                    value={selectedItemId || ""}
-                    onChange={(e) => {
-                      // لازم القيمة تكون نص رقم بس
-                      const id = parseInt(e.target.value, 10);
-
-                      console.log("VALUE FROM SELECT =", e.target.value);
-                      console.log("TYPE =", typeof e.target.value);
-
-                      setSelectedItemId(id);
-
-                      // جلب اسم الصنف المعروض
-                      const name =
-                        e.target.options[e.target.selectedIndex].text;
-                      setSelectedItemName(name);
-                    }}
+                    value={pricetype}
+                    onChange={(e) => setPricetype(e.target.value)}
                   >
                     <option value="" disabled>
-                      اختر الصنف
+                      اختر نوع السعر
                     </option>
-
-                    {recommendations.recommended.length > 0 && (
-                      <optgroup label="الموصى بها">
-                        {recommendations.recommended.map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.name}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-
-                    {recommendations.others.length > 0 && (
-                      <optgroup label="أخرى">
-                        {recommendations.others.map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.name}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                  </select>
-                </div>
-                <div className="lable full">
-                  <label htmlFor="">المقاس</label>
-                  <input
-                    type="text"
-                    value={size}
-                    onChange={(e) => setSize(e.target.value)}
-                  />{" "}
-                </div>
-                <div className="lable full">
-                  <div className="lable">
-                    <label htmlFor="">نوع السعر</label>
-                    <select
-                      value={pricetype}
-                      onChange={(e) => setPricetype(e.target.value)}
-                    >
-                      <option value="" disabled>
-                        اختر نوع السعر
-                      </option>
-                      <option value="رابطة او رول">رابطة او رول</option>
-                      <option value="السعر بالطن">السعر بالطن</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="lable full">
-                  <label htmlFor="">السعر</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                  />
-                </div>
-              </div>
-              <br></br>
-              <div className="lables">
-                <div className="lable">
-                  <label htmlFor="">الوزن</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                  />
-                </div>
-                <div className="lable">
-                  <label htmlFor="">العدد</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={quantity}
-                    onChange={(e) => setQuantity(e.target.value)}
-                  />
-                </div>
-                <div className="lable">
-                  <label htmlFor="">نسبة المصنعية</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={manufacturingrate}
-                    onChange={(e) => setManufacturingrate(e.target.value)}
-                  />
-                </div>
-                <div className="lable">
-                  <label htmlFor="">البيان</label>
-                  <input
-                    type="text"
-                    value={noteg}
-                    onChange={(e) => setNoteg(e.target.value)}
-                  />
-                </div>
-              </div>
-              <br></br>
-
-              <div className="lables">
-                <div className="lable full">
-                  <label htmlFor="">قيمة الخصم</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    max="0.9"
-                    value={discount}
-                    onChange={(e) => {
-                      let v = parseFloat(e.target.value);
-
-                      if (v > 0.9) v = 0.9; // منع أي قيمة أكبر من 0.9
-                      if (v < 0 || isNaN(v)) v = 0; // منع القيم السالبة
-
-                      setDiscount(v);
-                    }}
-                  />
-                </div>
-
-                <div className="lable full">
-                  <label htmlFor="">ضريبة أرباح تجارية</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    max="0.9"
-                    value={tax}
-                    onChange={(e) => {
-                      let v = parseFloat(e.target.value);
-
-                      if (v > 0.9) v = 0.9;
-                      if (v < 0 || isNaN(v)) v = 0;
-
-                      setTax(v);
-                    }}
-                  />
-                </div>
-
-                <div className="lable full">
-                  <label htmlFor="">النوع</label>
-                  <select
-                    value={type}
-                    onChange={(e) => setType(e.target.value)}
-                  >
-                    <option value="" disabled>
-                      اختر النوع
-                    </option>
-                    <option value="package">لفة</option>
-                    <option value="cutting">مقصوص</option>
+                    <option value="رابطة او رول">رابطة او رول</option>
+                    <option value="السعر بالطن">السعر بالطن</option>
                   </select>
                 </div>
               </div>
-              <br></br>
+              <div className="lable full">
+                <label htmlFor="">السعر</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                />
+              </div>
             </div>
-            <div className="tablesales full">
-               <div className="buttonsfour">
+            <br></br>
+            <div className="lables">
+              <div className="lable">
+                <label htmlFor="">الوزن</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                />
+              </div>
+              <div className="lable">
+                <label htmlFor="">العدد</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={quantity}
+                  onChange={(e) => setQuantity(e.target.value)}
+                />
+              </div>
+              <div className="lable">
+                <label htmlFor="">نسبة المصنعية</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={manufacturingrate}
+                  onChange={(e) => setManufacturingrate(e.target.value)}
+                />
+              </div>
+              <div className="lable">
+                <label htmlFor="">البيان</label>
+                <input
+                  type="text"
+                  value={noteg}
+                  onChange={(e) => setNoteg(e.target.value)}
+                />
+              </div>
+            </div>
+            <br></br>
+
+            <div className="lables">
+              <div className="lable full">
+                <label htmlFor="">قيمة الخصم</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  max="0.9"
+                  value={discount}
+                  onChange={(e) => {
+                    let v = parseFloat(e.target.value);
+
+                    if (v > 0.9) v = 0.9; // منع أي قيمة أكبر من 0.9
+                    if (v < 0 || isNaN(v)) v = 0; // منع القيم السالبة
+
+                    setDiscount(v);
+                  }}
+                />
+              </div>
+
+              <div className="lable full">
+                <label htmlFor="">ضريبة أرباح تجارية</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  max="0.9"
+                  value={tax}
+                  onChange={(e) => {
+                    let v = parseFloat(e.target.value);
+
+                    if (v > 0.9) v = 0.9;
+                    if (v < 0 || isNaN(v)) v = 0;
+
+                    setTax(v);
+                  }}
+                />
+              </div>
+
+              <div className="lable full">
+                <label htmlFor="">النوع</label>
+                <select value={type} onChange={(e) => setType(e.target.value)}>
+                  <option value="" disabled>
+                    اختر النوع
+                  </option>
+                  <option value="package">لفة</option>
+                  <option value="cutting">مقصوص</option>
+                </select>
+              </div>
+            </div>
+            <br></br>
+          </div>
+          <div className="tablesales full">
+            <div className="buttonsfour">
               <button
                 type="button"
                 className="buttonglobal bluebutton"
@@ -2001,49 +1992,49 @@ const Buy = () => {
               >
                 اضافة
               </button>
-          <button
-            type="button"
-            className="buttonglobal orangebutton"
-            onClick={() => setOpenIamount(true)}
-          >
-            حساب مبلغ الاستيراد
-          </button>
+              <button
+                type="button"
+                className="buttonglobal orangebutton"
+                onClick={() => setOpenIamount(true)}
+              >
+                حساب مبلغ الاستيراد
+              </button>
 
-          <button
-            type="button"
-            className="buttonglobal fayroz"
-            onClick={() => setOpenW(true)}
-          >
-            حساب وزن البكرة
-          </button>
-          <button type="button" className="buttonglobal red">
-            حساب الوزن بالكيلو
-          </button>
-        </div>
-              <br></br>
-
-              <TableView
-                tableId="table-to-print"
-                columns={columns}
-                data={tableData.slice((page - 1) * limit, page * limit)} // <-- هنا
-                page={page}
-                total={items.length}
-                limit={limit}
-                onPageChange={(p) => setPage(p)}
-                actions={actions}
-              />
+              <button
+                type="button"
+                className="buttonglobal fayroz"
+                onClick={() => setOpenW(true)}
+              >
+                حساب وزن البكرة
+              </button>
+              <button type="button" className="buttonglobal red">
+                حساب الوزن بالكيلو
+              </button>
             </div>
+            <br></br>
+
+            <TableView
+              tableId="table-to-print"
+              columns={columns}
+              data={tableData.slice((page - 1) * limit, page * limit)} // <-- هنا
+              page={page}
+              total={items.length}
+              limit={limit}
+              onPageChange={(p) => setPage(p)}
+              actions={actions}
+            />
+          </div>
         </div>
-        
-       <div className="save">
-        <button
-          type="button"
-          className="buttonglobal bluebutton"
-          onClick={sendData}
-        >
-          حفظ المطلوب
-        </button>
-       </div>
+
+        <div className="save">
+          <button
+            type="button"
+            className="buttonglobal bluebutton"
+            onClick={sendData}
+          >
+            حفظ المطلوب
+          </button>
+        </div>
       </form>
       {success && <Success />}
       {/* تعديل العنصر */}
@@ -2074,7 +2065,7 @@ const Buy = () => {
             <div className="lable">
               <label>المقاس</label>
               <input
-                type="text"
+                type="number"
                 value={editingItem.size || ""}
                 onChange={(e) =>
                   setEditingItem({ ...editingItem, size: e.target.value })

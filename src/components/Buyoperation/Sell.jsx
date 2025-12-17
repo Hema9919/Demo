@@ -43,7 +43,7 @@ const Sell = () => {
         const token = localStorage.getItem("token");
 
         const res = await fetch(
-          "https://backendtwo.mansourpack.com/api/client/index",
+          "https://backendthree.mansourpack.com/api/client/index",
           {
             headers: {
               "Content-Type": "application/json",
@@ -86,7 +86,7 @@ const Sell = () => {
       try {
         const token = localStorage.getItem("token");
         const res = await fetch(
-          `https://backendtwo.mansourpack.com/api/client/recommendation/${selectedClientId}`,
+          `https://backendthree.mansourpack.com/api/client/recommendation/${selectedClientId}`,
           {
             headers: {
               "Content-Type": "application/json",
@@ -311,7 +311,7 @@ const Sell = () => {
   };
 
   const sendData = async () => {
-    const url = "https://backendtwo.mansourpack.com/api/sale/store";
+    const url = "https://backendthree.mansourpack.com/api/sale/store";
 
     if (!token) {
       console.error("TOKEN غير موجود!");
@@ -379,6 +379,7 @@ const Sell = () => {
         ...baseItem,
         total_weight,
         total_price: final_price,
+        total_price_b: total_price, // 👈 السعر قبل الخصم والضريبة
       };
     });
 
@@ -686,7 +687,7 @@ const Sell = () => {
               <div className="lable full">
                 <label htmlFor="">المقاس</label>
                 <input
-                  type="text"
+                  type="number"
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
                 />
@@ -837,8 +838,7 @@ const Sell = () => {
             </div>
           </div>
         </div>
-             <div className="save">
-    
+        <div className="save">
           <button
             type="button"
             className="buttonglobal bluebutton "
@@ -846,7 +846,7 @@ const Sell = () => {
           >
             حفظ الفاتورة
           </button>
-       </div>
+        </div>
       </form>
 
       {success && <Success />}

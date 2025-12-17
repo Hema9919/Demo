@@ -58,11 +58,11 @@ const ItemCardsView = ({ data, actions }) => {
 
           {/* الأزرار */}
           <div className="card-footer">
-            {actions[1] && (
-              <button className="btn-edit">{actions[1](item)}</button>
+            {actions[0] && (
+              <button className="btn-edit">{actions[0](item)}</button>
             )}
-            {actions[2] && (
-              <button className="btn-deletee">{actions[2](item)}</button>
+            {actions[1] && (
+              <button className="btn-deletee">{actions[1](item)}</button>
             )}
           </div>
         </div>

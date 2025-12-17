@@ -28,7 +28,7 @@ const OrderCustomer = () => {
     status: "",
   });
   const fetchOrders = async () => {
-    fetch("https://backendtwo.mansourpack.com/api/orderdone/index", {
+    fetch("https://backendthree.mansourpack.com/api/orderdone/index", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -90,30 +90,30 @@ const OrderCustomer = () => {
     { label: "اسم العميل", key: "client_id" },
     { label: "نسبة الاستكمال", key: "done_percentage" },
     { label: "التاريخ", key: "created_at" },
-  {
-  label: "حالة الطلب",
-  key: "done_percentage",
-  render: (value) => {
-    // value هنا هو done_percentage للصف الحالي
-    const statusText = parseFloat(value) === 100 ? "تم التنفيذ" : "جاري التنفيذ";
+    {
+      label: "حالة الطلب",
+      key: "done_percentage",
+      render: (value) => {
+        // value هنا هو done_percentage للصف الحالي
+        const statusText =
+          parseFloat(value) === 100 ? "تم التنفيذ" : "جاري التنفيذ";
 
-    return (
-      <span
-        style={{
-          display: "inline-block",
-          margin: "5px",
-          padding: "5px 10px",
-          borderRadius: "6px",
-          color: "#fff",
-          background: parseFloat(value) === 100 ? "#6ec1ff" : "#003f7f",
-        }}
-      >
-        {statusText}
-      </span>
-    );
-  },
-}
-
+        return (
+          <span
+            style={{
+              display: "inline-block",
+              margin: "5px",
+              padding: "5px 10px",
+              borderRadius: "6px",
+              color: "#fff",
+              background: parseFloat(value) === 100 ? "#6ec1ff" : "#003f7f",
+            }}
+          >
+            {statusText}
+          </span>
+        );
+      },
+    },
   ];
   const [selectedOrder, setSelectedOrder] = useState(null);
 
@@ -152,7 +152,7 @@ const OrderCustomer = () => {
 
     try {
       const response = await fetch(
-        `https://backendtwo.mansourpack.com/api/orderdone/update/${selectedOrder.id}`,
+        `https://backendthree.mansourpack.com/api/orderdone/update/${selectedOrder.id}`,
         {
           method: "POST",
           headers: {

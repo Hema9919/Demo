@@ -1,15 +1,10 @@
 import "./css/Pages.css";
-
+import SafeCard from "../components/Subcomponents/SafeCard";
 import { useState, useEffect } from "react";
 import SideBar from "./../components/SideBar";
 import NavNotification from "./../components/NavNotification";
 import Operations from "./../components/Operations";
 import {
-  EyeIcon,
-  ExelIcon,
-  PDFIcon,
-  FilterIcon,
-  SearchIcon,
   ClearIcon,
   Add,
   CashIcon,
@@ -35,55 +30,78 @@ const Safe = () => {
   const fetchData = async () => {
     try {
       const res = await fetch(
-        "https://backendtwo.mansourpack.com/api/report-financial/index",
+        "https://backendthree.mansourpack.com/api/report-financial/index",
         {
+          method: "POST", // 👈 مهم جدًا
           headers: {
+            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
+          body: JSON.stringify({
+            // لو فيه فلاتر (اختياري)
+            from: null,
+            to: null,
+            cash_box_id: null,
+          }),
         }
       );
 
-      const data = await res.json();
+      if (!res.ok) {
+        console.error("HTTP ERROR:", res.status);
+        return;
+      }
 
-      if (!data.status) return;
+      const data = await res.json();
+      console.log("API RESPONSE 👉", data);
+
+      if (!data?.status) return;
 
       const breakdown = data.overall.breakdown;
 
-      // بناء البيانات حسب المطلوب
-      const formattedData = [
+      setTargetData([
         {
           icon: ShopIcon,
           title: "النقدية",
-          numberin: breakdown.cash.in,
-          numberout: breakdown.cash.out,
+          stats: [
+            { label: "استلام", value: breakdown.cash.in },
+            { label: "صرف", value: breakdown.cash.out },
+          ],
         },
         {
           icon: ShopIcon,
           title: "الشيكات",
-          numberin: breakdown.cheque.in,
-          numberout: breakdown.cheque.out,
+          stats: [
+            { label: "استلام", value: breakdown.cheque.in },
+            { label: "صرف", value: breakdown.cheque.out },
+          ],
         },
         {
           icon: ShopIcon,
-          title: "ايداع",
-          numberin: breakdown.deposit.in,
-          numberout: breakdown.deposit.out,
+          title: "الإيداع",
+          stats: [
+            { label: "استلام", value: breakdown.deposit.in },
+            { label: "صرف", value: breakdown.deposit.out },
+          ],
         },
         {
           icon: NumberCategoryIcon,
           title: "حساب المصنع",
-          number: data.overall.total_current_balance,
-          numberin: data.overall.total_in,
-          numberout: data.overall.total_out,
+          stats: [
+            { label: "إجمالي داخل", value: data.overall.total_in },
+            { label: "إجمالي خارج", value: data.overall.total_out },
+            {
+              label: "الرصيد الحالي",
+              value: data.overall.total_current_balance,
+            },
+          ],
         },
-      ];
-
-      setTargetData(formattedData);
+      ]);
     } catch (error) {
       console.log("Error loading financial data:", error);
     }
   };
+
   useEffect(() => {
     fetchData();
   }, []);
@@ -102,7 +120,7 @@ const Safe = () => {
 
   // تحميل الحسابات
   useEffect(() => {
-    fetch("https://backendtwo.mansourpack.com/api/cash-box/index", {
+    fetch("https://backendthree.mansourpack.com/api/cash-box/index", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -141,7 +159,7 @@ const Safe = () => {
 
     try {
       const response = await fetch(
-        "https://backendtwo.mansourpack.com/api/cheque/store",
+        "https://backendthree.mansourpack.com/api/cheque/store",
         {
           method: "POST",
           headers: {
@@ -155,8 +173,8 @@ const Safe = () => {
       const result = await response.json();
       console.log(result);
       setSuccess(true);
+      fetchTableData();
       fetchData();
-      fetchData2();
     } catch (error) {
       console.error(error);
       alert("حدث خطأ أثناء إضافة الشيك");
@@ -175,7 +193,7 @@ const Safe = () => {
 
   // تحميل بيانات صناديق النقدية
   useEffect(() => {
-    fetch("https://backendtwo.mansourpack.com/api/cash-box/index", {
+    fetch("https://backendthree.mansourpack.com/api/cash-box/index", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -209,7 +227,7 @@ const Safe = () => {
 
     try {
       const response = await fetch(
-        "https://backendtwo.mansourpack.com/api/cash/store",
+        "https://backendthree.mansourpack.com/api/cash/store",
         {
           method: "POST",
           headers: {
@@ -223,8 +241,8 @@ const Safe = () => {
       const result = await response.json();
       console.log(result);
       setSuccess(true);
+      fetchTableData();
       fetchData();
-      fetchData2();
     } catch (error) {
       console.error(error);
       alert("حدث خطأ أثناء الإرسال");
@@ -240,13 +258,12 @@ const Safe = () => {
   const [depositDate, setDepositDate] = useState("");
   const [depositNote, setDepositNote] = useState("");
   const [orderRef, setOrderRef] = useState("");
-
   const [boxArray, setBoxArray] = useState([]);
   const [pickedBox, setPickedBox] = useState("");
 
   // تحميل الحسابات
   useEffect(() => {
-    fetch("https://backendtwo.mansourpack.com/api/cash-box/index", {
+    fetch("https://backendthree.mansourpack.com/api/cash-box/index", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (res) => {
@@ -281,7 +298,7 @@ const Safe = () => {
 
     try {
       const res = await fetch(
-        "https://backendtwo.mansourpack.com/api/deposit/store",
+        "https://backendthree.mansourpack.com/api/deposit/store",
         {
           method: "POST",
           headers: {
@@ -294,29 +311,111 @@ const Safe = () => {
 
       const result = await res.json();
       console.log(result);
-        setSuccess(true);
-        setTimeout(() => setSuccess(false), 3000);
-
-        fetchData();
-      fetchData2();
+      setSuccess(true);
+      setTimeout(() => setSuccess(false), 3000);
+      fetchTableData();
+      fetchData();
     } catch (err) {
       console.error(err);
       alert("حدث خطأ أثناء إضافة الإيداع");
     }
   };
 
-  /******************************************************table*/
-  const [showTable, setShowTable] = useState(true);
-  const columns = [
+  const [activeTable, setActiveTable] = useState("deposit");
+  // القيم: deposit | cash | cheque
+
+  const [transactions, setTransactions] = useState([]);
+  const [filteredTransactions, setFilteredTransactions] = useState([]);
+
+  /*جميع الجداول*/
+  const fetchTableData = async (type) => {
+    let url = "";
+
+    if (type === "deposit") url = "/api/deposit/index";
+    if (type === "cash") url = "/api/cash/index";
+    if (type === "cheque") url = "/api/cheque/index";
+
+    try {
+      const res = await fetch(`https://backendthree.mansourpack.com${url}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const data = await res.json();
+      if (!data.status) return;
+
+      const formatted = data.data.map((item, index) => {
+        const baseRow = {
+          index: index + 1,
+          id: item.id,
+          operation_type: item.operation_type === "out" ? "صرف" : "استلام",
+          amount: item.amount,
+          description: item.description,
+          created_at: new Date(item.created_at).toLocaleDateString("ar-EG"),
+        };
+
+        // ====== إيداع ======
+        if (type === "deposit") {
+          return {
+            ...baseRow,
+            order_number: item.order_number || "-",
+          };
+        }
+
+        // ====== نقدية ======
+        if (type === "cash") {
+          return baseRow;
+        }
+
+        // ====== شيكات ======
+        if (type === "cheque") {
+          return {
+            ...baseRow,
+            cheque_number: item.cheque_number || "-",
+            bank_name: item.bank_name || "-",
+          };
+        }
+
+        return baseRow;
+      });
+
+      setTransactions(formatted);
+      setFilteredTransactions(formatted);
+    } catch (err) {
+      console.error("Fetch Error:", err);
+    }
+  };
+
+  const columnsDeposit = [
     { label: "#", key: "index" },
-    { label: "العملية", key: "type" },
+    { label: "نوع العملية", key: "operation_type" },
+    { label: "الكمية", key: "amount" },
+    { label: "رقم الطلب", key: "order_number" },
+    { label: "البيان", key: "description" },
+    { label: "تاريخ الإضافة", key: "created_at" },
+  ];
+
+  const columnsCash = [
+    { label: "#", key: "index" },
+    { label: "نوع العملية", key: "operation_type" },
     { label: "الكمية", key: "amount" },
     { label: "البيان", key: "description" },
     { label: "تاريخ الإضافة", key: "created_at" },
   ];
 
-  const [transactions, setTransactions] = useState([]);
-  const [filteredTransactions, setFilteredTransactions] = useState([]);
+  const columnsCheque = [
+    { label: "#", key: "index" },
+    { label: "نوع العملية", key: "operation_type" },
+    { label: "الكمية", key: "amount" },
+    { label: "رقم الشيك", key: "cheque_number" },
+    { label: "اسم البنك", key: "bank_name" },
+    { label: "البيان", key: "description" },
+    { label: "تاريخ الإضافة", key: "created_at" },
+  ];
+
+  useEffect(() => {
+    fetchTableData();
+  }, []);
+
   // فلاتر مختلفة عن اللي قبلها
   const [trxFilters, setTrxFilters] = useState({
     type: "",
@@ -324,86 +423,95 @@ const Safe = () => {
     date: "",
   });
 
-  const fetchData2 = () => {
-    fetch("https://backendtwo.mansourpack.com/api/report-financial/index", {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        setTransactions(data.recent_transactions || []);
-        setFilteredTransactions(data.recent_transactions || []);
-      })
-      .catch((err) => console.log(err));
-  };
-
-  useEffect(() => {
-    fetchData2();
-  }, []);
-
   /*فلتر*/
   // FILTERS
   const [page, setPage] = useState(1);
   const limit = 10;
-
+  // ======== Filters ========
   useEffect(() => {
     const result = transactions.filter((trx) => {
       const matchType = trxFilters.type
-        ? trx.type.includes(trxFilters.type)
+        ? trx.operation_type.includes(trxFilters.type)
         : true;
 
-      const matchAmount = trxFilters.amount
-        ? trx.amount.toString().includes(trxFilters.amount)
+      const matchOrder = trxFilters.order
+        ? trx.order_number.includes(trxFilters.order)
         : true;
 
       const matchDate = trxFilters.date
         ? trx.created_at.startsWith(trxFilters.date)
         : true;
 
-      return matchType && matchAmount && matchDate;
+      return matchType && matchOrder && matchDate;
     });
 
     setFilteredTransactions(result);
   }, [trxFilters, transactions]);
 
   const clearFilters = () => {
-    setTrxFilters({
-      type: "",
-      amount: "",
-      date: "",
-    });
+    setTrxFilters({ type: "", order: "", date: "" });
   };
-
+  /*التحويل بين الكارد والجدول*/
+  const [viewMode, setViewMode] = useState("table"); // <-- table أو card
+  const handleToggleView = () => {
+    setViewMode(viewMode === "table" ? "card" : "table");
+  };
   return (
     <div>
       <SideBar />
       <NavNotification />
       <Targetnumbers targets={targetData} />
-
       <Operations
         title="الخزنة"
         icon={<CashIcon />}
         actions={
           <>
-            {/* <input type="text" placeholder="بحث" className="inputc"/> */}
+            <button
+              className="buttonglobal orange"
+              onClick={() => {
+                setActiveTable("deposit");
+                fetchTableData("deposit");
+              }}
+            >
+              ايداع
+            </button>
+
+            <button
+              className="buttonglobal redc"
+              onClick={() => {
+                setActiveTable("cash");
+                fetchTableData("cash");
+              }}
+            >
+              نقدية
+            </button>
+
+            <button
+              className="buttonglobal yellow"
+              onClick={() => {
+                setActiveTable("cheque");
+                fetchTableData("cheque");
+              }}
+            >
+              شيكات
+            </button>
+
             <button
               className="buttonglobal bluebutton"
               onClick={() => setOpen(true)}
             >
               إضافة جديد
             </button>
-            {/* <button className="operabut green">
-              <EyeIcon />
-            </button> */}
-            {/* <button className="operabut lightgreen">
-              <FilterIcon />
-            </button> */}
+            <button className="buttonglobal banfseg" onClick={handleToggleView}>
+              {viewMode === "table" ? "عرض كروت" : "عرض جدول"}
+            </button>
           </>
         }
         filters={
           <div className="bodyoperation">
             <div className="filters">
               <div className="filter">
-                <label>العملية</label>
+                <label>نوع العملية</label>
                 <input
                   type="text"
                   placeholder="ابحث"
@@ -414,17 +522,17 @@ const Safe = () => {
                 />
               </div>
 
-              <div className="filter">
-                <label>القيمة</label>
+              {/* <div className="filter">
+                <label>رقم الطلب</label>
                 <input
                   type="text"
                   placeholder="ابحث"
-                  value={trxFilters.amount}
+                  value={trxFilters.order}
                   onChange={(e) =>
-                    setTrxFilters({ ...trxFilters, amount: e.target.value })
+                    setTrxFilters({ ...trxFilters, order: e.target.value })
                   }
                 />
-              </div>
+              </div> */}
 
               <div className="filter">
                 <label>التاريخ</label>
@@ -476,7 +584,7 @@ const Safe = () => {
               <form onSubmit={sendCheque} className="formcustmor formuser">
                 <label>العملية</label>
                 <select
-                  value={transKind}
+                  // value={transKind}
                   onChange={(e) =>
                     setTransKind(e.target.value === "صرف" ? "out" : "in")
                   }
@@ -594,7 +702,7 @@ const Safe = () => {
               <form onSubmit={sendDeposit} className="formcustmor formuser">
                 <label>العملية</label>
                 <select
-                  value={flowType}
+                  // value={flowType}
                   onChange={(e) =>
                     setFlowType(e.target.value === "صرف" ? "out" : "in")
                   }
@@ -652,15 +760,51 @@ const Safe = () => {
       </MainModal>
       {success && <Success />}
 
-      <TableView
-        tableId="table-to-print"
-        columns={columns}
-        data={filteredTransactions.slice((page - 1) * limit, page * limit)}
-        page={page}
-        total={filteredTransactions.length}
-        limit={limit}
-        onPageChange={(p) => setPage(p)}
-      />
+      {/* ================== TABLE VIEW ================== */}
+      {viewMode === "table" && activeTable === "deposit" && (
+        <TableView
+          tableId="table-to-print"
+          columns={columnsDeposit}
+          data={filteredTransactions.slice((page - 1) * limit, page * limit)}
+          page={page}
+          total={filteredTransactions.length}
+          limit={limit}
+          onPageChange={setPage}
+        />
+      )}
+
+      {viewMode === "table" && activeTable === "cash" && (
+        <TableView
+          tableId="table-to-print"
+          columns={columnsCash}
+          data={filteredTransactions.slice((page - 1) * limit, page * limit)}
+          page={page}
+          total={filteredTransactions.length}
+          limit={limit}
+          onPageChange={setPage}
+        />
+      )}
+
+      {viewMode === "table" && activeTable === "cheque" && (
+        <TableView
+          tableId="table-to-print"
+          columns={columnsCheque}
+          data={filteredTransactions.slice((page - 1) * limit, page * limit)}
+          page={page}
+          total={filteredTransactions.length}
+          limit={limit}
+          onPageChange={setPage}
+        />
+      )}
+
+      {/* ================== CARD VIEW ================== */}
+      {viewMode === "card" && (
+        <div className="Gside gridrow">
+          {filteredTransactions.map((item) => (
+            <SafeCard key={item.id} data={item} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

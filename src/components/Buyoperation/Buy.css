@@ -46,7 +46,7 @@
   width: 100%;
   gap: 10px;
 }
-.save{
+.save {
   display: flex;
   justify-content: center;
   margin-top: 10px;
@@ -179,4 +179,81 @@ input {
   width: 100%;
   align-items: center;
   justify-content: center;
+}
+
+.operation-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 420px;
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-header h4 {
+  margin: 0;
+  font-weight: 600;
+    border-bottom: 2px solid gray;
+
+}
+
+.summary,
+.payment {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.box {
+  background: #eef7fc;
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.box span {
+  display: block;
+  font-size: 12px;
+  color: #777;
+}
+
+.box strong {
+  font-size: 16px;
+  color: #1c7ed6;
+}
+
+.info {
+  margin-bottom: 12px;
+}
+
+.info .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.actions {
+  text-align: center;
+}
+
+.details-btn {
+  background: #1c7ed6;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
 }

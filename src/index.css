@@ -110,6 +110,18 @@ p:nth-of-type(2) {
 .red {
   background-color: rgb(184, 27, 27);
 }
+.yellow {
+  background-color: #00acac;
+}
+.redc {
+  background-color: #ed403c;
+}
+.orange {
+  background-color: #f8a51b;
+}
+.banfseg {
+  background-color: #bd7cb4;
+}
 .popup {
   width: 90%;
   max-width: 1100px;
@@ -159,6 +171,12 @@ p:nth-of-type(2) {
   gap: 10px;
   flex-direction: column !important;
 }
+.gridrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+
 .htitle {
   padding: 10px;
   background-color: var(--color-light-blue);
@@ -236,21 +254,29 @@ p:nth-of-type(2) {
     overflow-x: auto; /* Scroll أفقي */
     overflow-y: hidden;
   }
-  .buy .one{
+  .buy .one {
     flex-direction: column;
   }
-    .buy .one .part1,.part2{
-      width: 100% !important;
+  .buy .one .part1,
+  .part2 {
+    width: 100% !important;
   }
-    .buy .lables{
+  .buy .lables {
     flex-direction: column;
   }
-  .buy .buttonsfour{
+  .buy .buttonsfour {
     display: flex;
     flex-direction: column;
   }
- 
+  .operations .headoperation .butopera {
+    display: flex;
+    gap: 15px;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+  }
 }
+
 .tablesales .Gside {
   margin-right: 0px !important; /* علشان يبدأ بعد الـ sidebar */
 }

@@ -15,3 +15,37 @@
   border-radius: 10px;
   width: 100%;
 }
+/*الموظفين*/
+.partone{
+  display: flex;
+    flex-direction: column;
+    border: 1px solid #c5c2c259;
+    padding: 10px;
+    border-radius: 10px;
+    width: 50%;
+}
+.parts {
+    display: flex;
+    gap: 10px;
+    flex-direction: row; /* الافتراضي على أجهزة الكمبيوتر */
+}
+
+
+.lableshr {
+    display: flex;
+    gap: 10px;
+    flex-direction: row; /* الافتراضي على أجهزة الكمبيوتر */
+}
+
+/* نسخة الموبايل */
+@media (max-width: 768px) { /* أو 600px حسب حاجتك */
+    .parts {
+        flex-direction: column;
+    }
+     .lableshr {
+        flex-direction: column;
+    }
+    .partone{
+    width: 100%;
+}
+}
