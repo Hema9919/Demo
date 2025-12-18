@@ -10,6 +10,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Add } from "./../../components/icons/icons";
 import MainModal from "./../../components/MainModelP";
 import jsQR from "jsqr";
+import { BrowserQRCodeReader } from "@zxing/browser";
 
 const DepartureHR = () => {
   const API_URL = "https://backendthree.mansourpack.com/api";
@@ -121,39 +122,74 @@ const DepartureHR = () => {
     setPage(1);
   };
 
-  // Handle QR code scanning from camera by taking a picture
-  const handleCameraScan = () => {
-    // إنشاء عنصر input من نوع file مخفي
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'image/*';
-    fileInput.capture = 'environment'; // يستخدم الكاميرا الخلفية على الموبايل للتقاط صورة
-    
-    fileInput.onchange = async (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        try {
-          // قراءة الصورة وتحويلها إلى ImageData
-          const imageData = await readImageFile(file);
-          
-          // محاولة قراءة QR Code من الصورة
-          const qrCode = scanQRCodeFromImage(imageData);
-          
-          if (qrCode) {
-            setScanResult(qrCode);
-            // لا نعرض alert هنا، بل نعرض رسالة في الواجهة
-          } else {
-            alert("لم يتم العثور على رمز QR في الصورة. الرجاء المحاولة مرة أخرى أو إدخال الرمز يدوياً.");
-          }
-        } catch (error) {
-          console.error("Error reading QR code:", error);
-          alert("حدث خطأ في قراءة رمز QR. الرجاء إدخال الرمز يدوياً.");
-        }
+const handleCameraScan = () => {
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/*";
+  fileInput.capture = "environment";
+
+  fileInput.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    try {
+      const reader = new BrowserQRCodeReader();
+
+      // 🔥 قراءة QR مباشرة من الصورة
+      const imageUrl = URL.createObjectURL(file);
+      const result = await reader.decodeFromImageUrl(imageUrl);
+
+      if (result?.text) {
+        setScanResult(result.text);
+      } else {
+        alert("لم يتم العثور على رمز QR في الصورة");
       }
-    };
-    
-    fileInput.click();
+
+      URL.revokeObjectURL(imageUrl);
+    } catch (err) {
+      console.error(err);
+      alert("لم يتم العثور على رمز QR، حاول تقريب الكاميرا أو تحسين الإضاءة");
+    }
   };
+
+  fileInput.click();
+};
+
+
+
+  // Handle QR code scanning from camera by taking a picture
+  // const handleCameraScan = () => {
+  //   // إنشاء عنصر input من نوع file مخفي
+  //   const fileInput = document.createElement('input');
+  //   fileInput.type = 'file';
+  //   fileInput.accept = 'image/*';
+  //   fileInput.capture = 'environment'; // يستخدم الكاميرا الخلفية على الموبايل للتقاط صورة
+    
+  //   fileInput.onchange = async (e) => {
+  //     const file = e.target.files[0];
+  //     if (file) {
+  //       try {
+  //         // قراءة الصورة وتحويلها إلى ImageData
+  //         const imageData = await readImageFile(file);
+          
+  //         // محاولة قراءة QR Code من الصورة
+  //         const qrCode = scanQRCodeFromImage(imageData);
+          
+  //         if (qrCode) {
+  //           setScanResult(qrCode);
+  //           // لا نعرض alert هنا، بل نعرض رسالة في الواجهة
+  //         } else {
+  //           alert("لم يتم العثور على رمز QR في الصورة. الرجاء المحاولة مرة أخرى أو إدخال الرمز يدوياً.");
+  //         }
+  //       } catch (error) {
+  //         console.error("Error reading QR code:", error);
+  //         alert("حدث خطأ في قراءة رمز QR. الرجاء إدخال الرمز يدوياً.");
+  //       }
+  //     }
+  //   };
+    
+  //   fileInput.click();
+  // };
 
   // قراءة ملف الصورة وتحويله إلى ImageData
   // const readImageFile = (file) => {
