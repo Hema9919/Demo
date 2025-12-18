@@ -156,30 +156,85 @@ const DepartureHR = () => {
   };
 
   // قراءة ملف الصورة وتحويله إلى ImageData
-  const readImageFile = (file) => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          // إنشاء canvas لرسم الصورة
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
+  // const readImageFile = (file) => {
+  //   return new Promise((resolve, reject) => {
+  //     const reader = new FileReader();
+  //     reader.onload = (e) => {
+  //       const img = new Image();
+  //       img.onload = () => {
+  //         // إنشاء canvas لرسم الصورة
+  //         const canvas = document.createElement('canvas');
+  //         canvas.width = img.width;
+  //         canvas.height = img.height;
+  //         const ctx = canvas.getContext('2d');
+  //         ctx.drawImage(img, 0, 0);
           
-          // الحصول على ImageData
-          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          resolve(imageData);
-        };
-        img.onerror = reject;
-        img.src = e.target.result;
+  //         // الحصول على ImageData
+  //         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  //         resolve(imageData);
+  //       };
+  //       img.onerror = reject;
+  //       img.src = e.target.result;
+  //     };
+  //     reader.onerror = reject;
+  //     reader.readAsDataURL(file);
+  //   });
+  // };
+
+const readImageFile = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+      const img = new Image();
+
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        // 🔥 اقتصاص من منتصف الصورة
+        const cropRatio = 0.65; // 65% من الصورة
+        const cropWidth = img.width * cropRatio;
+        const cropHeight = img.height * cropRatio;
+
+        const startX = (img.width - cropWidth) / 2;
+        const startY = (img.height - cropHeight) / 2;
+
+        canvas.width = cropWidth;
+        canvas.height = cropHeight;
+
+        ctx.drawImage(
+          img,
+          startX,
+          startY,
+          cropWidth,
+          cropHeight,
+          0,
+          0,
+          cropWidth,
+          cropHeight
+        );
+
+        const imageData = ctx.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        resolve(imageData);
       };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
+
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+};
+
+
 
   // مسح QR Code من ImageData
   const scanQRCodeFromImage = (imageData) => {
@@ -265,7 +320,7 @@ const DepartureHR = () => {
               onClick={() => setOpen(true)}
               disabled={loading}
             >
-              إضافة حضور موظف ةةةة
+              إضافة حضور موظف 
             </button>
           </>
         }
