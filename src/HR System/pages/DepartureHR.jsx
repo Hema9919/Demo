@@ -6,7 +6,7 @@ import {
   ClearIcon,
 } from "../../components/icons/icons";
 import TableView from "./../../components/Subcomponents/TableView";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Add } from "./../../components/icons/icons";
 import MainModal from "./../../components/MainModelP";
 import jsQR from "jsqr";
@@ -20,13 +20,6 @@ const DepartureHR = () => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [scanResult, setScanResult] = useState("");
-  const [scanning, setScanning] = useState(false);
-  
-  // Refs للكاميرا
-  const videoRef = useRef(null);
-  const canvasRef = useRef(null);
-  const streamRef = useRef(null);
-  const animationFrameRef = useRef(null);
   
   // States for filters
   const [employeeFilter, setEmployeeFilter] = useState("");
@@ -128,110 +121,83 @@ const DepartureHR = () => {
     setPage(1);
   };
 
-  // Initialize camera
-  const initializeCamera = async () => {
-    try {
-      setScanning(true);
-      const constraints = {
-        video: {
-          facingMode: "environment", // استخدام الكاميرا الخلفية
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        }
-      };
-
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
-      streamRef.current = stream;
-      
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
-        
-        // بدء مسح QR Code
-        startQRScanning();
-      }
-    } catch (error) {
-      console.error("Error accessing camera:", error);
-      setScanning(false);
-      
-      if (error.name === 'NotAllowedError') {
-        alert("الرجاء منح الإذن للوصول إلى الكاميرا");
-      } else if (error.name === 'NotFoundError') {
-        alert("لم يتم العثور على كاميرا");
-      } else {
-        alert(`خطأ في الوصول إلى الكاميرا: ${error.message}`);
-      }
-    }
-  };
-
-  // Start QR code scanning
-  const startQRScanning = () => {
-    const scan = () => {
-      if (!scanning || !videoRef.current || videoRef.current.readyState !== 4) {
-        animationFrameRef.current = requestAnimationFrame(scan);
-        return;
-      }
-
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      
-      if (canvas && video) {
-        const context = canvas.getContext('2d');
-        
-        // ضبط أبعاد canvas لتتناسب مع الفيديو
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        
-        // رسم الإطار الحالي من الفيديو على canvas
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        
-        // الحصول على بيانات الصورة
-        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
-        
-        // محاولة قراءة QR Code
+  // Handle QR code scanning from camera by taking a picture
+  const handleCameraScan = () => {
+    // إنشاء عنصر input من نوع file مخفي
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.capture = 'environment'; // يستخدم الكاميرا الخلفية على الموبايل للتقاط صورة
+    
+    fileInput.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (file) {
         try {
-          const qrCode = jsQR(imageData.data, imageData.width, imageData.height);
+          // قراءة الصورة وتحويلها إلى ImageData
+          const imageData = await readImageFile(file);
+          
+          // محاولة قراءة QR Code من الصورة
+          const qrCode = scanQRCodeFromImage(imageData);
           
           if (qrCode) {
-            // تم العثور على QR Code
-            setScanResult(qrCode.data);
-            stopCamera();
-            alert(`تم قراءة رمز QR بنجاح: ${qrCode.data}`);
-            return;
+            setScanResult(qrCode);
+            // لا نعرض alert هنا، بل نعرض رسالة في الواجهة
+          } else {
+            alert("لم يتم العثور على رمز QR في الصورة. الرجاء المحاولة مرة أخرى أو إدخال الرمز يدوياً.");
           }
         } catch (error) {
-          console.error("Error scanning QR:", error);
+          console.error("Error reading QR code:", error);
+          alert("حدث خطأ في قراءة رمز QR. الرجاء إدخال الرمز يدوياً.");
         }
       }
-      
-      // الاستمرار في المسح
-      animationFrameRef.current = requestAnimationFrame(scan);
     };
     
-    animationFrameRef.current = requestAnimationFrame(scan);
+    fileInput.click();
   };
 
-  // Stop camera
-  const stopCamera = () => {
-    setScanning(false);
-    
-    // إيقاف animation frame
-    if (animationFrameRef.current) {
-      cancelAnimationFrame(animationFrameRef.current);
-      animationFrameRef.current = null;
-    }
-    
-    // إيقاف stream الكاميرا
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => {
-        track.stop();
-      });
-      streamRef.current = null;
-    }
-    
-    // تنظيف video element
-    if (videoRef.current) {
-      videoRef.current.srcObject = null;
+  // قراءة ملف الصورة وتحويله إلى ImageData
+  const readImageFile = (file) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          // إنشاء canvas لرسم الصورة
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          
+          // الحصول على ImageData
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          resolve(imageData);
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
+  // مسح QR Code من ImageData
+  const scanQRCodeFromImage = (imageData) => {
+    try {
+      // استخدام jsQR لقراءة QR Code
+      const qrCode = jsQR(
+        imageData.data,
+        imageData.width,
+        imageData.height
+      );
+      
+      if (qrCode) {
+        return qrCode.data; // إرجاع النص الموجود في QR Code
+      }
+      return null;
+    } catch (error) {
+      console.error("Error scanning QR code:", error);
+      return null;
     }
   };
 
@@ -275,17 +241,9 @@ const DepartureHR = () => {
 
   // Close modal
   const closeModal = () => {
-    stopCamera();
     setOpen(false);
     setScanResult("");
   };
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      stopCamera();
-    };
-  }, []);
 
   // Fetch data on component mount
   useEffect(() => {
@@ -381,11 +339,11 @@ const DepartureHR = () => {
           <div style={{ marginBottom: "20px" }}>
             <button 
               className="buttonglobal bluebutton"
-              onClick={initializeCamera}
+              onClick={handleCameraScan}
               style={{ marginBottom: "10px", width: "100%" }}
-              disabled={loading || scanning}
+              disabled={loading}
             >
-              {scanning ? "جاري المسح..." : "فتح الكاميرا لمسح QR"}
+             التقاط صورة لمسح QR
             </button>
             
             <button 
@@ -399,56 +357,9 @@ const DepartureHR = () => {
               style={{ width: "100%" }}
               disabled={loading}
             >
-              إدخال رمز QR يدوياً
+             إدخال رمز QR يدوياً
             </button>
           </div>
-
-          {scanning && (
-            <div style={{ marginBottom: "20px", position: "relative" }}>
-              <video 
-                ref={videoRef}
-                autoPlay
-                playsInline
-                muted
-                style={{ 
-                  width: "100%", 
-                  maxWidth: "400px", 
-                  border: "2px solid #ccc", 
-                  borderRadius: "8px",
-                  transform: "scaleX(-1)" // عكس الصورة لتظهر بشكل طبيعي
-                }}
-              />
-              {/* Canvas مخفي لتحليل الصورة */}
-              <canvas 
-                ref={canvasRef}
-                style={{ display: "none" }}
-              />
-              <div style={{
-                position: "absolute",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-                width: "200px",
-                height: "200px",
-                border: "2px solid #4CAF50",
-                borderRadius: "8px",
-                pointerEvents: "none"
-              }}>
-                <div style={{
-                  position: "absolute",
-                  top: "0",
-                  left: "0",
-                  right: "0",
-                  bottom: "0",
-                  border: "15px solid rgba(0, 0, 0, 0.3)",
-                  borderRadius: "8px"
-                }} />
-              </div>
-              <p style={{ marginTop: "10px", color: "#666" }}>
-                قم بتوجيه الكاميرا نحو رمز QR داخل المربع الأخضر
-              </p>
-            </div>
-          )}
 
           <div style={{ marginBottom: "20px" }}>
             <label style={{ display: "block", marginBottom: "8px", fontWeight: "bold" }}>
@@ -490,19 +401,9 @@ const DepartureHR = () => {
               disabled={loading}
               style={{ flex: 1 }}
             >
-              إلغاء
+               إلغاء
             </button>
           </div>
-
-          {scanning && (
-            <button
-              className="buttonglobal"
-              onClick={stopCamera}
-              style={{ marginTop: "15px", backgroundColor: "#f44336", color: "white", width: "100%" }}
-            >
-              إغلاق الكاميرا
-            </button>
-          )}
         </div>
       </MainModal>
     </div>
