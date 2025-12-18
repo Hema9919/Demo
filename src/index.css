@@ -194,7 +194,7 @@ p:nth-of-type(2) {
 /* من 0 إلى 767px — موبايل */
 @media (max-width: 767px) {
   .side {
-    display: none !important;
+    display: block !important;
   }
   .targetnumber {
     display: flex;
