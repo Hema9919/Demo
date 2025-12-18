@@ -86,52 +86,7 @@ const EmployeesCard = ({ data, onView, onEdit, onDelete }) => {
       {/* Header with Image and Name */}
       <div className="card-header" style={{ flexDirection: "column", alignItems: "flex-start", gap: "15px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "15px", width: "100%" }}>
-          {/* Profile Image */}
-          <div
-            style={{
-              width: "70px",
-              height: "70px",
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "3px solid #e3f2fd",
-              flexShrink: 0,
-            }}
-          >
-            {data.personal_image ? (
-              <img
-                src={`https://backendthree.mansourpack.com/storage/${data.personal_image}`}
-                alt="صورة الموظف"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.style.display = "none";
-                  e.target.parentElement.innerHTML = `
-                    <div style="width:100%;height:100%;background-color:#f0f0f0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
-                      <span style="font-size:20px;font-weight:bold;color:#2196f3">
-                        ${data.name ? data.name.charAt(0) : "?"}
-                      </span>
-                    </div>
-                  `;
-                }}
-              />
-            ) : (
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  backgroundColor: "#f0f0f0",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "50%",
-                }}
-              >
-                <span style={{ fontSize: "20px", fontWeight: "bold", color: "#2196f3" }}>
-                  {data.name ? data.name.charAt(0) : "?"}
-                </span>
-              </div>
-            )}
-          </div>
+    
 
           {/* Name and Basic Info */}
           <div style={{ flex: 1 }}>

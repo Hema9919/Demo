@@ -1,9 +1,10 @@
+import {
+  DetailsItems,
+  EdittIcon,
+  DeleteIcon,
+} from "../../components/icons/icons";
 
-
-import "../../components/Buyoperation/Buy.css";
-import { DetailsItems, EyeeIcon, EdittIcon, DeleteIcon } from "../../components/icons/icons";
-
-const MonyCard = ({ data, onView, onEdit, onDelete }) => {
+const MonyCard = ({ data, type, onEdit, onDelete }) => {
   if (!data) return null;
 
   // دالة لتنسيق التاريخ
@@ -17,176 +18,149 @@ const MonyCard = ({ data, onView, onEdit, onDelete }) => {
     });
   };
 
+  // تحديد نوع العملية بناءً على type
+  const getOperationType = () => {
+    switch (type) {
+      case "advance":
+        return "سلفة";
+      case "discount":
+        return "خصم";
+      case "addition":
+        return "مكافأة";
+      default:
+        return "عملية";
+    }
+  };
+
+  // تحديد لون الكارد بناءً على النوع
+  const getCardColor = () => {
+    switch (type) {
+      case "advance":
+        return { borderTop: "4px solid #ff9800", backgroundColor: "#fff8e1" };
+      case "discount":
+        return { borderTop: "4px solid #f44336", backgroundColor: "#ffebee" };
+      case "addition":
+        return { borderTop: "4px solid #4caf50", backgroundColor: "#e8f5e9" };
+      default:
+        return { borderTop: "4px solid #2196f3", backgroundColor: "#e3f2fd" };
+    }
+  };
+
+  const cardStyle = getCardColor();
+
+  // معالجة النقر على تعديل
+  const handleEditClick = (e) => {
+    e.stopPropagation();
+    if (onEdit) {
+      onEdit(data);
+    }
+  };
+
+  // معالجة النقر على حذف
+  const handleDeleteClick = (e) => {
+    e.stopPropagation();
+    if (onDelete) {
+      onDelete(data);
+    }
+  };
+
   return (
-    <div className="operation-card employee-card">
-      {/* Header with Image and Name */}
-      <div className="card-header" style={{ flexDirection: "column", alignItems: "flex-start", gap: "15px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "15px", width: "100%" }}>
-          {/* Profile Image */}
-          <div
-            style={{
-              width: "70px",
-              height: "70px",
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "3px solid #e3f2fd",
-              flexShrink: 0,
-            }}
-          >
-            {data.personal_image ? (
-              <img
-                src={`https://backendthree.mansourpack.com/storage/${data.personal_image}`}
-                alt="صورة الموظف"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.style.display = "none";
-                  e.target.parentElement.innerHTML = `
-                    <div style="width:100%;height:100%;background-color:#f0f0f0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
-                      <span style="font-size:20px;font-weight:bold;color:#2196f3">
-                        ${data.name ? data.name.charAt(0) : "?"}
-                      </span>
-                    </div>
-                  `;
-                }}
-              />
-            ) : (
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  backgroundColor: "#f0f0f0",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "50%",
-                }}
-              >
-                <span style={{ fontSize: "20px", fontWeight: "bold", color: "#2196f3" }}>
-                  {data.name ? data.name.charAt(0) : "?"}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Name and Basic Info */}
-          <div style={{ flex: 1 }}>
-            <h3 style={{ margin: "0 0 5px 0", color: "#2c3e50" }}>{data.name || "-"}</h3>
-            <p style={{ margin: "0", color: "#666", fontSize: "14px" }}>
-              {data.job_title || "-"} | {data.department || "-"}
-            </p>
-            <p style={{ margin: "5px 0 0 0", color: "#888", fontSize: "12px" }}>
-              تاريخ الإضافة: {formatDate(data.created_at)}
-            </p>
-          </div>
-
-          <DetailsItems />
-        </div>
+    <div className="operation-card" style={cardStyle}>
+      {/* Header */}
+      <div className="card-header">
+        <h4>
+          {getOperationType()} - {data.name}
+        </h4>
+        <DetailsItems />
       </div>
 
-      {/* Employee Information Grid */}
-      <div className="employee-info-grid">
-        <div className="info-row">
-          <span className="info-label">الرقم القومي:</span>
-          <span className="info-value">{data.national_id || "-"}</span>
+      {/* Summary */}
+      <div className="summary">
+        <div className="box">
+          <span>نوع العملية</span>
+          <strong>{getOperationType()}</strong>
         </div>
 
-        <div className="info-row">
-          <span className="info-label">رقم الهاتف:</span>
-          <span className="info-value">{data.phone || "-"}</span>
+        <div className="box">
+          <span>القيمة</span>
+          <strong>{data.total_amount || data.amount || "0"} ج.م</strong>
         </div>
 
-        <div className="info-row">
-          <span className="info-label">النوع:</span>
-          <span className="info-value">
-            {data.gender === "male" ? "ذكر" : data.gender === "female" ? "أنثى" : "-"}
-          </span>
+        {data.reason && (
+          <div className="box">
+            <span>السبب</span>
+            <strong>{data.reason}</strong>
+          </div>
+        )}
+
+        {data.status && (
+          <div className="box">
+            <span>الحالة</span>
+            <strong
+              style={{
+                color: data.status === "active" ? "#4caf50" : "#f44336",
+                fontWeight: "bold",
+              }}
+            >
+              {data.status === "active" ? "نشط" : "مكتمل"}
+            </strong>
+          </div>
+        )}
+      </div>
+
+      {/* Info */}
+      <div className="info">
+        {type === "advance" && (
+          <>
+            <div className="row">
+              <span>الدفعة الشهرية</span>
+              <strong>{data.monthly_amount || "0"} ج.م</strong>
+            </div>
+            <div className="row">
+              <span>عدد الشهور</span>
+              <strong>{data.months || "0"}</strong>
+            </div>
+            <div className="row">
+              <span>المبلغ المدفوع</span>
+              <strong>{data.paid_months || "0"} ج.م</strong>
+            </div>
+            <div className="row">
+              <span>المبلغ المتبقي</span>
+              <strong>{data.remaining_amount || "0"} ج.م</strong>
+            </div>
+          </>
+        )}
+
+        <div className="row">
+          <span>تاريخ البداية</span>
+          <strong>{data.start_month || "-"}</strong>
         </div>
 
-        <div className="info-row">
-          <span className="info-label">المسمى الوظيفي:</span>
-          <span className="info-value">{data.job_title || "-"}</span>
+        <div className="row">
+          <span>تاريخ النهاية</span>
+          <strong>{data.end_month || "-"}</strong>
         </div>
 
-        <div className="info-row">
-          <span className="info-label">القسم:</span>
-          <span className="info-value">{data.department || "-"}</span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">الدور:</span>
-          <span className="info-value">{data.role || "-"}</span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">عدد الأيام الشهرية:</span>
-          <span className="info-value">{data.work_days || "-"}</span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">نوع الراتب:</span>
-          <span className="info-value">
-            {data.salary_type === "monthly" ? "شهري" : data.salary_type === "daily" ? "يومي" : "-"}
-          </span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">الراتب:</span>
-          <span className="info-value">
-            {data.salary ? `${parseFloat(data.salary).toLocaleString("ar-EG")} جنيه` : "-"}
-          </span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">تاريخ التعيين:</span>
-          <span className="info-value">{formatDate(data.start_date)}</span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">المحافظة:</span>
-          <span className="info-value">{data.governorate || "-"}</span>
-        </div>
-
-        <div className="info-row">
-          <span className="info-label">سنوات التقاعد المتبقية:</span>
-          <span className="info-value">{data.retirement_years_left || "-"}</span>
+        <div className="row">
+          <span>تاريخ الإضافة</span>
+          <strong>{formatDate(data.created_at)}</strong>
         </div>
       </div>
 
       {/* Action Buttons */}
-      <div className="card-actions" style={{ 
-        display: "flex", 
-        justifyContent: "center", 
-        gap: "10px", 
-        marginTop: "20px",
-        paddingTop: "15px",
-        borderTop: "1px solid #eee"
-      }}>
+      <div
+        className="card-actions"
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "10px",
+          marginTop: "20px",
+          paddingTop: "15px",
+          borderTop: "1px solid #eee",
+        }}
+      >
         <button
-          onClick={() => onView && onView(data)}
-          className="action-btn view-btn"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "5px",
-            padding: "8px 15px",
-            backgroundColor: "#2196f3",
-            color: "white",
-            border: "none",
-            borderRadius: "4px",
-            cursor: "pointer",
-            fontSize: "14px",
-            transition: "background-color 0.3s",
-          }}
-          onMouseEnter={(e) => e.target.style.backgroundColor = "#1976d2"}
-          onMouseLeave={(e) => e.target.style.backgroundColor = "#2196f3"}
-        >
-          <EyeeIcon style={{ fontSize: "16px" }} />
-          عرض
-        </button>
-
-        <button
-          onClick={() => onEdit && onEdit(data)}
+          onClick={handleEditClick}
           className="action-btn edit-btn"
           style={{
             display: "flex",
@@ -201,15 +175,15 @@ const MonyCard = ({ data, onView, onEdit, onDelete }) => {
             fontSize: "14px",
             transition: "background-color 0.3s",
           }}
-          onMouseEnter={(e) => e.target.style.backgroundColor = "#388e3c"}
-          onMouseLeave={(e) => e.target.style.backgroundColor = "#4caf50"}
+          onMouseEnter={(e) => (e.target.style.backgroundColor = "#388e3c")}
+          onMouseLeave={(e) => (e.target.style.backgroundColor = "#4caf50")}
         >
           <EdittIcon style={{ fontSize: "16px" }} />
           تعديل
         </button>
 
         <button
-          onClick={() => onDelete && onDelete(data)}
+          onClick={handleDeleteClick}
           className="action-btn delete-btn"
           style={{
             display: "flex",
@@ -224,8 +198,8 @@ const MonyCard = ({ data, onView, onEdit, onDelete }) => {
             fontSize: "14px",
             transition: "background-color 0.3s",
           }}
-          onMouseEnter={(e) => e.target.style.backgroundColor = "#d32f2f"}
-          onMouseLeave={(e) => e.target.style.backgroundColor = "#f44336"}
+          onMouseEnter={(e) => (e.target.style.backgroundColor = "#d32f2f")}
+          onMouseLeave={(e) => (e.target.style.backgroundColor = "#f44336")}
         >
           <DeleteIcon style={{ fontSize: "16px" }} />
           حذف
@@ -233,63 +207,114 @@ const MonyCard = ({ data, onView, onEdit, onDelete }) => {
       </div>
 
       <style>{`
-        .employee-card {
+        .operation-card {
           transition: transform 0.3s, box-shadow 0.3s;
           border-radius: 10px;
           overflow: hidden;
           height: 100%;
           display: flex;
           flex-direction: column;
+          padding: 20px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
         
-        .employee-card:hover {
+        .operation-card:hover {
           transform: translateY(-5px);
-          box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.15);
         }
         
-        .employee-info-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 12px;
-          margin-top: 15px;
-          flex: 1;
-        }
-        
-        .info-row {
+        .card-header {
           display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-        
-        .info-label {
-          font-size: 12px;
-          color: #666;
-          font-weight: 500;
-        }
-        
-        .info-value {
-          font-size: 14px;
-          color: #333;
-          font-weight: 600;
-          background-color: #f8f9fa;
-          padding: 6px 10px;
-          border-radius: 4px;
-          border: 1px solid #e9ecef;
-          min-height: 36px;
-          display: flex;
+          justify-content: space-between;
           align-items: center;
-        }
-        
-        @media (max-width: 768px) {
-          .employee-info-grid {
-            grid-template-columns: 1fr;
-          }
+          margin-bottom: 20px;
         }
         
         .card-header h4 {
           margin: 0;
           color: #2c3e50;
           font-size: 18px;
+        }
+        
+        .summary {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px;
+          margin-bottom: 20px;
+        }
+        
+        .box {
+          background: white;
+          padding: 12px;
+          border-radius: 8px;
+          border: 1px solid #e0e0e0;
+        }
+        
+        .box span {
+          display: block;
+          font-size: 12px;
+          color: #666;
+          margin-bottom: 5px;
+        }
+        
+        .box strong {
+          display: block;
+          font-size: 16px;
+          color: #333;
+        }
+        
+        .info {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          flex: 1;
+        }
+        
+        .row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 0;
+          border-bottom: 1px solid #eee;
+        }
+        
+        .row span {
+          font-size: 14px;
+          color: #666;
+        }
+        
+        .row strong {
+          font-size: 14px;
+          color: #333;
+          fontWeight: 600;
+        }
+        
+        .card-actions button {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          padding: 8px 15px;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 14px;
+          transition: background-color 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+          .summary {
+            grid-template-columns: 1fr;
+          }
+          
+          .card-actions {
+            flex-direction: column;
+          }
+          
+          .card-actions button {
+            width: 100%;
+            justify-content: center;
+          }
         }
       `}</style>
     </div>
