@@ -107,7 +107,7 @@ import {
   ClearIcon,
 } from "../../components/icons/icons";
 import TableView from "./../../components/Subcomponents/TableView";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Add } from "./../../components/icons/icons";
 import MainModal from "./../../components/MainModelP";
 
@@ -120,9 +120,6 @@ const DepartureHR = () => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [scanResult, setScanResult] = useState("");
-  const videoRef = useRef(null);
-  const [stream, setStream] = useState(null);
-  const [scanning, setScanning] = useState(false);
   
   // States for filters
   const [employeeFilter, setEmployeeFilter] = useState("");
@@ -224,42 +221,28 @@ const DepartureHR = () => {
     setPage(1);
   };
 
-  // Initialize camera
-  const initializeCamera = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: "environment" } 
-      });
-      
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        setStream(stream);
-        setScanning(true);
+  // Handle QR code scanning from camera
+  const handleCameraScan = () => {
+    // إنشاء عنصر input من نوع file مخفي
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.capture = 'environment'; // يستخدم الكاميرا الخلفية على الموبايل
+    
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        // في التطبيق الحقيقي، هنا ستستخدم مكتبة لقراءة QR من الصورة
+        // مثل jsQR أو html5-qrcode
+        // ولكن هنا سنكتفي بطلب إدخال الرمز يدوياً
+        const qrCode = prompt("تم فتح الكاميرا، الرجاء إدخال رمز QR يدوياً:");
+        if (qrCode) {
+          setScanResult(qrCode);
+        }
       }
-    } catch (error) {
-      console.error("Error accessing camera:", error);
-      alert("فشل في الوصول إلى الكاميرا");
-    }
-  };
-
-  // Stop camera
-  const stopCamera = () => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      setStream(null);
-    }
-    if (videoRef.current) {
-      videoRef.current.srcObject = null;
-    }
-    setScanning(false);
-  };
-
-  // Handle QR code scanning manually (simulated)
-  const handleManualQR = () => {
-    const qrCode = prompt("الرجاء إدخال رمز QR:");
-    if (qrCode) {
-      setScanResult(qrCode);
-    }
+    };
+    
+    fileInput.click();
   };
 
   // Submit scanned QR code
@@ -302,7 +285,6 @@ const DepartureHR = () => {
 
   // Close modal
   const closeModal = () => {
-    stopCamera();
     setOpen(false);
     setScanResult("");
   };
@@ -311,15 +293,6 @@ const DepartureHR = () => {
   useEffect(() => {
     fetchAttendanceData();
   }, []);
-
-  // Cleanup camera on unmount
-  useEffect(() => {
-    return () => {
-      if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-      }
-    };
-  }, [stream]);
 
   return (
     <div className="homep">
@@ -410,7 +383,7 @@ const DepartureHR = () => {
           <div style={{ marginBottom: "20px" }}>
             <button 
               className="buttonglobal bluebutton"
-              onClick={initializeCamera}
+              onClick={handleCameraScan}
               style={{ marginBottom: "10px", width: "100%" }}
               disabled={loading}
             >
@@ -419,7 +392,12 @@ const DepartureHR = () => {
             
             <button 
               className="buttonglobal greenbutton"
-              onClick={handleManualQR}
+              onClick={() => {
+                const qrCode = prompt("الرجاء إدخال رمز QR:");
+                if (qrCode) {
+                  setScanResult(qrCode);
+                }
+              }}
               style={{ width: "100%" }}
               disabled={loading}
             >
@@ -427,23 +405,9 @@ const DepartureHR = () => {
             </button>
           </div>
 
-          {scanning && (
-            <div style={{ marginBottom: "20px" }}>
-              <video 
-                ref={videoRef}
-                autoPlay
-                playsInline
-                style={{ width: "100%", maxWidth: "400px", border: "2px solid #ccc", borderRadius: "8px" }}
-              />
-              <p style={{ marginTop: "10px", color: "#666" }}>
-                قم بتوجيه الكاميرا نحو رمز QR
-              </p>
-            </div>
-          )}
-
           <div style={{ marginBottom: "20px" }}>
             <label style={{ display: "block", marginBottom: "8px", fontWeight: "bold" }}>
-              رمز QR الممسوح:
+              رمز QR:
             </label>
             <input
               type="text"
@@ -480,17 +444,6 @@ const DepartureHR = () => {
               إلغاء
             </button>
           </div>
-
-          {scanning && (
-            <button
-              className="buttonglobal"
-              onClick={stopCamera}
-              disabled={loading}
-              style={{ marginTop: "15px", backgroundColor: "#f44336", color: "white", width: "100%" }}
-            >
-              إغلاق الكاميرا
-            </button>
-          )}
         </div>
       </MainModal>
     </div>
