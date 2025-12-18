@@ -11,15 +11,21 @@ const LiveQRScanner = ({ onResult, onClose }) => {
     const startCamera = async () => {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment" }
+          video: { facingMode: "environment" },
         });
+
         streamRef.current = stream;
-        videoRef.current.srcObject = stream;
-        videoRef.current.setAttribute("playsinline", true);
-        await videoRef.current.play();
+
+        const video = videoRef.current;
+        video.srcObject = stream;
+        video.setAttribute("playsinline", true);
+        video.muted = true; // 👈 الحل السحري
+        await video.play();
+
         scan();
       } catch (err) {
-        alert("تعذر الوصول للكاميرا");
+        console.error(err);
+        alert("لم يتم السماح باستخدام الكاميرا");
         onClose();
       }
     };
@@ -51,7 +57,7 @@ const LiveQRScanner = ({ onResult, onClose }) => {
     };
 
     const stopCamera = () => {
-      streamRef.current?.getTracks().forEach(t => t.stop());
+      streamRef.current?.getTracks().forEach((t) => t.stop());
     };
 
     startCamera();
