@@ -98,7 +98,6 @@
 
 // export default DepartureHR;
 
-
 // import SideBarHR from "../components/SideBarHR";
 // import NavNotification from "./../../components/NavNotification";
 // import Operations from "./../../components/Operations";
@@ -120,7 +119,7 @@
 //   const [loading, setLoading] = useState(false);
 //   const [open, setOpen] = useState(false);
 //   const [scanResult, setScanResult] = useState("");
-  
+
 //   // States for filters
 //   const [employeeFilter, setEmployeeFilter] = useState("");
 //   const [dateFilter, setDateFilter] = useState("");
@@ -145,13 +144,13 @@
 //     let filtered = [...originalData];
 
 //     if (employeeFilter) {
-//       filtered = filtered.filter(item => 
+//       filtered = filtered.filter(item =>
 //         item.employee && item.employee.toLowerCase().includes(employeeFilter.toLowerCase())
 //       );
 //     }
 
 //     if (dateFilter) {
-//       filtered = filtered.filter(item => 
+//       filtered = filtered.filter(item =>
 //         item.date === dateFilter
 //       );
 //     }
@@ -178,7 +177,7 @@
 //     try {
 //       setLoading(true);
 //       const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-      
+
 //       const response = await fetch(`${API_URL}/hr/AttendanceReportController`, {
 //         method: 'POST',
 //         headers: {
@@ -186,9 +185,9 @@
 //           'Authorization': `Bearer ${token}`
 //         }
 //       });
-      
+
 //       const data = await response.json();
-      
+
 //       if (data.status) {
 //         const formattedData = data.data.map((item, index) => ({
 //           index: index + 1,
@@ -201,7 +200,7 @@
 //           status: item.status === "late" ? "متأخر" : "في الوقت",
 //           is_late: item.is_late
 //         }));
-        
+
 //         setOriginalData(formattedData);
 //         setFilteredItems(formattedData);
 //       }
@@ -228,7 +227,7 @@
 //     fileInput.type = 'file';
 //     fileInput.accept = 'image/*';
 //     fileInput.capture = 'environment'; // يستخدم الكاميرا الخلفية على الموبايل
-    
+
 //     fileInput.onchange = (e) => {
 //       const file = e.target.files[0];
 //       if (file) {
@@ -241,7 +240,7 @@
 //         }
 //       }
 //     };
-    
+
 //     fileInput.click();
 //   };
 
@@ -255,7 +254,7 @@
 //     try {
 //       setLoading(true);
 //       const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-      
+
 //       const response = await fetch(`${API_URL}/hr/scan`, {
 //         method: 'POST',
 //         headers: {
@@ -264,9 +263,9 @@
 //         },
 //         body: JSON.stringify({ qr_token: scanResult })
 //       });
-      
+
 //       const data = await response.json();
-      
+
 //       if (data.status) {
 //         alert("تم تسجيل الحضور بنجاح");
 //         fetchAttendanceData(); // Refresh data
@@ -298,13 +297,13 @@
 //     <div className="homep">
 //       <SideBarHR />
 //       <NavNotification />
-      
+
 //       <Operations
 //         title="سجل الحضور والانصراف"
 //         icon={<RecordIcon />}
 //         actions={
 //           <>
-//             <button 
+//             <button
 //               className="buttonglobal bluebutton"
 //               onClick={() => setOpen(true)}
 //               disabled={loading}
@@ -318,8 +317,8 @@
 //             <div className="filters">
 //               <div className="filter">
 //                 <label>اسم الموظف</label>
-//                 <input 
-//                   type="text" 
+//                 <input
+//                   type="text"
 //                   value={employeeFilter}
 //                   onChange={(e) => setEmployeeFilter(e.target.value)}
 //                   placeholder="بحث باسم الموظف"
@@ -328,8 +327,8 @@
 //               </div>
 //               <div className="filter">
 //                 <label>التاريخ</label>
-//                 <input 
-//                   type="date" 
+//                 <input
+//                   type="date"
 //                   value={dateFilter}
 //                   onChange={(e) => setDateFilter(e.target.value)}
 //                   disabled={loading}
@@ -337,7 +336,7 @@
 //               </div>
 //               <div className="filter">
 //                 <label>الحالة</label>
-//                 <select 
+//                 <select
 //                   value={statusFilter}
 //                   onChange={(e) => setStatusFilter(e.target.value)}
 //                   disabled={loading}
@@ -362,7 +361,7 @@
 //           </div>
 //         }
 //       />
-      
+
 //       <TableView
 //         tableId="table-to-print"
 //         columns={columns}
@@ -381,7 +380,7 @@
 //       >
 //         <div style={{ padding: "20px", textAlign: "center" }}>
 //           <div style={{ marginBottom: "20px" }}>
-//             <button 
+//             <button
 //               className="buttonglobal bluebutton"
 //               onClick={handleCameraScan}
 //               style={{ marginBottom: "10px", width: "100%" }}
@@ -389,8 +388,8 @@
 //             >
 //               فتح الكاميرا لمسح QR
 //             </button>
-            
-//             <button 
+
+//             <button
 //               className="buttonglobal greenbutton"
 //               onClick={() => {
 //                 const qrCode = prompt("الرجاء إدخال رمز QR:");
@@ -434,7 +433,7 @@
 //             >
 //               {loading ? "جاري الإرسال..." : "تسجيل الحضور"}
 //             </button>
-            
+
 //             <button
 //               className="buttonglobal redbutton"
 //               onClick={closeModal}
@@ -452,20 +451,16 @@
 
 // export default DepartureHR;
 
-
-
 import SideBarHR from "../components/SideBarHR";
 import NavNotification from "./../../components/NavNotification";
 import Operations from "./../../components/Operations";
-import {
-  RecordIcon,
-  ClearIcon,
-} from "../../components/icons/icons";
+import { RecordIcon, ClearIcon } from "../../components/icons/icons";
 import TableView from "./../../components/Subcomponents/TableView";
 import { useState, useEffect, useCallback } from "react";
 import { Add } from "./../../components/icons/icons";
 import MainModal from "./../../components/MainModelP";
 import jsQR from "jsqr";
+import LiveQRScanner from "../components/LiveQRScanner";
 
 const DepartureHR = () => {
   const API_URL = "https://backendthree.mansourpack.com/api";
@@ -476,7 +471,8 @@ const DepartureHR = () => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [scanResult, setScanResult] = useState("");
-  
+  const [showScanner, setShowScanner] = useState(false);
+
   // States for filters
   const [employeeFilter, setEmployeeFilter] = useState("");
   const [dateFilter, setDateFilter] = useState("");
@@ -501,22 +497,22 @@ const DepartureHR = () => {
     let filtered = [...originalData];
 
     if (employeeFilter) {
-      filtered = filtered.filter(item => 
-        item.employee && item.employee.toLowerCase().includes(employeeFilter.toLowerCase())
+      filtered = filtered.filter(
+        (item) =>
+          item.employee &&
+          item.employee.toLowerCase().includes(employeeFilter.toLowerCase())
       );
     }
 
     if (dateFilter) {
-      filtered = filtered.filter(item => 
-        item.date === dateFilter
-      );
+      filtered = filtered.filter((item) => item.date === dateFilter);
     }
 
     if (statusFilter) {
       if (statusFilter === "late") {
-        filtered = filtered.filter(item => item.is_late);
+        filtered = filtered.filter((item) => item.is_late);
       } else if (statusFilter === "on_time") {
-        filtered = filtered.filter(item => !item.is_late);
+        filtered = filtered.filter((item) => !item.is_late);
       }
     }
 
@@ -533,18 +529,19 @@ const DepartureHR = () => {
   const fetchAttendanceData = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-      
+      const token =
+        localStorage.getItem("token") || sessionStorage.getItem("token");
+
       const response = await fetch(`${API_URL}/hr/AttendanceReportController`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        }
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
       });
-      
+
       const data = await response.json();
-      
+
       if (data.status) {
         const formattedData = data.data.map((item, index) => ({
           index: index + 1,
@@ -555,9 +552,9 @@ const DepartureHR = () => {
           worked_minutes: item.worked_minutes || "-",
           late_minutes: item.late_minutes || "-",
           status: item.status === "late" ? "متأخر" : "في الوقت",
-          is_late: item.is_late
+          is_late: item.is_late,
         }));
-        
+
         setOriginalData(formattedData);
         setFilteredItems(formattedData);
       }
@@ -580,26 +577,28 @@ const DepartureHR = () => {
   // Handle QR code scanning from camera
   const handleCameraScan = () => {
     // إنشاء عنصر input من نوع file مخفي
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'image/*';
-    fileInput.capture = 'environment'; // يستخدم الكاميرا الخلفية على الموبايل
-    
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "image/*";
+    fileInput.capture = "environment"; // يستخدم الكاميرا الخلفية على الموبايل
+
     fileInput.onchange = async (e) => {
       const file = e.target.files[0];
       if (file) {
         try {
           // قراءة الصورة وتحويلها إلى ImageData
           const imageData = await readImageFile(file);
-          
+
           // محاولة قراءة QR Code من الصورة
           const qrCode = scanQRCodeFromImage(imageData);
-          
+
           if (qrCode) {
             setScanResult(qrCode);
             alert(`تم قراءة رمز QR بنجاح: ${qrCode}`);
           } else {
-            alert("لم يتم العثور على رمز QR في الصورة. الرجاء المحاولة مرة أخرى أو إدخال الرمز يدوياً.");
+            alert(
+              "لم يتم العثور على رمز QR في الصورة. الرجاء المحاولة مرة أخرى أو إدخال الرمز يدوياً."
+            );
           }
         } catch (error) {
           console.error("Error reading QR code:", error);
@@ -607,7 +606,7 @@ const DepartureHR = () => {
         }
       }
     };
-    
+
     fileInput.click();
   };
 
@@ -619,12 +618,12 @@ const DepartureHR = () => {
         const img = new Image();
         img.onload = () => {
           // إنشاء canvas لرسم الصورة
-          const canvas = document.createElement('canvas');
+          const canvas = document.createElement("canvas");
           canvas.width = img.width;
           canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
+          const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0);
-          
+
           // الحصول على ImageData
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           resolve(imageData);
@@ -641,12 +640,8 @@ const DepartureHR = () => {
   const scanQRCodeFromImage = (imageData) => {
     try {
       // استخدام jsQR لقراءة QR Code
-      const qrCode = jsQR(
-        imageData.data,
-        imageData.width,
-        imageData.height
-      );
-      
+      const qrCode = jsQR(imageData.data, imageData.width, imageData.height);
+
       if (qrCode) {
         return qrCode.data; // إرجاع النص الموجود في QR Code
       }
@@ -666,19 +661,20 @@ const DepartureHR = () => {
 
     try {
       setLoading(true);
-      const token = localStorage.getItem("token") || sessionStorage.getItem("token");
-      
+      const token =
+        localStorage.getItem("token") || sessionStorage.getItem("token");
+
       const response = await fetch(`${API_URL}/hr/scan`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ qr_token: scanResult })
+        body: JSON.stringify({ qr_token: scanResult }),
       });
-      
+
       const data = await response.json();
-      
+
       if (data.status) {
         alert("تم تسجيل الحضور بنجاح");
         fetchAttendanceData(); // Refresh data
@@ -710,13 +706,13 @@ const DepartureHR = () => {
     <div className="homep">
       <SideBarHR />
       <NavNotification />
-      
+
       <Operations
         title="سجل الحضور والانصراف"
         icon={<RecordIcon />}
         actions={
           <>
-            <button 
+            <button
               className="buttonglobal bluebutton"
               onClick={() => setOpen(true)}
               disabled={loading}
@@ -730,8 +726,8 @@ const DepartureHR = () => {
             <div className="filters">
               <div className="filter">
                 <label>اسم الموظف</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   value={employeeFilter}
                   onChange={(e) => setEmployeeFilter(e.target.value)}
                   placeholder="بحث باسم الموظف"
@@ -740,8 +736,8 @@ const DepartureHR = () => {
               </div>
               <div className="filter">
                 <label>التاريخ</label>
-                <input 
-                  type="date" 
+                <input
+                  type="date"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
                   disabled={loading}
@@ -749,7 +745,7 @@ const DepartureHR = () => {
               </div>
               <div className="filter">
                 <label>الحالة</label>
-                <select 
+                <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
                   disabled={loading}
@@ -774,7 +770,7 @@ const DepartureHR = () => {
           </div>
         }
       />
-      
+
       <TableView
         tableId="table-to-print"
         columns={columns}
@@ -793,16 +789,14 @@ const DepartureHR = () => {
       >
         <div style={{ padding: "20px", textAlign: "center" }}>
           <div style={{ marginBottom: "20px" }}>
-            <button 
+            <button
               className="buttonglobal bluebutton"
-              onClick={handleCameraScan}
-              style={{ marginBottom: "10px", width: "100%" }}
-              disabled={loading}
+              onClick={() => setShowScanner(true)}
             >
-              📷 فتح الكاميرا لمسح QR
+              📷 فتح الكاميرا
             </button>
-            
-            <button 
+
+            <button
               className="buttonglobal greenbutton"
               onClick={() => {
                 const qrCode = prompt("الرجاء إدخال رمز QR:");
@@ -813,12 +807,18 @@ const DepartureHR = () => {
               style={{ width: "100%" }}
               disabled={loading}
             >
-              ⌨️ إدخال رمز QR يدوياً
+              إدخال رمز QR يدوياً
             </button>
           </div>
 
           <div style={{ marginBottom: "20px" }}>
-            <label style={{ display: "block", marginBottom: "8px", fontWeight: "bold" }}>
+            <label
+              style={{
+                display: "block",
+                marginBottom: "8px",
+                fontWeight: "bold",
+              }}
+            >
               رمز QR:
             </label>
             <input
@@ -833,11 +833,15 @@ const DepartureHR = () => {
                 border: "1px solid #ddd",
                 borderRadius: "4px",
                 fontSize: "16px",
-                backgroundColor: scanResult ? "#f0fff0" : "#fff"
+                backgroundColor: scanResult ? "#f0fff0" : "#fff",
               }}
             />
-            <small style={{ display: "block", marginTop: "5px", color: "#666" }}>
-              {scanResult ? "✓ تم قراءة رمز QR بنجاح" : "انتظر قراءة رمز QR أو أدخله يدوياً"}
+            <small
+              style={{ display: "block", marginTop: "5px", color: "#666" }}
+            >
+              {scanResult
+                ? "✓ تم قراءة رمز QR بنجاح"
+                : "انتظر قراءة رمز QR أو أدخله يدوياً"}
             </small>
           </div>
 
@@ -850,18 +854,27 @@ const DepartureHR = () => {
             >
               {loading ? "جاري الإرسال..." : "✅ تسجيل الحضور"}
             </button>
-            
+
             <button
               className="buttonglobal redbutton"
               onClick={closeModal}
               disabled={loading}
               style={{ flex: 1 }}
             >
-              ❌ إلغاء
+              إلغاء
             </button>
           </div>
         </div>
       </MainModal>
+      {showScanner && (
+        <LiveQRScanner
+          onResult={(code) => {
+            setScanResult(code);
+            setShowScanner(false);
+          }}
+          onClose={() => setShowScanner(false)}
+        />
+      )}
     </div>
   );
 };
