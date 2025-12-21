@@ -9,10 +9,10 @@
   --color-olive: #5b9873;
   --color-black: #000000;
 }
-.none{
+/* .none{
   display: flex !important;
   flex-direction: column !important;
   align-items: start;
   gap: 10px;
   margin-top: 10px;
-}
+} */

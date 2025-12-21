@@ -6,18 +6,17 @@
 #1e1e1e
 */
 
-.homep .all {
+/* .homep .all {
   display: flex;
   justify-content: space-around;
-  margin-right: 255px; /* علشان يبدأ بعد الـ sidebar */
-}
-.homep .card3 {
+  margin-right: 255px; } */
+/* .homep .card3 {
   display: flex;
   justify-content: space-around;
-  margin-right: 255px; /* علشان يبدأ بعد الـ sidebar */
+  margin-right: 255px; 
   margin-bottom: 10px;
   margin-top: 10px;
-}
+} */
 .card3 .headcard {
   display: flex;
   justify-content: center;
@@ -40,10 +39,9 @@
   gap: 10px;
   margin-bottom: 10px;
 }
-.formcustmorhalf{
-    width: 50%;
+.formcustmorhalf {
+  width: 50%;
   margin-left: 10px;
-
 }
 
 .upload-container {
@@ -112,3 +110,141 @@
   font-weight: bold !important;
 }
 
+/* إضافة تنسيقات جديدة */
+.order-item,
+.item {
+  padding: 10px 0;
+}
+
+.order-details,
+.item-details {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+}
+
+.divider-small {
+  height: 1px;
+  background-color: #eee;
+  margin: 10px 0;
+}
+
+.no-items {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+}
+
+/* تنسيقات كشف الحساب */
+
+.client-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.flexrow1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 132px;
+  justify-content: space-between;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-weight: bold;
+  color: #333;
+}
+
+.info-row .value {
+  color: #666;
+}
+
+.info-row .value.debt {
+  color: #e74c3c;
+  font-weight: bold;
+}
+.operabut:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* الطباعة */
+@media print {
+  .Gside,
+  .table-section {
+    break-inside: avoid;
+  }
+
+  .operabut,
+  .no-print {
+    display: none !important;
+  }
+}
+
+.small-button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.small-button.blue {
+  background: #007bff;
+  color: white;
+}
+
+.small-button.blue:hover {
+  background: #0056b3;
+}
+
+/*home page*/
+.flexrowfilter {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.flexrowfilter .input-group1 {
+  position: relative;
+  display: flex;
+  /* flex-wrap: wrap; */
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+}
+.filter-section {
+  display: flex;
+  gap: 10px;
+  flex-direction: column !important;
+  align-items: flex-start;
+}
+.filter-actions {
+  display: flex;
+  gap: 10px;
+}
+@media screen and (max-width: 1024px) {
+  .flexrow1 {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+  .Gside h3{
+    padding: 20px;
+  }
+}

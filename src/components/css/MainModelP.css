@@ -42,3 +42,25 @@
     transform: scale(1) translateY(0);
   }
 }
+
+.modal-box-delete {
+    background: #ffffff;
+    max-width: 30%;
+    border-radius: 14px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    animation: scaleIn 0.25s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+    width: 100%;
+    margin-left: 50px;
+    margin-right: 50px;
+    scrollbar-width: none;
+}
+@media screen and (max-width: 1024px) {
+
+  .modal-box-delete {
+    max-width: 100%;
+}
+}

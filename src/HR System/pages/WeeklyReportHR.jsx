@@ -1,10 +1,10 @@
-import SideBarHR from "../components/SideBarHR";
-import NavNotification from "./../../components/NavNotification";
+import  Layout from '../../components/Layout'
 import Operations from "./../../components/Operations";
 import {
   ClientsIcon,
   ClearIcon,
   EyeeIcon,
+  formatDateTim
 } from "../../components/icons/icons";
 import TableView from "./../../components/Subcomponents/TableView";
 import { useState, useEffect } from "react";
@@ -177,11 +177,11 @@ const WeeklyReportHR = () => {
 
   // ... (بقية الكود الخاص بتعريف columns، tableData، actions، و JSX يبقى كما هو في سؤالك)
   // تنسيق التاريخ
-  const formatDate = (dateString) => {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    return date.toLocaleDateString("ar-SA");
-  };
+  // const formatDateTim = (dateString) => {
+  //   if (!dateString) return "";
+  //   const date = new Date(dateString);
+  //   return date.toLocaleDateString("ar-SA");
+  // };
 
   // تعريف أعمدة الجدول الرئيسي
   const columns = [
@@ -203,12 +203,12 @@ const WeeklyReportHR = () => {
     name: item.employee.name,
     job_title: item.employee.job_title,
     salary_type: item.employee.salary_type === "daily" ? "يومي" : "شهري",
-    salary: `${parseFloat(item.employee.salary).toLocaleString("ar-SA")} ر.س`,
-    start_date: formatDate(item.employee.start_date),
-    base_salary: `${item.summary.base_salary_total.toLocaleString("ar-SA")} ر.س`,
-    total_bonuses: `${item.summary.bonuses_total.toLocaleString("ar-SA")} ر.س`,
-    total_deductions: `${item.summary.deductions_total.toLocaleString("ar-SA")} ر.س`,
-    net_salary: `${item.summary.net_paid.toLocaleString("ar-SA")} ر.س`,
+    salary: parseFloat(item.employee.salary),
+    start_date: formatDateTim(item.employee.start_date),
+    base_salary: item.summary.base_salary_total,
+    total_bonuses: item.summary.bonuses_total,
+    total_deductions: item.summary.deductions_total,
+    net_salary: item.summary.net_paid,
     rawData: item // حفظ البيانات الكاملة للتفاصيل
   }));
 
@@ -224,8 +224,7 @@ const WeeklyReportHR = () => {
   // JSX الرئيسي
   return (
     <div className="homep">
-      <SideBarHR />
-      <NavNotification />
+        <Layout/>
 
       <Operations
         title="تقارير اسبوعية او شهرية"
@@ -403,13 +402,13 @@ const WeeklyReportHR = () => {
                   </thead>
                   <tbody>
                     <tr>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.base_salary_total.toLocaleString("ar-SA")} ر.س</td>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.bonuses_total.toLocaleString("ar-SA")} ر.س</td>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.deductions_total.toLocaleString("ar-SA")} ر.س</td>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.advance_paid.toLocaleString("ar-SA")} ر.س</td>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.net_paid.toLocaleString("ar-SA")} ر.س</td>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.advance_total.toLocaleString("ar-SA")} ر.س</td>
-                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.advance_remaining.toLocaleString("ar-SA")} ر.س</td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.base_salary_total}</td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.bonuses_total} </td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.deductions_total} </td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.advance_paid} </td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.net_paid} </td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.advance_total} </td>
+                      <td style={{ padding: "8px", border: "1px solid #ddd" }}>{popupData.summary.advance_remaining} </td>
                     </tr>
                   </tbody>
                 </table>
@@ -436,11 +435,11 @@ const WeeklyReportHR = () => {
                       {popupData.payrolls.map((payroll, index) => (
                         <tr key={index}>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{payroll.month}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.base_salary).toLocaleString("ar-SA")} ر.س</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.total_bonuses).toLocaleString("ar-SA")} ر.س</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.total_deductions).toLocaleString("ar-SA")} ر.س</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.advance_deduction).toLocaleString("ar-SA")} ر.س</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.net_salary).toLocaleString("ar-SA")} ر.س</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.base_salary)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.total_bonuses)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.total_deductions)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.advance_deduction)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(payroll.net_salary)}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{payroll.status === "paid" ? "مدفوع" : "غير مدفوع"}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{payroll.paid_at || "-"}</td>
                         </tr>
@@ -469,11 +468,11 @@ const WeeklyReportHR = () => {
                       {popupData.bonuses.map((bonus, index) => (
                         <tr key={index}>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{index + 1}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(bonus.amount).toLocaleString("ar-SA")} ر.س</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(bonus.amount)}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{bonus.start_month}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{bonus.end_month}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{bonus.reason}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{formatDate(bonus.created_at)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{formatDateTim(bonus.created_at)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -500,11 +499,11 @@ const WeeklyReportHR = () => {
                       {popupData.deductions.map((deduction, index) => (
                         <tr key={index}>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{index + 1}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(deduction.amount).toLocaleString("ar-SA")} ر.س</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(deduction.amount)}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{deduction.start_month}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{deduction.end_month}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{deduction.reason}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{formatDate(deduction.created_at)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{formatDateTim(deduction.created_at)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -535,13 +534,13 @@ const WeeklyReportHR = () => {
                       {popupData.advances.map((advance, index) => (
                         <tr key={index}>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{index + 1}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(advance.total_amount).toLocaleString("ar-SA")} ر.س</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(advance.monthly_amount).toLocaleString("ar-SA")} ر.س</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(advance.total_amount)}</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(advance.monthly_amount)}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{advance.months}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{advance.paid_months}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{advance.start_month}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>{advance.end_month}</td>
-                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(advance.remaining_amount).toLocaleString("ar-SA")} ر.س</td>
+                          <td style={{ padding: "8px", border: "1px solid #ddd" }}>{parseFloat(advance.remaining_amount)}</td>
                           <td style={{ padding: "8px", border: "1px solid #ddd" }}>
                             {advance.status === "active" ? "نشط" : "مكتمل"}
                           </td>

@@ -1,15 +1,14 @@
 import "./css/Pages.css";
 import { useState, useEffect } from "react";
-import SideBar from "./../components/SideBar";
-import NavNotification from "./../components/NavNotification";
 import Operations from "./../components/Operations";
-import { ClearIcon, Add, CashIcon, ShopIcon } from "../components/icons/icons";
+import { ClearIcon, Add, CashIcon,formatDateTim} from "../components/icons/icons";
 import MainModal from "../components/MainModelP";
 import Targetnumbers from "./../components/Targetnumbers";
 import { NumberCategoryIcon, EyeeIcon } from "../components/icons/icons";
 import TableView from "./../components/Subcomponents/TableView";
 import Success from "./../components/Subcomponents/Success";
 import DeptCard from "../components/Subcomponents/DeptCard";
+import Layout from "../components/Layout";
 
 const Dept = () => {
   /*التحويل بين الكارد والجدول*/
@@ -134,7 +133,7 @@ const Dept = () => {
           const status = row.payment_status;
           const displayText =
             status === "done"
-              ? "تم السداد"
+              ? "تم"
               : status === "partial"
               ? "مديونية"
               : status;
@@ -209,8 +208,8 @@ const Dept = () => {
                 : "لا يوجد",
             note_preview: notePreview,
             payment_status_display:
-              item.payment_status === "done" ? "تم السداد" : "مديونية",
-            created_at: new Date(item.created_at).toLocaleDateString("ar-EG"),
+              item.payment_status === "done" ? "تم" : "مديونية",
+            created_at: formatDateTim(item.created_at),
             payments: item.payments || [],
           };
         });
@@ -385,41 +384,41 @@ const Dept = () => {
     setOpen3(true);
   };
 
-  // ---------- Process Note for Display ----------
-  const processNoteForDisplay = (note) => {
-    if (!note) return "لا يوجد";
+  // // ---------- Process Note for Display ----------
+  // const processNoteForDisplay = (note) => {
+  //   if (!note) return "لا يوجد";
 
-    if (note.startsWith("{")) {
-      try {
-        const parsed = JSON.parse(note);
-        if (parsed.sale_items) {
-          return (
-            <div>
-              <strong>فاتورة مبيعات:</strong>
-              <ul>
-                {parsed.sale_items.map((item, idx) => (
-                  <li key={idx}>
-                    نوع: {item.type === "cutting" ? "قص" : "تغليف"} - الوزن:{" "}
-                    {item.total_weight} - السعر: {item.total_price} جنيه
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        }
-        return JSON.stringify(parsed, null, 2);
-      } catch (e) {
-        return note;
-      }
-    }
-    return note;
-  };
+  //   if (note.startsWith("{")) {
+  //     try {
+  //       const parsed = JSON.parse(note);
+  //       if (parsed.sale_items) {
+  //         return (
+  //           <div>
+  //             <strong>فاتورة مبيعات:</strong>
+  //             <ul>
+  //               {parsed.sale_items.map((item, idx) => (
+  //                 <li key={idx}>
+  //                   نوع: {item.type === "cutting" ? "قص" : "تغليف"} - الوزن:{" "}
+  //                   {item.total_weight} - السعر: {item.total_price} جنيه
+  //                 </li>
+  //               ))}
+  //             </ul>
+  //           </div>
+  //         );
+  //       }
+  //       return JSON.stringify(parsed, null, 2);
+  //     } catch (e) {
+  //       return note;
+  //     }
+  //   }
+  //   return note;
+  // };
 
-  // ---------- Get Client for Debt ----------
-  const getClientForDebt = (debtId) => {
-    const debt = users.find((d) => d.id === debtId);
-    return debt ? debt.client_id : "";
-  };
+  // // ---------- Get Client for Debt ----------
+  // const getClientForDebt = (debtId) => {
+  //   const debt = users.find((d) => d.id === debtId);
+  //   return debt ? debt.client_id : "";
+  // };
 
   // ---------- Columns Actions ----------
   const actions = [
@@ -444,22 +443,22 @@ const Dept = () => {
 
   return (
     <div>
-      <SideBar />
-      <NavNotification />
+      <Layout />
       <Targetnumbers targets={targetData} />
       <Operations
+        tableData={filteredUsers.slice((page - 1) * limit, page * limit)}
+        columns={columns}
         title="قائمة السداد والمديونية"
         icon={<CashIcon />}
         actions={
           <>
-          
-          <button
-            className="buttonglobal bluebutton"
-            onClick={() => setOpen(true)}
-          >
-            إضافة مديونية
-          </button>
-           <button className="buttonglobal banfseg" onClick={handleToggleView}>
+            <button
+              className="buttonglobal bluebutton"
+              onClick={() => setOpen(true)}
+            >
+              إضافة مديونية
+            </button>
+            <button className="buttonglobal banfseg" onClick={handleToggleView}>
               {viewMode === "table" ? "عرض كروت" : "عرض جدول"}
             </button>
           </>
@@ -539,7 +538,6 @@ const Dept = () => {
         title="إضافة مديونية جديدة"
         icon={<Add />}
       >
-        <div className="divider"></div>
         <div className="flexrow">
           <div className="borderdiv full">
             <form
@@ -602,9 +600,12 @@ const Dept = () => {
                 rows="3"
               />
             </form>
+            <div className="save">
+
             <button className="buttonglobal bluebutton" onClick={handleSubmit}>
               اضافة
             </button>
+            </div>
           </div>
         </div>
       </MainModal>
@@ -619,7 +620,6 @@ const Dept = () => {
         title="سداد مديونية"
         icon={<Add />}
       >
-        <div className="divider"></div>
         <div className="flexrow">
           <div className="borderdiv full">
             <form
@@ -663,12 +663,15 @@ const Dept = () => {
                 rows="3"
               />
             </form>
+            <div className="save">
+
             <button
               className="buttonglobal bluebutton"
               onClick={handlePaymentSubmit}
             >
               تأكيد السداد
             </button>
+            </div>
           </div>
         </div>
       </MainModal>
@@ -682,47 +685,46 @@ const Dept = () => {
       >
         {selectedDebtDetails && (
           <>
-            <div className="divider"></div>
             <div className="flexrow">
               <div className="borderdiv full">
-                <div className="debt-details">
-                  <h4>معلومات العميل:</h4>
-                  <p>
+                <div className="debt-details flexcol">
+                  <div className="htitle">معلومات العميل:</div>
+                  <span>
                     <strong>الاسم:</strong> {selectedDebtDetails.client_name}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>الهاتف:</strong> {selectedDebtDetails.client?.phone}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>العنوان:</strong>{" "}
                     {selectedDebtDetails.client?.address}
-                  </p>
+                  </span>
 
-                  <h4>معلومات العملية:</h4>
-                  <p>
+                  <div className="htitle">معلومات العملية:</div>
+                  <span>
                     <strong>رقم العملية:</strong> {selectedDebtDetails.id}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>إجمالي المبلغ:</strong>{" "}
                     {selectedDebtDetails.total_price}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>المدفوع:</strong> {selectedDebtDetails.paid}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>المتبقي:</strong> {selectedDebtDetails.remaining}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>الحالة:</strong>{" "}
                     {selectedDebtDetails.payment_status_display}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>التاريخ:</strong> {selectedDebtDetails.created_at}
-                  </p>
-                  <p>
+                  </span>
+                  <span>
                     <strong>طريقة الدفع الأخيرة:</strong>{" "}
                     {selectedDebtDetails.last_payment_method}
-                  </p>
+                  </span>
 
                   {/* <h4>البيان:</h4>
                   <div className="note-display">
@@ -732,7 +734,7 @@ const Dept = () => {
                   {selectedDebtDetails.payments &&
                     selectedDebtDetails.payments.length > 0 && (
                       <>
-                        <h4>المدفوعات السابقة:</h4>
+                        <div className="htitle">المدفوعات السابقة:</div>
                         <table className="payments-table">
                           <thead>
                             <tr>
@@ -755,9 +757,7 @@ const Dept = () => {
                                     : payment.payment_method}
                                 </td>
                                 <td>
-                                  {new Date(
-                                    payment.created_at
-                                  ).toLocaleDateString("ar-EG")}
+                                  {formatDateTim(payment.created_at)}
                                 </td>
                               </tr>
                             ))}
@@ -790,7 +790,7 @@ const Dept = () => {
       {viewMode === "card" && (
         <div className="Gside gridrow">
           {filteredUsers.map((item) => (
-            <DeptCard key={item.id} data={item} />
+            <DeptCard key={item.id} data={item} actions={actions} />
           ))}
         </div>
       )}

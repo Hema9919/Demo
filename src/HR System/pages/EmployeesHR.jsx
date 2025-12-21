@@ -1,6 +1,4 @@
 import "../css/HR.css";
-import SideBarHR from "../components/SideBarHR";
-import NavNotification from "./../../components/NavNotification";
 import Operations from "./../../components/Operations";
 import {
   ClientsIcon,
@@ -9,6 +7,7 @@ import {
   EdittIcon,
   DeleteIcon,
   Add,
+  formatDateTim
 } from "../../components/icons/icons";
 import TableView from "./../../components/Subcomponents/TableView";
 import { useState, useEffect, useRef } from "react";
@@ -17,6 +16,9 @@ import Success from "./../../components/Subcomponents/Success";
 import Delete from "./../../components/Subcomponents/Delete";
 import SuccessEdite from "../../components/Subcomponents/SuccessEdite";
 import EmployeesCard from './../components/EmployeesCard';
+import  Layout from '../../components/Layout'
+
+
 
 const EmployeesHR = () => {
   const [open, setOpen] = useState(false);
@@ -107,7 +109,7 @@ const EmployeesHR = () => {
   // دالة لعرض الرسائل
   const showMessage = (message, type = "success") => {
     if (type === "success") {
-      alert(`✅ ${message}`);
+      // alert(`✅ ${message}`);
     } else {
       alert(`❌ ${message}`);
     }
@@ -483,10 +485,10 @@ const EmployeesHR = () => {
       governorate: employee.governorate || "",
       id_card_image: null,
       personal_image: null,
-      password: "",
+      password: employee.password,
       shift_id: employee.shift_id || "",
       retirement_years_left: employee.retirement_years_left || 20,
-      qr_token: "",
+      qr_token:employee.qr,
     };
 
     setEditFormData(formattedData);
@@ -494,10 +496,10 @@ const EmployeesHR = () => {
     // تعبئة معاينة الصور
     setEditPreviews({
       personal_image: employee.personal_image
-        ? `https://backendthree.mansourpack.com/storage/${employee.personal_image}`
+        ? `${employee.personal_image}`
         : null,
       id_card_image: employee.id_card_image
-        ? `https://backendthree.mansourpack.com/storage/${employee.id_card_image}`
+        ? `${employee.id_card_image}`
         : null,
     });
 
@@ -626,52 +628,41 @@ const EmployeesHR = () => {
 
   // إعداد أعمدة الجدول
   const columns = [
+ 
     {
-      label: "الصورة",
-      key: "personal_image",
-      render: (value, row) => (
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: "50%",
-            overflow: "hidden",
-          }}
-        >
-          {value ? (
-            <img
-              src={`https://backendthree.mansourpack.com/storage/${value}`}
-              alt="صورة الموظف"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.style.display = "none";
-                e.target.parentElement.innerHTML = `
-                  <div style="width:100%;height:100%;background-color:#f0f0f0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
-                    <span>${row.name ? row.name.charAt(0) : "?"}</span>
-                  </div>
-                `;
-              }}
-            />
-          ) : (
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                backgroundColor: "#f0f0f0",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "50%",
-              }}
-            >
-              <span>{row.name ? row.name.charAt(0) : "?"}</span>
-            </div>
-          )}
-        </div>
-      ),
-    },
-    { label: "#", key: "id" },
+  label: "الصورة",
+  key: "personal_image",
+  render: (value, row) => {
+    // value هنا هو قيمة personal_image
+    const imageUrl = value;
+    const employeeName = row.name; // نفترض أن اسم الموظف موجود في حقل name
+    return (
+      <div style={{ width: 40, height: 40, borderRadius: "50%", overflow: "hidden" }}>
+        {imageUrl ? (
+          <img
+            src={`https://backendthree.mansourpack.com/${imageUrl}`}
+            alt="صورة الموظف"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.style.display = "none";
+              e.target.parentElement.innerHTML = `
+                <div style="width:100%;height:100%;background-color:#f0f0f0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
+                  <span>${employeeName ? employeeName.charAt(0) : "?"}</span>
+                </div>
+              `;
+            }}
+          />
+        ) : (
+          <div style={{ width: "100%", height: "100%", backgroundColor: "#f0f0f0", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%" }}>
+            <span>{employeeName ? employeeName.charAt(0) : "?"}</span>
+          </div>
+        )}
+      </div>
+    );
+  },
+},
+    { label: "#", key: "index" },
     { label: "الاسم", key: "name" },
     { label: "الرقم القومي", key: "national_id" },
     { label: "رقم الهاتف", key: "phone" },
@@ -692,11 +683,19 @@ const EmployeesHR = () => {
       label: "تاريخ التعيين",
       key: "start_date",
       render: (value) =>
-        value ? new Date(value).toLocaleDateString("ar-EG") : "-",
+       formatDateTim(value),
     },
   ];
 
   const actions = [
+        (row) => (
+      <span
+        onClick={() => handleShow(row)}
+        style={{ cursor: "pointer", margin: "0 5px" }}
+      >
+        <EyeeIcon />
+      </span>
+    ),
     (row) => (
       <span
         onClick={() => handleEditClick(row)}
@@ -717,14 +716,7 @@ const EmployeesHR = () => {
         <DeleteIcon style={{ color: "red" }} />
       </span>
     ),
-    (row) => (
-      <span
-        onClick={() => handleShow(row)}
-        style={{ cursor: "pointer", margin: "0 5px" }}
-      >
-        <EyeeIcon />
-      </span>
-    ),
+
   ];
 
   /*التحويل بين الكارد والجدول*/
@@ -735,8 +727,7 @@ const EmployeesHR = () => {
 
   return (
     <div className="homep">
-      <SideBarHR />
-      <NavNotification />
+        <Layout/>
       <Operations
         title="قائمة الموظفين"
         icon={<ClientsIcon />}
@@ -1018,7 +1009,7 @@ const EmployeesHR = () => {
 
               <div className="lableshr">
                 <div className="lable full">
-                  <label>الدور *</label>
+                  <label>الدور</label>
                   <select
                     name="role"
                     value={formData.role}
@@ -1498,7 +1489,7 @@ const EmployeesHR = () => {
                       }}
                     >
                       <img
-                        src={editPreviews.personal_image}
+                        src={`https://backendthree.mansourpack.com/${editPreviews.personal_image}`}
                         alt="معاينة الصورة الشخصية"
                         style={{
                           width: "80px",
@@ -1555,7 +1546,7 @@ const EmployeesHR = () => {
                       }}
                     >
                       <img
-                        src={editPreviews.id_card_image}
+                        src={`https://backendthree.mansourpack.com/${editPreviews.id_card_image}`}
                         alt="معاينة صورة البطاقة"
                         style={{
                           width: "120px",
@@ -1618,6 +1609,7 @@ const EmployeesHR = () => {
                 marginBottom: "30px",
                 paddingBottom: "20px",
                 borderBottom: "1px solid #eee",
+                flexDirection:"column",
               }}
             >
               <div
@@ -1630,11 +1622,12 @@ const EmployeesHR = () => {
                     borderRadius: "50%",
                     overflow: "hidden",
                     border: "2px solid #ddd",
+
                   }}
                 >
                   {employeeDetails.personal_image ? (
                     <img
-                      src={`https://backendthree.mansourpack.com/storage/${employeeDetails.personal_image}`}
+                      src={`https://backendthree.mansourpack.com/${employeeDetails.personal_image}`}
                       alt="صورة الموظف"
                       style={{
                         width: "100%",
@@ -1645,7 +1638,7 @@ const EmployeesHR = () => {
                         e.target.onerror = null;
                         e.target.style.display = "none";
                         e.target.parentElement.innerHTML = `
-                          <div style="width:100%;height:100%;background-color:#f0f0f0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
+                          <div style="width:100%;height:100%;background-color:#f0f0f0;display:flex;align-items:center;justify-content:center;border-radius:50%;>
                             <span style="font-size:24px;font-weight:bold">
                               ${
                                 employeeDetails.name
@@ -1692,16 +1685,8 @@ const EmployeesHR = () => {
                   <strong>تاريخ الإضافة:</strong>
                 </p>
                 <p style={{ margin: "0", color: "#333" }}>
-                  {employeeDetails.created_at
-                    ? new Date(employeeDetails.created_at).toLocaleDateString(
-                        "ar-EG",
-                        {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        }
-                      )
-                    : "-"}
+                    {formatDateTim(employeeDetails.created_at)}
+           
                 </p>
               </div>
             </div>
@@ -1874,7 +1859,7 @@ const EmployeesHR = () => {
                 {employeeDetails.personal_image ? (
                   <div className="image-preview">
                     <img
-                      src={`https://backendthree.mansourpack.com/storage/${employeeDetails.personal_image}`}
+                      src={`https://backendthree.mansourpack.com/${employeeDetails.personal_image}`}
                       alt="الصورة الشخصية"
                       style={{
                         width: "200px",
@@ -1900,7 +1885,7 @@ const EmployeesHR = () => {
                 {employeeDetails.id_card_image ? (
                   <div className="image-preview">
                     <img
-                      src={`https://backendthree.mansourpack.com/storage/${employeeDetails.id_card_image}`}
+                      src={`https://backendthree.mansourpack.com/${employeeDetails.id_card_image}`}
                       alt="صورة البطاقة"
                       style={{
                         width: "300px",

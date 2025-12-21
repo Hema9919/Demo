@@ -4,3 +4,15 @@ git add .
 git commit -m "deploy"
 git push
 https://backendthree.mansourpack.com/api/
+
+import  Layout  from '../components/Layout';
+        <Layout/>
+          created_at: formatDateTim(item.created_at),
+
+  formatDateTim
+import  Layout from '../../components/Layout'
+
+        tableData={transactions.slice((page - 1) * limit, page * limit)}
+        columns={allColumns}
+,
+    render: (value) => formatDateTim(value),

@@ -70,28 +70,42 @@ h2 {
   justify-content: center;
 }
 .halftow .threesquer p {
-  padding: 30px;
+  padding: 25px;
   background-color: #0f216e;
   width: 10% !important;
 }
 @media (min-width: 768px) and (max-width: 1024px) {
-    /* تعديلات التابلت */
+  /* تعديلات التابلت */
 }
 
 /* من 0 إلى 767px — موبايل */
-@media (max-width: 767px) {
-.login{
+@media screen and (max-width: 1024px) {
+  .login {
     flex-direction: column-reverse;
-}
-.login .halfone{
+  }
+  .login .halfone {
     width: 100%;
     height: 60vh;
-}
-.login .halftow{
+  }
+  .login .halftow {
     width: 100%;
     height: 40vh;
     padding-bottom: 30px;
+  }
+  .halftow img {
+    width: 180px;
+    margin-bottom: -30px;
+  }
+  .halfone .form {
+    gap: 0px;
+  }
+  .halfone .form button {
+    margin-top: 0px;
+    width: 100%;
+  }
+  .halftow .threesquer p {
+    padding: 20px;
+    background-color: #0f216e;
+    width: 10% !important;
+  }
 }
-
-}
-

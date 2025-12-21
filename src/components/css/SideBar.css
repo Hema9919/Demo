@@ -11,7 +11,7 @@
 }
 /*Compmnents*/
 /*1-SideBar*/
-.side {
+/* .side {
   width: 250px;
   height: 100vh;
   background-color: var(--color-white);
@@ -21,16 +21,15 @@
   align-items: center;
   flex-direction: column;
   border-radius: 10px;
-  overflow-y: auto;     /* السكروول شغال */
+  overflow-y: auto;     
   padding: 10px 0;
 
-  /* لإخفاء الاسكرول */
-  scrollbar-width: none;       /* Firefox */
-}
-
+  scrollbar-width: none;      
+} */
+/* 
 .side::-webkit-scrollbar {
-  display: none;               /* Chrome + Edge + Safari */
-}
+  display: none;              
+} */
 
 
 .side img {

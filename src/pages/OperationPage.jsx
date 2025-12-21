@@ -19,6 +19,8 @@ import Buy from "../components/Buyoperation/Buy";
 import Sell from "../components/Buyoperation/Sell";
 import BuyTable from "../components/Buyoperation/BuyTable";
 import SellTable from "../components/Buyoperation/SellTable";
+import Layout from "../components/Layout";
+import SalesReturnTable from './../components/Buyoperation/SalesReturnTable';
 
 const OperationPage = () => {
   // OperationPage.jsx
@@ -57,11 +59,11 @@ const OperationPage = () => {
         const totalPaid = data.debts?.total_paid || 0;
 
         setTargetData([
-          {
-            icon: UserblueIcon,
-            title: "عدد العمليات",
-            stats: [{ label: "الإجمالي", value: totalOperations }],
-          },
+          // {
+          //   icon: UserblueIcon,
+          //   title: "عدد العمليات",
+          //   stats: [{ label: "الإجمالي", value: totalOperations }],
+          // },
           {
             icon: TargetIcon,
             title: "المشتريات",
@@ -100,8 +102,9 @@ const OperationPage = () => {
 
   return (
     <div>
-      <SideBar />
-      <NavNotification />
+      {/* <SideBar />
+      <NavNotification /> */}
+      <Layout />
       <Targetnumbers targets={targetData} />
       <Operations
         title="قائمة العمليات"
@@ -151,7 +154,9 @@ const OperationPage = () => {
         }
       />
       {/* جدول المشتريات اول المبيعات */}
-      <div className="Gside">
+<div className="Gside flexcol" style={{ padding: "10px" }}>
+        <div className="towbuuton">
+
         <button
           onClick={() => setUserType2("sell")}
           className="redbutton buttonglobal"
@@ -164,6 +169,22 @@ const OperationPage = () => {
         >
           مشتريات
         </button>
+        </div>
+        <div className="towbuuton">
+
+        {/* <button
+          onClick={() => setUserType2("refundsell")}
+          className="redbutton buttonglobal"
+        >
+          مرتجع المبيعات
+        </button> */}
+        {/* <button
+          onClick={() => setUserType2("buy")}
+          className="greenbutton buttonglobal"
+        >
+          مرتجعات المشتريات
+        </button> */}
+        </div>
       </div>
       {userType2 === "buy" && (
         <BuyTable filterName={filterName} filterDate={filterDate} />
@@ -171,13 +192,18 @@ const OperationPage = () => {
       {userType2 === "sell" && (
         <SellTable filterName={filterName} filterDate={filterDate} />
       )}
+     {userType2 === "refundbuy" && (
+        <BuyTable filterName={filterName} filterDate={filterDate} />
+      )}
+      {userType2 === "refundsell" && (
+        <SalesReturnTable filterName={filterName} filterDate={filterDate} />
+      )}
       <MainModal
         isOpen={open}
         onClose={() => setOpen(false)}
         title="إضافة عملية جديدة"
         icon={<Add />}
       >
-        <div className="divider"></div>
         <div className="choose borderdiv">
           <p>نوع العملية</p>
           <div className="check">
@@ -203,10 +229,36 @@ const OperationPage = () => {
               <span className="circle"></span>
               بيع
             </label>
+
+            {/* <label className="custom-radio">
+              <input
+                type="radio"
+                name="payment"
+                value="supplier"
+                checked={userType === "refundsell"}
+                onChange={() => setUserType("refundsell")}
+              />
+              <span className="circle"></span>
+              مرتجعات بيع
+            </label>
+
+            <label className="custom-radio">
+              <input
+                type="radio"
+                name="payment"
+                value="supplier"
+                checked={userType === "refundbuy"}
+                onChange={() => setUserType("refundbuy")}
+              />
+              <span className="circle"></span>
+              مرتجعات شراء
+            </label> */}
           </div>
         </div>
         {userType === "buy" && <Buy />}
         {userType === "sell" && <Sell />}
+        {/* {userType === "refundsell" && <Sell />}
+        {userType === "refundbuy" && <Buy />} */}
       </MainModal>
     </div>
   );

@@ -1,138 +1,5 @@
-// import SideBarHR from "../components/SideBarHR";
-// import NavNotification from "./../../components/NavNotification";
-// import Operations from "./../../components/Operations";
-// import {
-//   RecordIcon,
-//   ClearIcon,
-//   EyeeIcon,
-//   EdittIcon,
-//   DeleteIcon,
-//   StoreIcon,
-//   Add,
-// } from "../../components/icons/icons";
-// import TableView from "./../../components/Subcomponents/TableView";
-// import { useState } from "react";
-// import Targetnumbers from "./../../components/Targetnumbers";
-// import MainModal from "./../../components/MainModelP";
-
-// const SalaryPaymentsHR = () => {
-//   const [open, setOpen] = useState(false);
-
-//   /*الجدول*/
-
-//   const [page, setPage] = useState(1);
-//   const limit = 10;
-//   const [filteredItems, setFilteredItems] = useState([]);
-
-//   const columns = [
-//     { label: "#", key: "index" },
-//     { label: "اسم الموظف", key: "name" },
-//     { label: "المرتب", key: "salary" },
-//   ];
-//   const actions = [
-//     (row) => (
-//       <span>
-//         <button
-//           onClick={() => setOpen(true)}
-//           className="buttonglobal bluebutton"
-//         >
-//           صرف مرتب
-//           <EdittIcon style={{ cursor: "pointer", color: "red" }} />
-//         </button>
-//       </span>
-//     ),
-//   ];
-//   const targetData = [
-//     {
-//       icon: StoreIcon,
-//       title: "اجمالي المستحقات",
-//       number: 45582,
-//       change: 12.5,
-//       isIncrease: true,
-//     },
-//     {
-//       icon: StoreIcon,
-//       title: "اجمالي الخصومات",
-//       number: 12345,
-//       change: 5.2,
-//       isIncrease: false,
-//     },
-//     {
-//       icon: StoreIcon,
-//       title: "اجمالي الاضافات",
-//       number: 67890,
-//       change: 8.7,
-//       isIncrease: true,
-//     },
-//   ];
-//   return (
-//     <div className="homep">
-//       <SideBarHR />
-//       <NavNotification />
-//       <Targetnumbers targets={targetData} />
-
-//       <Operations
-//         title="صرف المرتبات"
-//         icon={<RecordIcon />}
-//         // tableData={filteredUsers}
-//         // columns={columns}
-//         actions={<></>}
-//         filters={
-//           <div className="bodyoperation">
-//             <div className="filters">
-//               <div className="filter">
-//                 <label> اسم المزظف</label>
-//                 <input type="text" />
-//               </div>
-//             </div>
-
-//             <div className="SC">
-//               <button
-//                 className="operabut"
-//                 style={{ backgroundColor: "#62b7e5" }}
-//               >
-//                 <ClearIcon />
-//               </button>
-//             </div>
-//           </div>
-//         }
-//       />
-//       <TableView
-//         tableId="table-to-print"
-//         columns={columns}
-//         data={filteredItems.slice((page - 1) * limit, page * limit)}
-//         page={page}
-//         total={filteredItems.length}
-//         limit={limit}
-//         onPageChange={(p) => setPage(p)}
-//         actions={actions}
-//       />
-//       <MainModal
-//         isOpen={open}
-//         onClose={() => setOpen(false)}
-//         title="صرف المرتبات"
-//         icon={<Add />}
-//       >
-//         <div>
-//           <form className="flexrow">
-
-//             <div className="flexcol full">
-//               <label>ادخل الشهر</label>
-//             <input type="date" />
-//             </div>
-//           </form>
-//           <button className="buttonglobal bluebutton">إضافة</button>
-//         </div>
-//       </MainModal>
-//     </div>
-//   );
-// };
-
-// export default SalaryPaymentsHR;
-
 import { useState, useEffect } from "react";
-import SideBarHR from "../components/SideBarHR";
-import NavNotification from "./../../components/NavNotification";
+import Layout from "../../components/Layout";
 import Operations from "./../../components/Operations";
 import {
   RecordIcon,
@@ -185,7 +52,7 @@ const SalaryPaymentsHR = () => {
           ...item,
           index: index + 1,
           name: item.name || "غير معروف",
-          salary: `${item.salary} ج.م`,
+          salary: `${item.salary}`,
         }));
         setEmployees(formattedData);
         setFilteredItems(formattedData);
@@ -339,12 +206,11 @@ const SalaryPaymentsHR = () => {
       </span>
     ),
   ];
-const isMobile = window.innerWidth <= 768;
+  const isMobile = window.innerWidth <= 768;
 
   return (
     <div className="homep">
-      <SideBarHR />
-      <NavNotification />
+      <Layout />
 
       <Operations
         title="صرف المرتبات"
@@ -481,16 +347,16 @@ const isMobile = window.innerWidth <= 768;
               <h4 style={{ color: "#333", marginBottom: "15px" }}>
                 تفاصيل المرتب
               </h4>
-              
-<div
-  style={{
-    backgroundColor: "#f8f9fa",
-    padding: "15px",
-    borderRadius: "8px",
-    marginBottom: "15px",
-    width: isMobile ? "100%" : "50%",
-  }}
->
+
+              <div
+                style={{
+                  backgroundColor: "#f8f9fa",
+                  padding: "15px",
+                  borderRadius: "8px",
+                  marginBottom: "15px",
+                  width: isMobile ? "100%" : "50%",
+                }}
+              >
                 <div
                   style={{
                     display: "flex",
@@ -524,7 +390,7 @@ const isMobile = window.innerWidth <= 768;
                 >
                   <span style={{ color: "#666" }}>الراتب الأساسي:</span>
                   <strong style={{ color: "#333" }}>
-                    {salaryData.base_salary} ج.م
+                    {salaryData.base_salary}
                   </strong>
                 </div>
 
@@ -537,7 +403,7 @@ const isMobile = window.innerWidth <= 768;
                 >
                   <span style={{ color: "#666" }}>إجمالي المكافآت:</span>
                   <strong style={{ color: "#4caf50" }}>
-                    {salaryData.total_bonuses} ج.م
+                    {salaryData.total_bonuses}
                   </strong>
                 </div>
 
@@ -550,7 +416,7 @@ const isMobile = window.innerWidth <= 768;
                 >
                   <span style={{ color: "#666" }}>إجمالي الخصومات:</span>
                   <strong style={{ color: "#f44336" }}>
-                    {salaryData.total_deductions} ج.م
+                    {salaryData.total_deductions}
                   </strong>
                 </div>
 
@@ -563,7 +429,7 @@ const isMobile = window.innerWidth <= 768;
                 >
                   <span style={{ color: "#666" }}>خصم السلف:</span>
                   <strong style={{ color: "#f44336" }}>
-                    {salaryData.advance_deduction} ج.م
+                    {salaryData.advance_deduction}
                   </strong>
                 </div>
 
@@ -585,7 +451,7 @@ const isMobile = window.innerWidth <= 768;
                       fontSize: "18px",
                     }}
                   >
-                    {salaryData.net_salary} ج.م
+                    {salaryData.net_salary}
                   </strong>
                 </div>
 

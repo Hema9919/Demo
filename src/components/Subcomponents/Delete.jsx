@@ -1,10 +1,10 @@
 import { DeletIcon } from "../icons/icons";
-import MainModal from "../MainModelP";
+import MainModelDelete from "../MainModelDelete";
 import "./sub.css"; 
 
 const Delete = ({ isOpen, onClose, onConfirm }) => {
   return (
-    <MainModal isOpen={isOpen} onClose={onClose}>
+    <MainModelDelete isOpen={isOpen} onClose={onClose}>
       <div className="delete-wrapper">
         <div className="delete-icon">
           <DeletIcon />
@@ -22,7 +22,7 @@ const Delete = ({ isOpen, onClose, onConfirm }) => {
           </button> */}
         </div>
       </div>
-    </MainModal>
+    </MainModelDelete>
   );
 };
 

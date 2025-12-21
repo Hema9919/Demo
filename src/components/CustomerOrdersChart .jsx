@@ -31,7 +31,7 @@ const CustomerOrdersChart = ({ totalOrders, data,title,head,icon }) => {
 
       <div className="chart-center">
         <p>{title}</p>
-        <p>{totalOrders} طلب</p>
+        <p>{totalOrders} </p>
       </div>
 
       <div className="chart-legend">
@@ -41,7 +41,7 @@ const CustomerOrdersChart = ({ totalOrders, data,title,head,icon }) => {
               className="legend-color"
               style={{ backgroundColor: COLORS[index % COLORS.length] }}
             ></span>
-            <span>{item.name}</span>
+            <span>{item.name} {item.value}</span>
           </div>
         ))}
       </div>

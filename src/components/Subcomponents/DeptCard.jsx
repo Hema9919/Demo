@@ -1,6 +1,6 @@
 import "../Buyoperation/Buy";
 
-const DeptCard = ({ data }) => {
+const DeptCard = ({ data, actions }) => {
   if (!data) return null;
 
   return (
@@ -28,20 +28,40 @@ const DeptCard = ({ data }) => {
       {/* Summary */}
       <div className="summary">
         <div className="flexcol full">
-
-
-        <div className="box">
-          <span>القيمة</span>
-          <strong>{data.total_price}</strong>
-        </div>
-        <div className="box">
-          <span>الطريقة</span>
-          <strong>{data.last_payment_method}</strong>
-        </div>
-        <div className="box">
-          <span>تاريخ العملية</span>
-          <strong>{data.created_at}</strong>
-        </div>
+          <div className="box">
+            <span>القيمة</span>
+            <strong>{data.total_price}</strong>
+          </div>
+          <div className="box">
+            <span>الطريقة</span>
+            <strong>{data.last_payment_method}</strong>
+          </div>
+          <div className="box">
+            <span>تاريخ العملية</span>
+            <strong>{data.created_at}</strong>
+          </div>
+          {/* الأزرار */}
+          {/* <div className="card-footer">
+            {actions[0] && (
+              <button className="btn-edit">{actions[0](data)}</button>
+            )}
+            {actions[1] && (
+              <button className="btn">{actions[1](data)}</button>
+            )}
+          </div> */}
+          <div
+            className="card-footer"
+            style={{
+              display: "flex",
+              justifyContent:"center",
+              gap: "10px",
+            }}
+          >
+            {actions[0] && (
+              <button className="btn-edit">{actions[0](data)}</button>
+            )}
+            {actions[1] && <button className="btn">{actions[1](data)}</button>}
+          </div>
         </div>
       </div>
     </div>

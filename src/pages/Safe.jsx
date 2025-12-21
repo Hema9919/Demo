@@ -10,12 +10,14 @@ import {
   CashIcon,
   ShopIcon,
   NumberCategoryIcon,
+  formatDateTim,
 } from "../components/icons/icons";
 /*MainModel*/
 import MainModal from "../components/MainModelP";
 import Targetnumbers from "./../components/Targetnumbers";
 import Success from "./../components/Subcomponents/Success";
 import TableView from "./../components/Subcomponents/TableView";
+import Layout from "../components/Layout";
 
 const Safe = () => {
   const [open, setOpen] = useState(false);
@@ -350,7 +352,8 @@ const Safe = () => {
           operation_type: item.operation_type === "out" ? "صرف" : "استلام",
           amount: item.amount,
           description: item.description,
-          created_at: new Date(item.created_at).toLocaleDateString("ar-EG"),
+          // created_at: new Date(item.created_at).toLocaleDateString("ar-EG"),
+          created_at: formatDateTim(item.created_at),
         };
 
         // ====== إيداع ======
@@ -456,52 +459,57 @@ const Safe = () => {
   const handleToggleView = () => {
     setViewMode(viewMode === "table" ? "card" : "table");
   };
+  const allColumns = [...columnsDeposit, ...columnsCash, ...columnsCheque];
   return (
     <div>
-      <SideBar />
-      <NavNotification />
+      <Layout />
       <Targetnumbers targets={targetData} />
       <Operations
+        tableData={transactions.slice((page - 1) * limit, page * limit)}
+        columns={allColumns}
         title="الخزنة"
         icon={<CashIcon />}
         actions={
           <>
-            <button
-              className="buttonglobal orange"
-              onClick={() => {
-                setActiveTable("deposit");
-                fetchTableData("deposit");
-              }}
-            >
-              ايداع
-            </button>
+            <div className="towbuuton">
+              <button
+                className="buttonglobal orange"
+                onClick={() => {
+                  setActiveTable("deposit");
+                  fetchTableData("deposit");
+                }}
+              >
+                ايداع
+              </button>
 
-            <button
-              className="buttonglobal redc"
-              onClick={() => {
-                setActiveTable("cash");
-                fetchTableData("cash");
-              }}
-            >
-              نقدية
-            </button>
+              <button
+                className="buttonglobal redc"
+                onClick={() => {
+                  setActiveTable("cash");
+                  fetchTableData("cash");
+                }}
+              >
+                نقدية
+              </button>
+            </div>
+            <div className="towbuuton">
+              <button
+                className="buttonglobal yellow"
+                onClick={() => {
+                  setActiveTable("cheque");
+                  fetchTableData("cheque");
+                }}
+              >
+                شيكات
+              </button>
 
-            <button
-              className="buttonglobal yellow"
-              onClick={() => {
-                setActiveTable("cheque");
-                fetchTableData("cheque");
-              }}
-            >
-              شيكات
-            </button>
-
-            <button
-              className="buttonglobal bluebutton"
-              onClick={() => setOpen(true)}
-            >
-              إضافة جديد
-            </button>
+              <button
+                className="buttonglobal bluebutton"
+                onClick={() => setOpen(true)}
+              >
+                إضافة جديد
+              </button>
+            </div>
             <button className="buttonglobal banfseg" onClick={handleToggleView}>
               {viewMode === "table" ? "عرض كروت" : "عرض جدول"}
             </button>
@@ -602,7 +610,7 @@ const Safe = () => {
 
                 <label>القيمة</label>
                 <input
-                  type="text"
+                  type="number"
                   value={cheqValue}
                   onChange={(e) => setCheqValue(e.target.value)}
                 />
@@ -720,7 +728,7 @@ const Safe = () => {
 
                 <label>القيمة</label>
                 <input
-                  type="text"
+                  type="number"
                   value={depositValue}
                   onChange={(e) => setDepositValue(e.target.value)}
                 />
@@ -762,18 +770,29 @@ const Safe = () => {
 
       {/* ================== TABLE VIEW ================== */}
       {viewMode === "table" && activeTable === "deposit" && (
-        <TableView
-          tableId="table-to-print"
-          columns={columnsDeposit}
-          data={filteredTransactions.slice((page - 1) * limit, page * limit)}
-          page={page}
-          total={filteredTransactions.length}
-          limit={limit}
-          onPageChange={setPage}
-        />
+        <>
+        
+        <div className="Gside">
+        <h3>ايداع</h3>
+      </div>
+      <TableView
+        tableId="table-to-print"
+        columns={columnsDeposit}
+        data={filteredTransactions.slice((page - 1) * limit, page * limit)}
+        page={page}
+        total={filteredTransactions.length}
+        limit={limit}
+        onPageChange={setPage}
+      />
+        </>
       )}
 
       {viewMode === "table" && activeTable === "cash" && (
+        <>
+        
+        <div className="Gside">
+          <h3>نقدية</h3>
+        </div>
         <TableView
           tableId="table-to-print"
           columns={columnsCash}
@@ -783,18 +802,25 @@ const Safe = () => {
           limit={limit}
           onPageChange={setPage}
         />
+        </>
       )}
 
       {viewMode === "table" && activeTable === "cheque" && (
-        <TableView
-          tableId="table-to-print"
-          columns={columnsCheque}
-          data={filteredTransactions.slice((page - 1) * limit, page * limit)}
-          page={page}
-          total={filteredTransactions.length}
-          limit={limit}
-          onPageChange={setPage}
-        />
+        <>
+        
+        <div className="Gside">
+      <h3>شيكات</h3>
+    </div>
+    <TableView
+      tableId="table-to-print"
+      columns={columnsCheque}
+      data={filteredTransactions.slice((page - 1) * limit, page * limit)}
+      page={page}
+      total={filteredTransactions.length}
+      limit={limit}
+      onPageChange={setPage}
+    />
+        </>
       )}
 
       {/* ================== CARD VIEW ================== */}

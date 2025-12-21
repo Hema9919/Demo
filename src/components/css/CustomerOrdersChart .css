@@ -16,7 +16,7 @@
   padding: 16px;
   text-align: center;
   position: relative;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .chart-center {
@@ -54,4 +54,15 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
+}
+@media screen and (max-width: 1024px) {
+  .chart-card {
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
 }

@@ -21,11 +21,12 @@
   align-items: start;
   background-color: var(--color-white);
 }
-.card .headcard {
+/* .card .headcard {
   display: flex;
   justify-content: space-around;
-  width: 100%;
-}
+  gap: 10px;
+  align-items: center;
+} */
 .card .headcard p {
   font-size: 14px;
   line-height: 1;

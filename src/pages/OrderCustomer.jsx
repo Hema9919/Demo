@@ -1,14 +1,13 @@
 import "./css/Pages.css";
 import { useState, useEffect } from "react";
-import SideBar from "./../components/SideBar";
-import NavNotification from "./../components/NavNotification";
 import Operations from "./../components/Operations";
 import { ClearIcon, Add, ProductionIcon } from "../components/icons/icons";
 /*MainModel*/
 import MainModal from "../components/MainModelP";
-import { EdittIcon } from "./../components/icons/icons";
+import { EdittIcon,  formatDateTim } from "./../components/icons/icons";
 import TableView from "./../components/Subcomponents/TableView";
 import SuccessEdite from "./../components/Subcomponents/SuccessEdite";
+import Layout from "../components/Layout";
 
 const OrderCustomer = () => {
   const [open, setOpen] = useState(false);
@@ -52,8 +51,9 @@ const OrderCustomer = () => {
         ? item.client_id.toString().includes(filters.client)
         : true;
 
-      const matchDate = filters.date
-        ? item.created_at.startsWith(filters.date)
+      const matchDate =   formatDateTim(filters.date)
+        ?   item.created_at.startsWith(filters.date)
+
         : true;
 
       const statusText =
@@ -83,13 +83,15 @@ const OrderCustomer = () => {
     { label: "#", key: "index" },
     { label: "اسم الصنف", key: "name" },
     { label: "الوحدة", key: "unit" },
+        // { label: "الوحدة", key: "unit",   render: (value) => unitMap[value] || value,},
+
     { label: "المخزون", key: "stock" },
     { label: "العدد المنجز", key: "stock_done" },
     { label: "الوزن المتاح", key: "available_weight" },
     { label: "الوزن المنجز", key: "available_weight_done" },
-    { label: "اسم العميل", key: "client_id" },
+    // { label: "اسم العميل", key: "client_id" },
     { label: "نسبة الاستكمال", key: "done_percentage" },
-    { label: "التاريخ", key: "created_at" },
+    { label: "التاريخ", key: "created_at", render: (value) => formatDateTim(value) },
     {
       label: "حالة الطلب",
       key: "done_percentage",
@@ -180,9 +182,10 @@ const OrderCustomer = () => {
 
   return (
     <div>
-      <SideBar />
-      <NavNotification />
+      <Layout />
       <Operations
+        tableData={filteredItems.slice((page - 1) * limit, page * limit)}
+        columns={columns}
         title="قائمة الطلبات"
         icon={<ProductionIcon />}
         actions={
@@ -210,7 +213,7 @@ const OrderCustomer = () => {
                 />
               </div>
 
-              <div className="filter">
+              {/* <div className="filter">
                 <label>اسم العميل</label>
                 <input
                   type="text"
@@ -220,7 +223,7 @@ const OrderCustomer = () => {
                     setFilters({ ...filters, client: e.target.value })
                   }
                 />
-              </div>
+              </div> */}
 
               <div className="filter">
                 <label>تاريخ الطلب</label>

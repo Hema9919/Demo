@@ -1,28 +1,45 @@
-import "./css/NavNotification.css";
-import {
-  SquerIcon,
-  BellIcon,
-  ChatIcon,
-  UserIcon,
-  LogoutIcon,
-} from "./icons/icons";
-import { NavLink } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+// import "./css/NavNotification.css";
+// import {
+//   NavbarIcon,
+//   BellIcon,
+//   ChatIcon,
+//   UserIcon,
+//   LogoutIcon,
+// } from "./icons/icons";
+// import { NavLink } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
+// import { useState } from "react";
 
 // const NavNotification = () => {
-//   //logout
+
+//   // logout
 //   const navigate = useNavigate();
-//   const logout = () => {
-//     localStorage.removeItem("token"); // حذف التوكن
-//     navigate("/"); // رجوع لصفحة اللوجين
+//   const logout = async () => {
+//     const token = localStorage.getItem("token");
+
+//     try {
+//       await fetch("https://backendthree.mansourpack.com/api/logut", {
+//         method: "POST",
+//         headers: {
+//           Authorization: `Bearer ${token}`,
+//           "Content-Type": "application/json",
+//         },
+//       });
+//     } catch (error) {
+//       console.error("Logout API error:", error);
+//     } finally {
+//       // حتى لو الـ API فشل نمسح التوكن محليًا
+//       localStorage.removeItem("token");
+//       navigate("/");
+//     }
 //   };
 
 //   return (
 //     <div>
 //       <div className="Gside nav_not">
 //         <div className="squer">
-//           <button>
-//             <SquerIcon />
+//           <button className="buttonnavbar">
+//             <NavbarIcon />
 //           </button>
 //         </div>
 //         <div className="buttons">
@@ -32,9 +49,9 @@ import { useNavigate } from "react-router-dom";
 //             </button>
 //           </NavLink>
 
-//           <button>
+//           {/* <button>
 //             <ChatIcon />
-//           </button>
+//           </button> */}
 //           <button>
 //             <UserIcon />
 //             ادمن
@@ -47,23 +64,52 @@ import { useNavigate } from "react-router-dom";
 //     </div>
 //   );
 // };
-
 // export default NavNotification;
 
-const NavNotification = ({ showTable, setShowTable }) => {
+
+import "./css/NavNotification.css";
+import {
+  NavbarIcon,
+  BellIcon,
+  ChatIcon,
+  UserIcon,
+  LogoutIcon,
+} from "./icons/icons";
+import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
+const NavNotification = ({ toggleSidebar }) => {
   // logout
   const navigate = useNavigate();
-  const logout = () => {
-    localStorage.removeItem("token"); // حذف التوكن
-    navigate("/"); // رجوع لصفحة اللوجين
+  const logout = async () => {
+    const token = localStorage.getItem("token");
+
+    try {
+      await fetch("https://backendthree.mansourpack.com/api/logut", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+    } catch (error) {
+      console.error("Logout API error:", error);
+    } finally {
+      // حتى لو الـ API فشل نمسح التوكن محليًا
+      localStorage.removeItem("token");
+      navigate("/");
+    }
   };
 
   return (
     <div>
       <div className="Gside nav_not">
         <div className="squer">
-          <button onClick={() => setShowTable(!showTable)}>
-            <SquerIcon />
+          <button 
+            className="buttonnavbar" 
+            onClick={toggleSidebar}
+          >
+            <NavbarIcon />
           </button>
         </div>
         <div className="buttons">
@@ -73,9 +119,6 @@ const NavNotification = ({ showTable, setShowTable }) => {
             </button>
           </NavLink>
 
-          <button>
-            <ChatIcon />
-          </button>
           <button>
             <UserIcon />
             ادمن
@@ -89,4 +132,3 @@ const NavNotification = ({ showTable, setShowTable }) => {
   );
 };
 export default NavNotification;
-

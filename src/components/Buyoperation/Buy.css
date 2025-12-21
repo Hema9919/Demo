@@ -257,3 +257,158 @@ input {
   border-radius: 8px;
   cursor: pointer;
 }
+
+@media screen and (max-width: 1024px) {
+.details {
+    flex-direction: column;
+}
+}
+/* يمكنك إضافته في ملف Buy.css */
+.disabled {
+  pointer-events: none;
+  background-color: #ccc !important;
+  color: #666 !important;
+}
+
+
+
+/* أضف في ملف Buy.css */
+.table-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.table-wrapper {
+  min-width: 800px; /* أو أي عرض يناسب أعمدة الجدول */
+}
+
+.table-wrapper table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.refund-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.refund-table th, .refund-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.refund-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.refund-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.refund-table input {
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* تحديد عرض الأعمدة */
+.refund-table th:nth-child(1),
+.refund-table td:nth-child(1) {
+  width: 50px;
+  min-width: 50px;
+}
+
+.refund-table th:nth-child(2),
+.refund-table td:nth-child(2) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.refund-table th:nth-child(3),
+.refund-table td:nth-child(3) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.refund-table th:nth-child(4),
+.refund-table td:nth-child(4) {
+  width: 100px;
+  min-width: 100px;
+}
+
+.refund-table th:nth-child(5),
+.refund-table td:nth-child(5) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.refund-table th:nth-child(6),
+.refund-table td:nth-child(6) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.refund-table th:nth-child(7),
+.refund-table td:nth-child(7) {
+  width: 100px;
+  min-width: 100px;
+}
+
+/* تخصيص الـ scrollbar */
+.table-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+.saved-items {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 20px 0;
+  border: 1px solid #dee2e6;
+}
+
+.saved-items h5 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.saved-items ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.saved-items li {
+  padding: 5px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.save-refunds {
+  text-align: center;
+  margin-top: 20px;
+}
+

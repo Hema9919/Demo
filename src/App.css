@@ -15,12 +15,18 @@ Colors :root {
   background-color: var(--color-white);
   position: fixed;
   display: flex;
-  justify-content: center;
+  justify-content: start;
   align-items: center;
   flex-direction: column;
   border-radius: 10px;
   height: 100vh;
   gap: 10px;
+  overflow-y: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+.side::-webkit-scrollbar {
+  display: none; /* Chrome + Edge + Safari */
 }
 .side img {
   width: 300px;
@@ -61,6 +67,80 @@ Colors :root {
   border: 1px solid rgba(0, 0, 0, 0.158);
   background-color: rgba(0, 0, 0, 0);
 }
+.homep .all {
+  display: flex;
+  justify-content: space-around;
+}
+/* في الموبايل، نخفي الشريط الجانبي افتراضيًا */
+@media screen and (max-width: 1024px) {
+  .side {
+    width: 0 !important; /* forçar l'affichage */
+  }
+
+  .opensidebar {
+    width: 250px !important; /* forçar l'affichage */
+    z-index: 999;
+  }
+  .homep .all {
+    display: flex;
+    justify-content: space-around;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .chart-card {
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  .none {
+    display: none;
+  }
+  .card3 .card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .target{
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+
+  }
+  .target2{
+    justify-content: center;
+  }
+}
+
+/* زر إغلاق الشريط في الموبايل */
+.close-sidebar-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+  z-index: 1001;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* في الديسكتوب، نخفي زر الإغلاق */
+@media (min-width: 768px) {
+  .close-sidebar-btn {
+    display: none;
+  }
+}
 /*3-Targetnymbers*/
 .targetnumber .target {
   background-color: var(--color-light-blue);
@@ -74,6 +154,17 @@ Colors :root {
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
+      justify-content: start; 
+     padding: 0px;
+
+}
+.modal-box .title{
+    display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+      justify-content: start; 
+     padding: 0px;
 }
 .target .title p {
   font-size: 14px;
@@ -95,16 +186,16 @@ Colors :root {
 }
 .flexrow {
   display: flex;
-  flex-wrap: wrap;      /* يخلي العناصر تنتقل لسطر جديد لو ما فيش مساحة */
-  gap: 10px;            /* مسافة بين العناصر */
+  flex-wrap: wrap; /* يخلي العناصر تنتقل لسطر جديد لو ما فيش مساحة */
+  gap: 10px; /* مسافة بين العناصر */
 }
-
 
 .target .increase p {
   font-size: 14px;
   line-height: 1;
   margin: 0;
 }
+
 /*4-Opeartions*/
 .operations {
   flex-direction: column;
@@ -175,7 +266,8 @@ Colors :root {
 .card .headcard {
   display: flex;
   justify-content: space-around;
-  width: 100%;
+  gap: 10px;
+  align-items: center;
 }
 .card .headcard p {
   font-size: 14px;
@@ -550,4 +642,41 @@ input {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+
+.formdliever .one{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+  flex-direction: row;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+}
+.formdliever .one .part2{
+      display: flex;
+    flex-direction: column;
+    border: 1px solid #c5c2c259;
+    padding: 10px;
+    border-radius: 10px;
+    width: 50%;
+}
+.formdliever .tow, .three{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+  flex-direction: column;
+  border: 1px solid #c5c2c259;
+  padding: 10px;
+  border-radius: 10px;
+}
+@media screen and (max-width: 1024px) {
+
+.formdliever .one, .lables{
+  flex-direction: column;
+}
+
 }

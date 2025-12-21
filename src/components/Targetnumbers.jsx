@@ -15,7 +15,7 @@ const Targetnumbers = ({ targets = [] }) => {
               <p>{item.title}</p>
             </div>
 
-            <div className="flexrow">
+            <div className="flexrow target2">
               {item.stats?.map((stat, i) => (
                 <div className="increase" key={i}>
                   {stat.label}

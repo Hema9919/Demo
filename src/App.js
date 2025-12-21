@@ -18,14 +18,15 @@ import ClassificationReport from "./pages/Classification report/ClassificationRe
 import CachPage from "./pages/CachPage";
 import Budget from "./pages/Budget";
 import OrderCustomer from "./pages/OrderCustomer";
+import Settings from "./pages/Settings";
 import HR from "./HR System/pages/HR";
-import EmployeesHR from './HR System/pages/EmployeesHR';
-import DeductionsAdditionsHR from './HR System/pages/DeductionsAdditionsHR';
-import SalaryPaymentsHR from './HR System/pages/SalaryPaymentsHR';
-import WeeklyReportHR from './HR System/pages/WeeklyReportHR';
-import AttendanceHR from './HR System/pages/AttendanceHR ';
-import DepartureHR from './HR System/pages/DepartureHR';
-import SettingsHR from './HR System/pages/SettingsHR';
+import EmployeesHR from "./HR System/pages/EmployeesHR";
+import DeductionsAdditionsHR from "./HR System/pages/DeductionsAdditionsHR";
+import SalaryPaymentsHR from "./HR System/pages/SalaryPaymentsHR";
+import WeeklyReportHR from "./HR System/pages/WeeklyReportHR";
+import DepartureHR from "./HR System/pages/DepartureHR";
+import SettingsHR from "./HR System/pages/SettingsHR";
+import FactoryAccount from "./pages/FactoryAccount";
 
 function App() {
   return (
@@ -38,6 +39,22 @@ function App() {
           element={
             <ProtectedRoute>
               <HomePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/factory-account"
+          element={
+            <ProtectedRoute>
+              <FactoryAccount />
             </ProtectedRoute>
           }
         />
@@ -122,7 +139,7 @@ function App() {
           }
         />
         <Route
-          path="/networks"
+          path="/checks"
           element={
             <ProtectedRoute>
               <CachPage />
@@ -162,7 +179,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-            {/* <Route
+        {/* <Route
           path="/employeeshr"
           element={
             <ProtectedRoute>
@@ -198,7 +215,7 @@ function App() {
           path="/weeklyreporthr"
           element={
             <ProtectedRoute>
-              <WeeklyReportHR  />
+              <WeeklyReportHR />
             </ProtectedRoute>
           }
         />

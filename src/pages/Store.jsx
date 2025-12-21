@@ -22,6 +22,7 @@ import {
 import MainModal from "../components/MainModelP";
 import ItemCardsView from "../components/Subcomponents/ItemCardsView";
 import SuccessEdite from "./../components/Subcomponents/SuccessEdite";
+import Layout from "../components/Layout";
 const Store = () => {
   /*form adding*/
   const token = localStorage.getItem("token");
@@ -365,10 +366,11 @@ const Store = () => {
   };
   return (
     <div>
-      <SideBar />
-      <NavNotification showTable={showTable} setShowTable={setShowTable} />
+<Layout/>
       <Targetnumbers targets={targetData} />
       <Operations
+        tableData={filteredItems.slice((page - 1) * limit, page * limit)}
+        columns={columns}
         title="قائمة الاصناف في المخزن"
         icon={<StoreIcon />}
         actions={
