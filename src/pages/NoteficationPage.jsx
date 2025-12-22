@@ -517,7 +517,7 @@ const NoteficationPage = () => {
         total={notificationsData.length}
         limit={limit}
         onPageChange={(p) => setPage(p)}
-        actions={notificationActions}
+        // actions={notificationActions}
       />
     </div>
   );

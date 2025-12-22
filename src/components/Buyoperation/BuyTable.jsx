@@ -4,6 +4,8 @@ import { DetailsItems, formatDateTim } from "../icons/icons";
 import TableView from "./../Subcomponents/TableView";
 import MainModal from "../MainModelP";
 import OperationCard from "./OperationCard";
+import Invoice from "./../Subcomponents/Invoice";
+import { PrintIcon2, ReturnedIcon } from "./../icons/icons";
 
 const BuyTable = ({ filterName, filterDate }) => {
   const [open, setOpen] = useState(false);
@@ -29,6 +31,12 @@ const BuyTable = ({ filterName, filterDate }) => {
   const [returnQuantities, setReturnQuantities] = useState({}); // الكميات المرتجعة
   const [returnWeights, setReturnWeights] = useState({}); // الأوزان المرتجعة
   const [refundPaid, setRefundPaid] = useState(0); // حقل المدفوع للمشتريات
+
+  const [printInvoice, setPrintInvoice] = useState(false);
+  const [selectedTransactionForPrint, setSelectedTransactionForPrint] =
+    useState(null); // <-- أضف ه
+  const [printDate, setPrintDate] = useState("");
+  const [selectedPurchaseDetailsP, setSelectedPurchaseDetailsP] = useState([]);
 
   // أعمدة الجدول الرئيسي
   const columns = [
@@ -177,35 +185,6 @@ const BuyTable = ({ filterName, filterDate }) => {
     fetchData();
   }, [token]);
 
-  //   const handleShowDetails = (data) => {
-  //   // يدعم الجدول والكارد
-  //   const purchases =
-  //     data?.purchases || data?.originalData?.purchases;
-
-  //   if (purchases && purchases.length > 0) {
-  //     const formattedDetails = purchases.map((purchase, index) => ({
-  //       index: index + 1,
-  //       name: purchase.item?.name || "غير محدد",
-  //       status: purchase.item?.status || "غير محدد",
-  //       unit: purchase.item?.unit || "غير محدد",
-  //       stock: purchase.item?.stock || 0,
-  //       min_stock: purchase.item?.min_stock || 0,
-  //       available_weight: purchase.item?.available_weight || "0.00",
-  //       unavailable_stock: purchase.item?.unavailable_stock || 0,
-  //       unavailable_weight: purchase.item?.unavailable_weight || "0.00",
-  //       min_available_weight:
-  //         purchase.item?.min_available_weight || "0.00",
-  //       created_at:  formatDateTim(purchase.item?.created_at),
-  //       originalPurchase: purchase,
-  //     }));
-
-  //     setSelectedPurchaseDetails(formattedDetails);
-  //     setOpen(true);
-  //   }
-  // };
-
-  // أزرار الإجراءات للجدول الرئيسي
-
   // 2. تعديل دالة handleShowDetails
   const handleShowDetails = (data) => {
     // يدعم الجدول والكارد
@@ -233,54 +212,6 @@ const BuyTable = ({ filterName, filterDate }) => {
       setOpen(true);
     }
   };
-  // const actions = [
-  //   (row) => (
-  //     <span
-  //       onClick={() => handleShowDetails(row)}
-  //       style={{ cursor: "pointer" }}
-  //       title="عرض التفاصيل"
-  //     >
-  //       <DetailsItems style={{ color: "#007bff", fontSize: "20px" }} /> عرض
-  //       تفاصيل الاصناف
-  //     </span>
-  //   ),
-  // ];
-  // const actions2 = [
-  //   (row) => (
-  //     <span
-  //       onClick={() => {
-  //         const rollData = row.originalPurchase?.roll_calculation
-  //           ? [{ ...row.originalPurchase.roll_calculation }]
-  //           : [];
-
-  //         const dollarData = row.originalPurchase?.dollar_calculation
-  //           ? [{ ...row.originalPurchase.dollar_calculation }]
-  //           : [];
-
-  //         // نخزنهم في state منفصل بدل selectedPurchaseDetails
-  //         setSelectedPurchaseDetails({
-  //           roll: rollData,
-  //           dollar: dollarData,
-  //         });
-
-  //         setOpen2(true);
-  //       }}
-  //       style={{ cursor: "pointer" }}
-  //       title="تفاصيل إضافية"
-  //     >
-  //       <DetailsItems style={{ color: "red" }} />
-  //     </span>
-  //   ),
-  // ];
-
-  // حساب عدد الصفحات
-
-  // دالة فتح مودال المرتجع
-  // const handleShowRefund = (row) => {
-  //   setSelectedRowForRefund(row);
-  //   setOpenRefund(true);
-  //   setTempPartialRefunds([]);
-  // };
   const handleShowRefund = (row) => {
     setSelectedRowForRefund(row);
     setOpenRefund(true);
@@ -469,6 +400,54 @@ const BuyTable = ({ filterName, filterDate }) => {
       setRefundLoading(false);
     }
   };
+
+  /*طباعه*/
+  const handleShowDetailsP = (data) => {
+    // يدعم الجدول والكارد
+    const purchases = data?.purchases || data?.originalData?.purchases;
+
+    if (purchases && purchases.length > 0) {
+      const formattedDetails = purchases.map((purchase, index) => ({
+        index: index + 1,
+        item_name: purchase.item?.name || "غير محدد",
+        permission_number: purchase.permission_number || "غير محدد",
+        tax: purchase.tax,
+        size: purchase.size || "غير محدد",
+        price_type: purchase.price_type || "غير محدد",
+        price: purchase.price,
+        price_based_on_type: purchase.price_based_on_type || "غير محدد",
+        weight: purchase.weight,
+        quantity: purchase.quantity,
+        total_weight: purchase.total_weight,
+        total_price: purchase.total_price,
+        remaining_amount: purchase.remaining_amount,
+        originalPurchase: purchase, // حفظ البيانات الأصلية للوصول إلى roll_calculation, dollar_calculation, kilo_calculation
+      }));
+
+      setSelectedPurchaseDetailsP(formattedDetails);
+    }
+  };
+
+  const getFormattedDateTime = () => {
+    const date = new Date().toLocaleString("ar-EG", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+
+    setPrintDate(date);
+  };
+
+  const handlePrint = (row) => {
+    handleShowDetailsP(row);
+    setSelectedTransactionForPrint(row); // <-- حفظ المعاملة المحددة
+    setPrintInvoice(true);
+    getFormattedDateTime();
+  };
+
   const actions = [
     (row) => (
       <span
@@ -476,8 +455,7 @@ const BuyTable = ({ filterName, filterDate }) => {
         style={{ cursor: "pointer" }}
         title="عرض التفاصيل"
       >
-        <DetailsItems style={{ color: "#007bff", fontSize: "20px" }} /> عرض
-        تفاصيل الاصناف
+        <DetailsItems style={{ color: "#007bff", fontSize: "20px" }} />
       </span>
     ),
     (row) => {
@@ -489,16 +467,22 @@ const BuyTable = ({ filterName, filterDate }) => {
       return (
         <span
           onClick={() => !isThisRowRefunded && handleShowRefund(row)}
-          className={`red buttonglobal ${isThisRowRefunded ? "disabled" : ""}`}
-          style={{
-            cursor: isThisRowRefunded ? "default" : "pointer",
-            opacity: isThisRowRefunded ? 0.6 : 1,
-          }}
+          title="مرتجع"
+          style={{ cursor: "pointer" }}
         >
-          {isThisRowRefunded ? "تم الإرجاع" : "مرتجع"}
+          <ReturnedIcon />
         </span>
       );
     },
+    (row) => (
+      <span
+        onClick={() => handlePrint(row)}
+        title="طباعة"
+        style={{ cursor: "pointer" }}
+      >
+        <PrintIcon2 />
+      </span>
+    ),
   ];
   const actions2 = [
     (row) => (
@@ -993,6 +977,26 @@ const BuyTable = ({ filterName, filterDate }) => {
             )}
           </div>
         )}
+      </MainModal>
+
+      {/* طباعة فاتورة */}
+      <MainModal
+        isOpen={printInvoice}
+        onClose={() => {
+          setPrintInvoice(false);
+          setSelectedTransactionForPrint(null);
+        }}
+        title="طباعة الفاتورة"
+        icon={<PrintIcon2 />}
+      >
+        <Invoice
+          printDate={printDate}
+          columns={columns}
+          data={selectedPurchaseDetailsP}
+       
+      
+          transactionData={selectedTransactionForPrint} // <-- تمرر المعاملة المحددة
+        />
       </MainModal>
     </div>
   );

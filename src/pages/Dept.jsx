@@ -45,7 +45,7 @@ const Dept = () => {
   const targetData = [
     {
       icon: NumberCategoryIcon,
-      title: "إجمالي المديونيات",
+      title: "المتبقي",
       stats: [{ label: "المبلغ", value: totalDebtsAmount }],
     },
     {
@@ -53,11 +53,11 @@ const Dept = () => {
       title: "إجمالي المسدد",
       stats: [{ label: "المبلغ", value: totalPaidAmount }],
     },
-    {
-      icon: NumberCategoryIcon,
-      title: "المتبقي",
-      stats: [{ label: "المبلغ", value: remainingAmount }],
-    },
+    // {
+    //   icon: NumberCategoryIcon,
+    //   title: "المتبقي",
+    //   stats: [{ label: "المبلغ", value: remainingAmount }],
+    // },
   ];
 
   const token = localStorage.getItem("token");

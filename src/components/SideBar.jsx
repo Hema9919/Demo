@@ -128,7 +128,7 @@ const SideBar = ({ isOpen, onClose }) => {
       icon: <DeliverypermitIcon />,
       path: "/delivery-permit",
     },
-    { label: "الفاتورة", icon: <InvoiceIcon />, path: "/invoice" },
+    // { label: "الفاتورة", icon: <InvoiceIcon />, path: "/invoice" },
     { label: "الشيكات", icon: <NetworksIcon />, path: "/checks" },
     // {
     //   label: "تقرير الصنف",

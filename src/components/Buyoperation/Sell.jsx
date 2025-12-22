@@ -473,7 +473,7 @@ const Sell = () => {
     { label: "#", key: "index" },
     { label: "الصنف", key: "name" },
     { label: "النوع", key: "type" },
-    { label: "المقاس", key: "size" },
+    // { label: "المقاس", key: "size" },
     { label: "نوع السعر", key: "price_type" },
     { label: "السعر", key: "price" },
     { label: "الوزن", key: "weight" },

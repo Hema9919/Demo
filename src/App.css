@@ -680,3 +680,130 @@ input {
 }
 
 }
+.headinvoice{
+    display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+}
+.headinvoice img{
+  width: 80px;
+}
+.flexrowinvoice{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  /* background-color: #EEFBFD; */
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.flexrowinvoice span{
+  font-size: 16px;
+  font-weight: 300;
+  color: gray;
+}
+/* أضف في نهاية ملف sub.css */
+
+/* تنسيقات الطباعة */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  #Invoice, #Invoice * {
+    visibility: visible;
+  }
+  
+  #Invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  .print-actionsinv,
+  .no-print {
+    display: none !important;
+  }
+  
+  .headinvoice {
+    border-bottom: 2px solid #000 !important;
+  }
+  
+  .htitle {
+    background-color: #f5f5f5 !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
+  }
+  
+  .financial-info {
+    border: 1px solid #000 !important;
+    background-color: #f9f9f9 !important;
+  }
+  
+  /* تحسين تنسيق الجدول للطباعة
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  th, td {
+    border: 1px solid #000 !important;
+    padding: 8px;
+    text-align: center;
+  }
+  
+  th {
+    background-color: #f2f2f2 !important;
+  } */
+  
+  /* تحسين هوامش الصفحة */
+  @page {
+    margin: 20mm;
+    size: A4 portrait;
+  }
+}
+/* تنسيقات إضافية للطباعة */
+
+
+
+/* إخفاء زر الطباعة عند الطباعة */
+@media print {
+  .print-actionsinv {
+    display: none !important;
+  }
+}
+
+/* توقيعات (إظهار فقط في الطباعة) */
+.signatures {
+  display: none;
+}
+
+@media print {
+  .signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+  }
+  
+  .signature {
+    text-align: center;
+    flex: 1;
+  }
+  
+  .signature-line {
+    width: 200px;
+    height: 1px;
+    background-color: #000;
+    margin: 10px auto;
+    border-top: 1px solid #000;
+  }
+}

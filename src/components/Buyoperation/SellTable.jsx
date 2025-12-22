@@ -1,9 +1,10 @@
 import "./Buy.css";
 import { useState, useEffect } from "react";
-import { DetailsItems } from "../icons/icons";
+import { DetailsItems, PrintIcon2, ReturnedIcon } from "../icons/icons";
 import TableView from "./../Subcomponents/TableView";
 import MainModal from "../MainModelP";
 import OperationCard from "./OperationCard";
+import Invoice from "../Subcomponents/Invoice";
 
 const SellTable = ({ filterName, filterDate }) => {
   const [open, setOpen] = useState(false);
@@ -23,7 +24,10 @@ const SellTable = ({ filterName, filterDate }) => {
   const [selectedRowForRefund, setSelectedRowForRefund] = useState(null);
   const [isRefunded, setIsRefunded] = useState(false);
   const [refundLoading, setRefundLoading] = useState(false);
-
+  const [printInvoice, setPrintInvoice] = useState(false);
+  const [printDate, setPrintDate] = useState("");
+  const [selectedTransactionForPrint, setSelectedTransactionForPrint] =
+    useState(null); // <-- أضف ه
   // States جديدة للمرتجع الجزئي
   const [partialRefundItems, setPartialRefundItems] = useState([]);
   const [tempPartialRefunds, setTempPartialRefunds] = useState([]);
@@ -48,7 +52,7 @@ const SellTable = ({ filterName, filterDate }) => {
     { label: "اسم العنصر", key: "name" },
     { label: "رقم الإذن", key: "permission_number" },
     { label: "الضريبة", key: "tax" },
-    { label: "المقاس", key: "size" },
+    // { label: "المقاس", key: "size" },
     { label: "نوع السعر", key: "price_type" },
     { label: "السعر", key: "price" },
     { label: "السعر حسب النوع", key: "price_based_on_type" },
@@ -56,7 +60,7 @@ const SellTable = ({ filterName, filterDate }) => {
     { label: "الكمية", key: "quantity" },
     { label: "الوزن الإجمالي", key: "total_weight" },
     { label: "السعر الإجمالي", key: "total_price" },
-    { label: "المبلغ المتبقي", key: "remaining_amount" },
+    // { label: "المبلغ المتبقي", key: "remaining_amount" },
   ];
 
   /*فلتر*/
@@ -143,7 +147,7 @@ const SellTable = ({ filterName, filterDate }) => {
         name: sale.item?.name || "غير محدد",
         permission_number: sale.permission_number || "غير محدد",
         tax: sale.tax || 0,
-        size: sale.size || "-",
+        size: sale.size,
         price_type: sale.price_type || "-",
         price: sale.price || 0,
         price_based_on_type: sale.price_based_on_type || 0,
@@ -160,7 +164,6 @@ const SellTable = ({ filterName, filterDate }) => {
     }
   };
 
-  /*فتح فورم المرتجع*/
   /*فتح فورم المرتجع*/
   const handleShowDetailsM = (row) => {
     setSelectedRowForRefund(row);
@@ -198,50 +201,6 @@ const SellTable = ({ filterName, filterDate }) => {
     }
   };
   // دالة لحفظ المرتجعات الجزئية النهائية
-  // const handleSavePartialRefunds = async () => {
-  //   if (!selectedRowForRefund || tempPartialRefunds.length === 0) {
-  //     alert("يرجى إضافة عناصر للمرتجع أولاً");
-  //     return;
-  //   }
-
-  //   setRefundLoading(true);
-
-  //   try {
-  //     const response = await fetch(
-  //       "https://backendthree.mansourpack.com/api/refund/storeSale",
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //           Authorization: `Bearer ${token}`,
-  //         },
-  //         body: JSON.stringify({
-  //           invoice_id: selectedRowForRefund.originalData?.id,
-  //           type: "partial",
-  //           payment_status: "done",
-  //           items: tempPartialRefunds,
-  //           paid:0,
-  //         }),
-  //       }
-  //     );
-
-  //     const result = await response.json();
-
-  //     if (response.ok && result.status) {
-  //       setIsRefunded(true);
-  //       setOpenM(false);
-  //       setTempPartialRefunds([]);
-  //     } else {
-  //       alert(result.message || "حدث خطأ في حفظ المرتجعات");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error saving partial refunds:", error);
-  //     alert("حدث خطأ في الاتصال بالسيرفر");
-  //   } finally {
-  //     setRefundLoading(false);
-  //   }
-  // };
-
   const handleSavePartialRefunds = async () => {
     if (!selectedRowForRefund || tempPartialRefunds.length === 0) {
       alert("يرجى إضافة عناصر للمرتجع أولاً");
@@ -347,33 +306,83 @@ const SellTable = ({ filterName, filterDate }) => {
 
   const [userType, setUserType] = useState("buy"); // 'sell' أو 'buy'
 
+  /*طباعه*/
+    const handleShowDetailsP = (data) => {
+    // لو جاي من الجدول
+    const sales = data?.originalData?.sales || data?.sales;
+
+    if (sales && sales.length > 0) {
+      const formattedDetails = sales.map((sale, index) => ({
+        index: index + 1,
+        name: sale.item?.name || "غير محدد",
+        permission_number: sale.permission_number || "غير محدد",
+        tax: sale.tax || 0,
+        // size: sale.size,
+        price_type: sale.price_type || "-",
+        price: sale.price || 0,
+        price_based_on_type: sale.price_based_on_type || 0,
+        weight: sale.weight || 0,
+        quantity: sale.quantity || 0,
+        total_weight: sale.total_weight || 0,
+        total_price: sale.total_price || 0,
+        remaining_amount: sale.remaining_amount || 0,
+        originalSale: sale,
+      }));
+
+      setSelectedPurchaseDetails(formattedDetails);
+    }
+  };
+  const getFormattedDateTime = () => {
+    const date = new Date().toLocaleString("ar-EG", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+
+    setPrintDate(date);
+  };
+
+  const handlePrint = (row) => {
+    handleShowDetailsP(row)
+    setSelectedTransactionForPrint(row); // <-- حفظ المعاملة المحددة
+    setPrintInvoice(true);
+    getFormattedDateTime();
+  };
+
   // أزرار الإجراءات للجدول الرئيسي
   const actions = [
     (row) => (
-      <span onClick={() => handleShowDetails(row)}>
-        <DetailsItems style={{ color: "#007bff", fontSize: "20px" }} />
-        عرض تفاصيل الاصناف
+      <span
+        onClick={() => handleShowDetails(row)}
+        title="عرض التفاصيل"
+        style={{ cursor: "pointer" }}
+      >
+        <DetailsItems />
       </span>
     ),
     (row) => {
-      // تحقق إذا كان هذا الصف هو الذي تم إرجاعه
-      const isThisRowRefunded =
-        isRefunded &&
-        selectedRowForRefund?.originalData?.id === row.originalData?.id;
-
       return (
         <span
-          onClick={() => !isThisRowRefunded && handleShowDetailsM(row)}
-          className={`red buttonglobal ${isThisRowRefunded ? "disabled" : ""}`}
-          style={{
-            cursor: isThisRowRefunded ? "default" : "pointer",
-            opacity: isThisRowRefunded ? 0.6 : 1,
-          }}
+          onClick={() => handleShowDetailsM(row)}
+          title="مرتجع"
+          style={{ cursor: "pointer" }}
         >
-          {isThisRowRefunded ? "تم الإرجاع" : "مرتجع"}
+          <ReturnedIcon />
         </span>
       );
     },
+    (row) => (
+      <span
+        onClick={() => handlePrint(row)}
+        title="طباعة"
+        style={{ cursor: "pointer" }}
+      >
+        <PrintIcon2 />
+      </span>
+    ),
   ];
 
   const handleToggleView = () => {
@@ -697,6 +706,24 @@ const SellTable = ({ filterName, filterDate }) => {
             )}
           </div>
         )}
+      </MainModal>
+
+      {/* طباعة فاتورة */}
+      <MainModal
+        isOpen={printInvoice}
+        onClose={() => {
+          setPrintInvoice(false);
+          setSelectedTransactionForPrint(null);
+        }}
+        title="طباعة الفاتورة"
+        icon={<PrintIcon2 />}
+      >
+        <Invoice
+          printDate={printDate}
+          columns={columns2}
+          data={selectedPurchaseDetails}
+          transactionData={selectedTransactionForPrint} // <-- تمرر المعاملة المحددة
+        />
       </MainModal>
     </div>
   );
