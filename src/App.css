@@ -1,18 +1,32 @@
-Colors :root {
+/* Colors :root {
   --color-light-blue: #eefbfd;
   --color-white: #ffffff;
   --color-dark-blue: #04307e;
-  --color-medium-blue: #2888c5; /* اللون الجديد */
+  --color-medium-blue: #2888c5; /* اللون الجديد 
   --color-green: #29aa85;
   --color-red: #cb6262;
   --color-olive: #5b9873;
   --color-black: #000000;
+} */
+ :root {
+  --color-light-blue: #d9e4f2;    /* خلفية هادئة متناسقة */
+  --color-white: #ffffff;
+  --color-dark-blue: #203040;     /* اللون الأساسي للوجو */
+  --color-medium-blue: #406080;   /* لون للروابط أو العناوين */
+  --color-green: #4dbd98;         /* لون إيجابي */
+  --color-red: #d06060;           /* لون تحذير */
+  --color-olive: #7ca17a;         /* لون طبيعي متناغم */
+  --color-black: #101010;         /* نصوص داكنة */
+  --color-gray: #cfcfcf;          /* خلفيات ثانوية */
+  --color-orange: #f28c42;        /* أزرار أو تفاصيل ملفتة */
 }
 /*Compmnents*/
 /*1-SideBar*/
 .side {
   width: 250px;
-  background-color: var(--color-white);
+  /* background-color: var(--color-white); */
+      background-color: #b5bbbb;
+
   position: fixed;
   display: flex;
   justify-content: start;
@@ -143,7 +157,9 @@ Colors :root {
 }
 /*3-Targetnymbers*/
 .targetnumber .target {
-  background-color: var(--color-light-blue);
+  /* background-color: var(--color-light-blue); */
+    background-color: #6BA0B5;
+
   border-radius: 20px;
   border-right: 5px solid var(--color-medium-blue);
   width: 100%;

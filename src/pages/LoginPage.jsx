@@ -89,8 +89,12 @@ const LoginPage = () => {
 
       <div className="halftow">
         <img src={Logo} alt="Logo" />
-        <h1>نظام منصور للإدارة</h1>
-        <h6>مربحا بكم في منصور باك</h6>
+        {/* <h1>نظام منصور للإدارة</h1> */}
+                <h1>نظام  للإدارة</h1>
+
+        {/* <h6>مربحا بكم في منصور باك</h6> */}
+                <h6>مربحا بكم في </h6>
+
         <div className="threesquer">
           <p></p>
           <p></p>
